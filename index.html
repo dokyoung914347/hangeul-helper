@@ -1,0 +1,3024 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한글 도우미 ✨</title>
+    <style>
+        :root {
+            --animal: #FF6B6B;
+            --animal-soft: #FFF0F0;
+            --food: #FF9F43;
+            --food-soft: #FFF7EE;
+            --job: #10AC84;
+            --job-soft: #E8FBF5;
+            --sport: #5F27CD;
+            --sport-soft: #F0EBFF;
+            --emotion: #48DBFB;
+            --emotion-soft: #E8FAFF;
+            --object: #FF9FF3;
+            --object-soft: #FFF0FE;
+            --place: #F9CA24;
+            --place-soft: #FFFDE8;
+            --verb: #6C5CE7;
+            --verb-soft: #F0EEFF;
+            --sentence: #00B894;
+            --sentence-soft: #E8FBF5;
+            --shadow: 0 8px 24px rgba(0, 0, 0, .10);
+            --shadow-hover: 0 16px 40px rgba(0, 0, 0, .15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+            background: #F4F7FF;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            padding: 24px 20px 40px;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        #home {
+            background: linear-gradient(160deg, #EEF2FF 0%, #F4F7FF 60%);
+        }
+
+        .home-header {
+            text-align: center;
+            padding: 30px 0 36px;
+        }
+
+        .home-header .mascot {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 8px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+
+        .home-header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #2C3E50;
+            margin-bottom: 6px;
+        }
+
+        .home-header p {
+            font-size: 1.1rem;
+            color: #7F8C8D;
+            font-weight: 700;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        @media(min-width:640px) {
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 900px;
+            }
+        }
+
+        .cat-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 28px 16px 22px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            border-bottom: 5px solid transparent;
+            transition: transform .18s, box-shadow .18s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cat-card::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            opacity: .12;
+            transition: transform .3s;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .cat-card:hover::before {
+            transform: scale(1.6);
+        }
+
+        .cat-card:active {
+            transform: scale(.96);
+        }
+
+        .cat-card.animal {
+            border-color: var(--animal);
+        }
+
+        .cat-card.animal::before {
+            background: var(--animal);
+        }
+
+        .cat-card.food {
+            border-color: var(--food);
+        }
+
+        .cat-card.food::before {
+            background: var(--food);
+        }
+
+        .cat-card.job {
+            border-color: var(--job);
+        }
+
+        .cat-card.job::before {
+            background: var(--job);
+        }
+
+        .cat-card.sport {
+            border-color: var(--sport);
+        }
+
+        .cat-card.sport::before {
+            background: var(--sport);
+        }
+
+        .cat-card.emotion {
+            border-color: var(--emotion);
+        }
+
+        .cat-card.emotion::before {
+            background: var(--emotion);
+        }
+
+        .cat-card.object {
+            border-color: var(--object);
+        }
+
+        .cat-card.object::before {
+            background: var(--object);
+        }
+
+        .cat-card.place {
+            border-color: var(--place);
+        }
+
+        .cat-card.place::before {
+            background: var(--place);
+        }
+
+        .cat-card.verb {
+            border-color: var(--verb);
+        }
+
+        .cat-card.verb::before {
+            background: var(--verb);
+        }
+
+        .cat-card.sentence {
+            border-color: var(--sentence);
+        }
+
+        .cat-card.sentence::before {
+            background: var(--sentence);
+        }
+
+        .cat-emoji {
+            font-size: 3.4rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .cat-name {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #2C3E50;
+        }
+
+        /* DETAIL */
+        #detail {
+            background: #F4F7FF;
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .back-btn {
+            background: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #555;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .1);
+            transition: transform .15s;
+            font-family: inherit;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .detail-title {
+            font-size: 1.9rem;
+            font-weight: 900;
+            color: #2C3E50;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            padding: 10px 22px;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #666;
+            cursor: pointer;
+            transition: all .18s;
+            font-family: inherit;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+        }
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            max-width: 800px;
+        }
+
+        @media(max-width:480px) {
+            .item-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .item-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 22px 10px 18px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .07);
+            border: 3px solid transparent;
+            transition: transform .15s, border-color .15s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .item-card:active {
+            transform: scale(.95);
+        }
+
+        .item-emoji {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #333;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 30, 60, .55);
+            justify-content: center;
+            align-items: flex-start;
+            z-index: 2000;
+            padding: 16px;
+            backdrop-filter: blur(3px);
+            overflow-y: auto;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 32px;
+            padding: 40px 28px 28px;
+            text-align: center;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .2);
+            position: relative;
+            animation: popIn .25s cubic-bezier(.34, 1.56, .64, 1);
+            margin: auto;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(.7);
+                opacity: 0
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 2rem;
+            color: #bbb;
+            cursor: pointer;
+            background: none;
+            border: none;
+            line-height: 1;
+            font-family: inherit;
+        }
+
+        .modal-close:hover {
+            color: #666;
+        }
+
+        .modal-emoji {
+            font-size: 4.5rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .modal-word {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #1a1a2e;
+            margin: 6px 0 14px;
+        }
+
+        .syllable-row {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .syllable-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            border: 3px solid transparent;
+        }
+
+        /* 획순 */
+        .stroke-section {
+            margin: 10px 0 14px;
+            background: #f5f6ff;
+            border-radius: 18px;
+            padding: 14px 12px;
+        }
+
+        .stroke-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .stroke-label {
+            font-size: .9rem;
+            font-weight: 800;
+            color: #888;
+        }
+
+        .stroke-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .stroke-tab {
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            width: 44px;
+            height: 44px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all .15s;
+            font-family: inherit;
+        }
+
+        .stroke-tab.on {
+            border-color: #5F27CD;
+            background: #5F27CD;
+            color: #fff;
+        }
+
+        .stroke-svg-wrap {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 8px;
+            background: #fff;
+            border-radius: 14px;
+            border: 2px solid #eee;
+            overflow: hidden;
+        }
+
+        .stroke-svg-wrap canvas,
+        .stroke-svg-wrap svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .stroke-btns {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 6px;
+        }
+
+        .stroke-btn {
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: .88rem;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all .15s;
+        }
+
+        .stroke-btn:hover {
+            background: #f0eeff;
+            border-color: #5F27CD;
+            color: #5F27CD;
+        }
+
+        .stroke-msg {
+            font-size: .82rem;
+            color: #aaa;
+            text-align: center;
+        }
+
+        /* 서술어 변형 */
+        .forms-box {
+            background: #f0eeff;
+            border-radius: 16px;
+            padding: 12px 14px;
+            text-align: left;
+            margin: 8px 0;
+        }
+
+        .forms-title {
+            font-size: .85rem;
+            font-weight: 800;
+            color: #6C5CE7;
+            margin-bottom: 8px;
+        }
+
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .form-cell {
+            background: #fff;
+            border-radius: 10px;
+            padding: 6px 10px;
+            text-align: center;
+        }
+
+        .form-role {
+            font-size: .68rem;
+            color: #aaa;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .form-val {
+            font-size: 1rem;
+            font-weight: 900;
+            color: #6C5CE7;
+        }
+
+        /* 관련 낱말 */
+        .related-box {
+            border-radius: 16px;
+            padding: 14px 16px;
+            text-align: left;
+            margin-top: 6px;
+        }
+
+        .related-title {
+            font-size: .95rem;
+            font-weight: 700;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .chip-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .rel-chip {
+            border-radius: 50px;
+            padding: 7px 16px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: transform .12s;
+        }
+
+        .rel-chip:hover {
+            transform: scale(1.06);
+        }
+
+        /* 문장 만들기 화면 */
+        #sentence-screen {
+            background: #F4F7FF;
+        }
+
+        .sent-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .sel-bar {
+            background: #fff;
+            border-radius: 18px;
+            padding: 14px 18px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+            max-width: 900px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sel-badge {
+            background: #00B894;
+            color: #fff;
+            border-radius: 12px;
+            padding: 6px 16px;
+            font-size: 1.1rem;
+            font-weight: 900;
+        }
+
+        .sel-plus {
+            font-size: 1.4rem;
+            color: #aaa;
+            font-weight: 900;
+        }
+
+        .sel-hint {
+            font-size: .95rem;
+            color: #aaa;
+            font-weight: 700;
+        }
+
+        .make-btn {
+            width: 100%;
+            max-width: 900px;
+            background: #00B894;
+            border: none;
+            border-radius: 16px;
+            padding: 14px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all .18s;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .make-btn:hover {
+            background: #009874;
+        }
+
+        .make-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .sent-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            max-width: 900px;
+        }
+
+        @media(max-width:600px) {
+            .sent-cols {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sent-panel {
+            background: #fff;
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel-title {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #2C3E50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-dot {
+            background: var(--sentence);
+            color: #fff;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .cat-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .cat-tab {
+            background: #f0f0f0;
+            border: none;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: .85rem;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+            color: #666;
+            transition: all .15s;
+        }
+
+        .cat-tab.on {
+            background: var(--sentence);
+            color: #fff;
+        }
+
+        .chip-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+
+        .w-chip {
+            background: #f0faf7;
+            border: 2px solid #b2ebdf;
+            border-radius: 50px;
+            padding: 7px 14px;
+            font-size: .95rem;
+            font-weight: 800;
+            color: #00B894;
+            cursor: pointer;
+            transition: all .15s;
+            font-family: inherit;
+        }
+
+        .w-chip:hover {
+            background: #b2ebdf;
+        }
+
+        .w-chip.on {
+            background: #00B894;
+            color: #fff;
+            border-color: #00B894;
+        }
+
+        /* 직접입력 */
+        .direct-box {
+            background: #fff;
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+            margin-top: 14px;
+        }
+
+        .direct-label {
+            font-size: .95rem;
+            font-weight: 900;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .direct-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .d-input {
+            border: 2px solid #b2ebdf;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 1rem;
+            font-weight: 800;
+            font-family: inherit;
+            color: #2C3E50;
+            outline: none;
+            flex: 1;
+            min-width: 110px;
+        }
+
+        .d-input:focus {
+            border-color: #00B894;
+        }
+
+        .d-btn {
+            background: #00B894;
+            border: none;
+            border-radius: 12px;
+            padding: 11px 18px;
+            font-size: .95rem;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .d-btn:hover {
+            background: #009874;
+        }
+
+        /* 문장 결과 모달 */
+        .sent-modal-box {
+            background: #fff;
+            border-radius: 32px;
+            padding: 36px 24px 28px;
+            max-width: 460px;
+            width: 100%;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .2);
+            position: relative;
+            animation: popIn .25s cubic-bezier(.34, 1.56, .64, 1);
+            margin: auto;
+        }
+
+        .sm-label {
+            font-size: .9rem;
+            color: #aaa;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .sm-words {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: #00B894;
+            margin-bottom: 16px;
+        }
+
+        .sm-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .sm-item {
+            background: #f0faf7;
+            border-radius: 12px;
+            padding: 13px 16px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #2C3E50;
+            border-left: 5px solid #00B894;
+        }
+
+        .sm-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .sm-btn {
+            background: #fff;
+            border: 2px solid #00B894;
+            border-radius: 50px;
+            padding: 9px 20px;
+            font-size: .95rem;
+            font-weight: 800;
+            color: #00B894;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all .18s;
+        }
+
+        .sm-btn:hover {
+            background: #00B894;
+            color: #fff;
+        }
+
+        /* 색상 유틸 */
+        .syl-animal {
+            background: var(--animal-soft);
+            color: var(--animal);
+            border-color: var(--animal);
+        }
+
+        .syl-food {
+            background: var(--food-soft);
+            color: var(--food);
+            border-color: var(--food);
+        }
+
+        .syl-job {
+            background: var(--job-soft);
+            color: var(--job);
+            border-color: var(--job);
+        }
+
+        .syl-sport {
+            background: var(--sport-soft);
+            color: var(--sport);
+            border-color: var(--sport);
+        }
+
+        .syl-emotion {
+            background: var(--emotion-soft);
+            color: var(--emotion);
+            border-color: var(--emotion);
+        }
+
+        .syl-object {
+            background: var(--object-soft);
+            color: var(--object);
+            border-color: var(--object);
+        }
+
+        .syl-place {
+            background: var(--place-soft);
+            color: #b8860b;
+            border-color: var(--place);
+        }
+
+        .syl-verb {
+            background: var(--verb-soft);
+            color: var(--verb);
+            border-color: var(--verb);
+        }
+
+        .rchip-animal {
+            background: var(--animal-soft);
+            color: var(--animal);
+        }
+
+        .rchip-food {
+            background: var(--food-soft);
+            color: var(--food);
+        }
+
+        .rchip-job {
+            background: var(--job-soft);
+            color: var(--job);
+        }
+
+        .rchip-sport {
+            background: var(--sport-soft);
+            color: var(--sport);
+        }
+
+        .rchip-emotion {
+            background: var(--emotion-soft);
+            color: var(--emotion);
+        }
+
+        .rchip-object {
+            background: var(--object-soft);
+            color: var(--object);
+        }
+
+        .rchip-place {
+            background: var(--place-soft);
+            color: #b8860b;
+        }
+
+        .rchip-verb {
+            background: var(--verb-soft);
+            color: var(--verb);
+        }
+
+        .fa-animal {
+            background: var(--animal) !important;
+            color: #fff !important;
+        }
+
+        .fa-food {
+            background: var(--food) !important;
+            color: #fff !important;
+        }
+
+        .fa-job {
+            background: var(--job) !important;
+            color: #fff !important;
+        }
+
+        .fa-sport {
+            background: var(--sport) !important;
+            color: #fff !important;
+        }
+
+        .fa-emotion {
+            background: var(--emotion) !important;
+            color: #333 !important;
+        }
+
+        .fa-object {
+            background: var(--object) !important;
+            color: #fff !important;
+        }
+
+        .fa-place {
+            background: var(--place) !important;
+            color: #333 !important;
+        }
+
+        .fa-verb {
+            background: var(--verb) !important;
+            color: #fff !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HOME -->
+    <div id="home" class="screen active">
+        <div class="home-header">
+            <span class="mascot">✏️</span>
+            <h1>무엇을 써볼까요?</h1>
+            <p>알고 싶은 낱말의 그림을 눌러보세요!</p>
+        </div>
+        <div class="category-grid">
+            <div class="cat-card animal" onclick="openCat('animal')"><span class="cat-emoji">🐶</span>
+                <div class="cat-name">동물</div>
+            </div>
+            <div class="cat-card food" onclick="openCat('food')"><span class="cat-emoji">🍔</span>
+                <div class="cat-name">음식</div>
+            </div>
+            <div class="cat-card job" onclick="openCat('job')"><span class="cat-emoji">👮</span>
+                <div class="cat-name">직업</div>
+            </div>
+            <div class="cat-card sport" onclick="openCat('sport')"><span class="cat-emoji">⚽</span>
+                <div class="cat-name">운동</div>
+            </div>
+            <div class="cat-card emotion" onclick="openCat('emotion')"><span class="cat-emoji">😄</span>
+                <div class="cat-name">기분</div>
+            </div>
+            <div class="cat-card object" onclick="openCat('object')"><span class="cat-emoji">🎒</span>
+                <div class="cat-name">물건</div>
+            </div>
+            <div class="cat-card place" onclick="openCat('place')"><span class="cat-emoji">🏫</span>
+                <div class="cat-name">장소</div>
+            </div>
+            <div class="cat-card verb" onclick="openCat('verb')"><span class="cat-emoji">💬</span>
+                <div class="cat-name">서술어</div>
+            </div>
+            <div class="cat-card sentence" onclick="openSent()"><span class="cat-emoji">📝</span>
+                <div class="cat-name">문장 만들기</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div id="detail" class="screen">
+        <div class="detail-header">
+            <button class="back-btn" onclick="goHome()">◀ 홈으로</button>
+            <h2 class="detail-title" id="detailTitle"></h2>
+        </div>
+        <div class="filter-row" id="filterRow"></div>
+        <div class="item-grid" id="itemGrid"></div>
+    </div>
+
+    <!-- SENTENCE SCREEN -->
+    <div id="sentence-screen" class="screen">
+        <div class="sent-header">
+            <button class="back-btn" onclick="goHome()">◀ 홈으로</button>
+            <h2 class="detail-title">📝 문장 만들기</h2>
+        </div>
+        <p style="color:#888;font-size:.95rem;font-weight:700;margin-bottom:14px;max-width:900px;">낱말을 두 개 고르면 자연스러운 문장을
+            만들어 드려요! 같은 카테고리에서 골라도, 다른 카테고리에서 골라도 돼요.</p>
+        <div class="sel-bar" id="selBar"><span class="sel-hint">아래에서 낱말을 두 개 골라보세요!</span></div>
+        <button class="make-btn" id="makeBtn" onclick="showSentences()" disabled>✨ 문장 만들기!</button>
+        <div class="sent-cols">
+            <div class="sent-panel">
+                <div class="panel-title"><span class="step-dot">1</span>첫 번째 낱말</div>
+                <div class="cat-tabs" id="subjTabs"></div>
+                <div class="chip-grid" id="subjChips"></div>
+            </div>
+            <div class="sent-panel">
+                <div class="panel-title"><span class="step-dot">2</span>두 번째 낱말</div>
+                <div class="cat-tabs" id="predTabs"></div>
+                <div class="chip-grid" id="predChips"></div>
+            </div>
+        </div>
+        <div class="direct-box">
+            <div class="direct-label">✍️ 직접 입력하기</div>
+            <div class="direct-row">
+                <input class="d-input" id="dSubj" placeholder="첫 번째 낱말" maxlength="12">
+                <input class="d-input" id="dPred" placeholder="두 번째 낱말" maxlength="12">
+                <button class="d-btn" onclick="doDirectSent()">문장 만들기 ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 낱말 -->
+    <div class="modal-overlay" id="modal" onclick="onModalBg(event)">
+        <div class="modal-box" id="modalBox">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <span class="modal-emoji" id="mEmoji"></span>
+            <div class="modal-word" id="mWord"></div>
+            <div class="syllable-row" id="mSyls"></div>
+            <!-- 획순 -->
+            <div class="stroke-section">
+                <div class="stroke-header">
+                    <span class="stroke-label">✏️ 획순 보기</span>
+                    <div class="stroke-tabs" id="strokeTabs"></div>
+                </div>
+                <div class="stroke-svg-wrap"><svg id="strokeSVG" viewBox="0 0 200 200"
+                        xmlns="http://www.w3.org/2000/svg"></svg></div>
+                <div class="stroke-btns">
+                    <button class="stroke-btn" onclick="sPrev()">◀ 이전</button>
+                    <button class="stroke-btn" id="sPlayBtn" onclick="sTogglePlay()">▶ 자동</button>
+                    <button class="stroke-btn" onclick="sReset()">↺ 처음</button>
+                </div>
+                <div class="stroke-msg" id="strokeMsg"></div>
+            </div>
+            <div id="formsBox"></div>
+            <div class="related-box" id="relBox"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 문장 -->
+    <div class="modal-overlay" id="sentModal" onclick="onSentBg(event)">
+        <div class="sent-modal-box">
+            <button class="modal-close" onclick="closeSentModal()">✕</button>
+            <div class="sm-label">선택한 낱말</div>
+            <div class="sm-words" id="smWords"></div>
+            <div class="sm-list" id="smList"></div>
+            <div class="sm-actions">
+                <button class="sm-btn" onclick="closeSentModal();resetSent()">↺ 다시 만들기</button>
+                <button class="sm-btn" onclick="closeSentModal()">✕ 닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================
+           DATA
+        ===================================================== */
+        var DATA = {
+            animal: {
+                title: '🐶 동물',
+                filters: [{ id: 'all', label: '모두' }, { id: 'land', label: '🐾 육지' }, { id: 'sea', label: '🌊 바다' }, { id: 'sky', label: '🐦 하늘' }],
+                items: [
+                    { name: '사자', emoji: '🦁', filter: 'land', related: ['수사자', '암사자', '새끼 사자'] },
+                    { name: '토끼', emoji: '🐰', filter: 'land', related: ['산토끼', '집토끼', '아기 토끼'] },
+                    { name: '강아지', emoji: '🐶', filter: 'land', related: ['개', '멍멍이', '새끼 강아지'] },
+                    { name: '고양이', emoji: '🐱', filter: 'land', related: ['야옹이', '길고양이', '집고양이'] },
+                    { name: '코끼리', emoji: '🐘', filter: 'land', related: ['아기 코끼리', '아프리카코끼리', '아시아코끼리'] },
+                    { name: '호랑이', emoji: '🐯', filter: 'land', related: ['아기 호랑이', '백호', '시베리아호랑이'] },
+                    { name: '곰', emoji: '🐻', filter: 'land', related: ['아기 곰', '불곰', '반달가슴곰'] },
+                    { name: '원숭이', emoji: '🐒', filter: 'land', related: ['침팬지', '고릴라', '오랑우탄'] },
+                    { name: '기린', emoji: '🦒', filter: 'land', related: ['아기 기린'] },
+                    { name: '소', emoji: '🐄', filter: 'land', related: ['송아지', '황소', '젖소'] },
+                    { name: '말', emoji: '🐴', filter: 'land', related: ['망아지', '얼룩말', '조랑말'] },
+                    { name: '돼지', emoji: '🐷', filter: 'land', related: ['새끼 돼지', '멧돼지'] },
+                    { name: '양', emoji: '🐑', filter: 'land', related: ['새끼 양', '흑양'] },
+                    { name: '염소', emoji: '🐐', filter: 'land', related: ['아기 염소', '산양', '흑염소'] },
+                    { name: '여우', emoji: '🦊', filter: 'land', related: ['북극여우', '붉은여우'] },
+                    { name: '늑대', emoji: '🐺', filter: 'land', related: ['회색늑대', '아기 늑대'] },
+                    { name: '사슴', emoji: '🦌', filter: 'land', related: ['아기 사슴', '순록', '고라니'] },
+                    { name: '다람쥐', emoji: '🐿️', filter: 'land', related: ['청설모', '날다람쥐'] },
+                    { name: '뱀', emoji: '🐍', filter: 'land', related: ['구렁이', '방울뱀'] },
+                    { name: '개구리', emoji: '🐸', filter: 'land', related: ['청개구리', '올챙이'] },
+                    { name: '거북이', emoji: '🐢', filter: 'sea', related: ['바다거북', '육지거북', '자라'] },
+                    { name: '상어', emoji: '🦈', filter: 'sea', related: ['백상아리', '고래상어'] },
+                    { name: '고래', emoji: '🐋', filter: 'sea', related: ['혹등고래', '범고래'] },
+                    { name: '돌고래', emoji: '🐬', filter: 'sea', related: ['큰돌고래', '강돌고래'] },
+                    { name: '문어', emoji: '🐙', filter: 'sea', related: ['왜문어', '낙지'] },
+                    { name: '게', emoji: '🦀', filter: 'sea', related: ['꽃게', '대게', '집게'] },
+                    { name: '물고기', emoji: '🐟', filter: 'sea', related: ['금붕어', '열대어', '참치'] },
+                    { name: '오징어', emoji: '🦑', filter: 'sea', related: ['살오징어', '꼴뚜기'] },
+                    { name: '새우', emoji: '🦐', filter: 'sea', related: ['왕새우', '가재'] },
+                    { name: '독수리', emoji: '🦅', filter: 'sky', related: ['참수리', '검독수리'] },
+                    { name: '앵무새', emoji: '🦜', filter: 'sky', related: ['잉꼬', '코카투'] },
+                    { name: '닭', emoji: '🐔', filter: 'sky', related: ['병아리', '수탉', '암탉'] },
+                    { name: '오리', emoji: '🦆', filter: 'sky', related: ['청둥오리', '아기 오리'] },
+                    { name: '부엉이', emoji: '🦉', filter: 'sky', related: ['수리부엉이', '흰올빼미'] },
+                    { name: '참새', emoji: '🐦', filter: 'sky', related: ['새끼 참새', '박새'] },
+                    { name: '비둘기', emoji: '🕊️', filter: 'sky', related: ['집비둘기', '산비둘기'] },
+                    { name: '펭귄', emoji: '🐧', filter: 'sky', related: ['황제펭귄'] }
+                ]
+            },
+            food: {
+                title: '🍔 음식',
+                filters: [{ id: 'all', label: '모두' }, { id: 'korean', label: '🍚 한식' }, { id: 'snack', label: '🍭 간식' }, { id: 'fruit', label: '🍎 과일·채소' }],
+                items: [
+                    { name: '김밥', emoji: '🍙', filter: 'korean', related: ['참치김밥', '야채김밥', '치즈김밥'] },
+                    { name: '떡볶이', emoji: '🌶️', filter: 'korean', related: ['국물떡볶이', '크림떡볶이'] },
+                    { name: '비빔밥', emoji: '🍲', filter: 'korean', related: ['돌솥비빔밥', '나물비빔밥'] },
+                    { name: '삼겹살', emoji: '🥓', filter: 'korean', related: ['목살', '오겹살'] },
+                    { name: '된장찌개', emoji: '🍜', filter: 'korean', related: ['청국장', '순두부찌개', '김치찌개'] },
+                    { name: '불고기', emoji: '🥩', filter: 'korean', related: ['소불고기', '제육볶음'] },
+                    { name: '삼계탕', emoji: '🍗', filter: 'korean', related: ['닭백숙'] },
+                    { name: '라면', emoji: '🍜', filter: 'korean', related: ['봉지라면', '컵라면'] },
+                    { name: '국수', emoji: '🍜', filter: 'korean', related: ['잔치국수', '비빔국수'] },
+                    { name: '아이스크림', emoji: '🍦', filter: 'snack', related: ['소프트아이스크림', '막대아이스크림'] },
+                    { name: '피자', emoji: '🍕', filter: 'snack', related: ['치즈피자', '불고기피자'] },
+                    { name: '햄버거', emoji: '🍔', filter: 'snack', related: ['치즈버거', '새우버거'] },
+                    { name: '과자', emoji: '🍪', filter: 'snack', related: ['새우깡', '포카칩'] },
+                    { name: '케이크', emoji: '🎂', filter: 'snack', related: ['생일케이크', '딸기케이크'] },
+                    { name: '초콜릿', emoji: '🍫', filter: 'snack', related: ['다크초콜릿', '밀크초콜릿'] },
+                    { name: '사탕', emoji: '🍬', filter: 'snack', related: ['막대사탕', '젤리'] },
+                    { name: '사과', emoji: '🍎', filter: 'fruit', related: ['부사사과', '아오리사과'] },
+                    { name: '바나나', emoji: '🍌', filter: 'fruit', related: ['미니바나나'] },
+                    { name: '딸기', emoji: '🍓', filter: 'fruit', related: ['설향딸기'] },
+                    { name: '포도', emoji: '🍇', filter: 'fruit', related: ['거봉', '샤인머스켓'] },
+                    { name: '수박', emoji: '🍉', filter: 'fruit', related: ['애플수박'] },
+                    { name: '당근', emoji: '🥕', filter: 'fruit', related: ['주스당근'] },
+                    { name: '감자', emoji: '🥔', filter: 'fruit', related: ['찐감자', '군감자'] },
+                    { name: '복숭아', emoji: '🍑', filter: 'fruit', related: ['황도', '백도'] },
+                    { name: '귤', emoji: '🍊', filter: 'fruit', related: ['한라봉', '천혜향'] }
+                ]
+            },
+            job: {
+                title: '👮 직업',
+                filters: [{ id: 'all', label: '모두' }, { id: 'safety', label: '🚒 지키는' }, { id: 'care', label: '❤️ 돌보는' }, { id: 'create', label: '🎨 만드는' }, { id: 'teach', label: '📚 가르치는' }],
+                items: [
+                    { name: '경찰관', emoji: '👮', filter: 'safety', related: ['형사', '교통경찰'] },
+                    { name: '소방관', emoji: '🧑‍🚒', filter: 'safety', related: ['구조대원', '구급대원'] },
+                    { name: '군인', emoji: '🪖', filter: 'safety', related: ['육군', '해군', '공군'] },
+                    { name: '의사', emoji: '👨‍⚕️', filter: 'care', related: ['내과 의사', '소아과 의사'] },
+                    { name: '간호사', emoji: '👩‍⚕️', filter: 'care', related: ['병동 간호사', '보건교사'] },
+                    { name: '수의사', emoji: '🐾', filter: 'care', related: ['동물병원 수의사'] },
+                    { name: '약사', emoji: '💊', filter: 'care', related: ['병원 약사', '약국 약사'] },
+                    { name: '요리사', emoji: '👨‍🍳', filter: 'create', related: ['한식 요리사', '제과 제빵사'] },
+                    { name: '화가', emoji: '🎨', filter: 'create', related: ['동양화가', '삽화가'] },
+                    { name: '가수', emoji: '🎤', filter: 'create', related: ['아이돌', '솔로 가수'] },
+                    { name: '건축가', emoji: '🏗️', filter: 'create', related: ['실내 건축가'] },
+                    { name: '프로그래머', emoji: '💻', filter: 'create', related: ['앱 개발자', '게임 개발자'] },
+                    { name: '선생님', emoji: '👩‍🏫', filter: 'teach', related: ['초등학교 선생님', '유치원 선생님'] },
+                    { name: '교수님', emoji: '🎓', filter: 'teach', related: ['대학교수', '연구원'] },
+                    { name: '코치', emoji: '🏅', filter: 'teach', related: ['축구 코치', '수영 코치'] }
+                ]
+            },
+            sport: {
+                title: '⚽ 운동',
+                filters: [{ id: 'all', label: '모두' }, { id: 'ball', label: '⚽ 공' }, { id: 'water', label: '🌊 물' }, { id: 'art', label: '🤸 몸' }],
+                items: [
+                    { name: '축구', emoji: '⚽', filter: 'ball', related: ['풋살', '여자 축구'] },
+                    { name: '야구', emoji: '⚾', filter: 'ball', related: ['소프트볼', '티볼'] },
+                    { name: '농구', emoji: '🏀', filter: 'ball', related: ['3대3 농구'] },
+                    { name: '배구', emoji: '🏐', filter: 'ball', related: ['비치발리볼'] },
+                    { name: '테니스', emoji: '🎾', filter: 'ball', related: ['탁구', '배드민턴'] },
+                    { name: '볼링', emoji: '🎳', filter: 'ball', related: ['5핀 볼링'] },
+                    { name: '수영', emoji: '🏊', filter: 'water', related: ['자유형', '평영', '배영'] },
+                    { name: '다이빙', emoji: '🤽', filter: 'water', related: ['스프링보드 다이빙'] },
+                    { name: '서핑', emoji: '🏄', filter: 'water', related: ['보디보드', '카이트서핑'] },
+                    { name: '카누', emoji: '🚣', filter: 'water', related: ['카약', '래프팅'] },
+                    { name: '태권도', emoji: '🥋', filter: 'art', related: ['겨루기', '품새', '격파'] },
+                    { name: '체조', emoji: '🤸', filter: 'art', related: ['마루 체조', '평균대 체조'] },
+                    { name: '달리기', emoji: '🏃', filter: 'art', related: ['100m 달리기', '이어달리기'] },
+                    { name: '줄넘기', emoji: '🪢', filter: 'art', related: ['단줄 넘기', '이중 줄넘기'] },
+                    { name: '자전거', emoji: '🚴', filter: 'art', related: ['산악자전거'] },
+                    { name: '스케이트', emoji: '⛸️', filter: 'art', related: ['피겨 스케이트', '인라인'] }
+                ]
+            },
+            emotion: {
+                title: '😄 기분',
+                filters: [{ id: 'all', label: '모두' }, { id: 'good', label: '😊 좋은' }, { id: 'bad', label: '😢 힘든' }, { id: 'etc', label: '😐 그냥' }],
+                items: [
+                    { name: '기쁘다', emoji: '😄', filter: 'good', related: ['신나다', '즐겁다', '행복하다'], forms: { 현재: '기쁘다', 관형: '기쁜', 부사: '기쁘게', 과거: '기뻤다', 요: '기뻐요' } },
+                    { name: '신나다', emoji: '🥳', filter: 'good', related: ['설레다', '두근두근하다'], forms: { 현재: '신난다', 관형: '신나는', 부사: '신나게', 과거: '신났다', 요: '신나요' } },
+                    { name: '행복하다', emoji: '😊', filter: 'good', related: ['만족하다', '뿌듯하다'], forms: { 현재: '행복하다', 관형: '행복한', 부사: '행복하게', 과거: '행복했다', 요: '행복해요' } },
+                    { name: '뿌듯하다', emoji: '😌', filter: 'good', related: ['자랑스럽다', '흐뭇하다'], forms: { 현재: '뿌듯하다', 관형: '뿌듯한', 부사: '뿌듯하게', 과거: '뿌듯했다', 요: '뿌듯해요' } },
+                    { name: '설레다', emoji: '🥰', filter: 'good', related: ['두근두근하다', '기대되다'], forms: { 현재: '설렌다', 관형: '설레는', 부사: '설레며', 과거: '설렜다', 요: '설레요' } },
+                    { name: '슬프다', emoji: '😢', filter: 'bad', related: ['울고 싶다', '그립다'], forms: { 현재: '슬프다', 관형: '슬픈', 부사: '슬프게', 과거: '슬펐다', 요: '슬퍼요' } },
+                    { name: '화나다', emoji: '😡', filter: 'bad', related: ['짜증나다', '억울하다', '속상하다'], forms: { 현재: '화난다', 관형: '화난', 부사: '화나게', 과거: '화났다', 요: '화나요' } },
+                    { name: '무섭다', emoji: '😨', filter: 'bad', related: ['두렵다', '겁나다'], forms: { 현재: '무섭다', 관형: '무서운', 부사: '무섭게', 과거: '무서웠다', 요: '무서워요' } },
+                    { name: '부끄럽다', emoji: '😳', filter: 'bad', related: ['창피하다', '쑥스럽다'], forms: { 현재: '부끄럽다', 관형: '부끄러운', 부사: '부끄럽게', 과거: '부끄러웠다', 요: '부끄러워요' } },
+                    { name: '외롭다', emoji: '😔', filter: 'bad', related: ['쓸쓸하다', '그리워하다'], forms: { 현재: '외롭다', 관형: '외로운', 부사: '외롭게', 과거: '외로웠다', 요: '외로워요' } },
+                    { name: '심심하다', emoji: '😑', filter: 'etc', related: ['지루하다', '놀고 싶다'], forms: { 현재: '심심하다', 관형: '심심한', 부사: '심심하게', 과거: '심심했다', 요: '심심해요' } },
+                    { name: '졸리다', emoji: '😴', filter: 'etc', related: ['피곤하다', '자고 싶다'], forms: { 현재: '졸리다', 관형: '졸린', 부사: '졸리게', 과거: '졸렸다', 요: '졸려요' } },
+                    { name: '배고프다', emoji: '🤤', filter: 'etc', related: ['먹고 싶다'], forms: { 현재: '배고프다', 관형: '배고픈', 부사: '배고프게', 과거: '배고팠다', 요: '배고파요' } },
+                    { name: '궁금하다', emoji: '🤔', filter: 'etc', related: ['알고 싶다', '신기하다'], forms: { 현재: '궁금하다', 관형: '궁금한', 부사: '궁금하게', 과거: '궁금했다', 요: '궁금해요' } },
+                    { name: '놀라다', emoji: '😲', filter: 'etc', related: ['깜짝이야', '어떡해'], forms: { 현재: '놀란다', 관형: '놀란', 부사: '놀라게', 과거: '놀랐다', 요: '놀라요' } }
+                ]
+            },
+            object: {
+                title: '🎒 물건',
+                filters: [{ id: 'all', label: '모두' }, { id: 'school', label: '📚 학교' }, { id: 'home', label: '🏠 집' }, { id: 'play', label: '🎮 장난감' }],
+                items: [
+                    { name: '가방', emoji: '🎒', filter: 'school', related: ['책가방', '배낭'] },
+                    { name: '연필', emoji: '✏️', filter: 'school', related: ['색연필', '샤프연필', '연필깎이'] },
+                    { name: '지우개', emoji: '🧹', filter: 'school', related: ['수정테이프'] },
+                    { name: '공책', emoji: '📓', filter: 'school', related: ['줄공책', '모눈공책'] },
+                    { name: '책', emoji: '📚', filter: 'school', related: ['그림책', '동화책', '교과서'] },
+                    { name: '자', emoji: '📏', filter: 'school', related: ['30cm 자', '삼각자'] },
+                    { name: '가위', emoji: '✂️', filter: 'school', related: ['안전가위'] },
+                    { name: '풀', emoji: '🖌️', filter: 'school', related: ['딱풀', '액체풀', '테이프'] },
+                    { name: '색종이', emoji: '🎨', filter: 'school', related: ['단색 색종이'] },
+                    { name: '컵', emoji: '☕', filter: 'home', related: ['머그컵', '텀블러', '물컵'] },
+                    { name: '우산', emoji: '☂️', filter: 'home', related: ['접는 우산', '장우산'] },
+                    { name: '이불', emoji: '🛏️', filter: 'home', related: ['솜이불', '담요'] },
+                    { name: '시계', emoji: '⏰', filter: 'home', related: ['손목시계', '벽시계', '알람시계'] },
+                    { name: '전화기', emoji: '📱', filter: 'home', related: ['스마트폰', '태블릿'] },
+                    { name: '공', emoji: '⚽', filter: 'play', related: ['축구공', '야구공', '농구공'] },
+                    { name: '인형', emoji: '🧸', filter: 'play', related: ['곰인형', '토끼인형'] },
+                    { name: '블록', emoji: '🧩', filter: 'play', related: ['레고', '나무 블록'] },
+                    { name: '카드놀이', emoji: '🃏', filter: 'play', related: ['포커', '고스톱', 'UNO'] },
+                    { name: '줄넘기', emoji: '🪢', filter: 'play', related: ['단줄', '이중줄'] }
+                ]
+            },
+            place: {
+                title: '🏫 장소',
+                filters: [{ id: 'all', label: '모두' }, { id: 'school', label: '🏫 학교 안' }, { id: 'community', label: '🏘️ 동네' }, { id: 'nature', label: '🌳 자연' }],
+                items: [
+                    { name: '교실', emoji: '🏫', filter: 'school', related: ['우리 교실', '1학년 교실'] },
+                    { name: '운동장', emoji: '⛳', filter: 'school', related: ['학교 운동장', '놀이터'] },
+                    { name: '도서관', emoji: '📚', filter: 'school', related: ['학교 도서관', '어린이 도서관'] },
+                    { name: '급식실', emoji: '🍽️', filter: 'school', related: ['식당', '밥 먹는 곳'] },
+                    { name: '화장실', emoji: '🚻', filter: 'school', related: ['남자 화장실', '여자 화장실'] },
+                    { name: '보건실', emoji: '🏥', filter: 'school', related: ['양호실'] },
+                    { name: '강당', emoji: '🎭', filter: 'school', related: ['체육관', '다목적실'] },
+                    { name: '복도', emoji: '🚶', filter: 'school', related: ['계단', '통로'] },
+                    { name: '병원', emoji: '🏥', filter: 'community', related: ['소아과', '내과', '응급실'] },
+                    { name: '마트', emoji: '🛒', filter: 'community', related: ['슈퍼마켓', '편의점', '백화점'] },
+                    { name: '공원', emoji: '🌳', filter: 'community', related: ['놀이터', '산책로'] },
+                    { name: '우체국', emoji: '📬', filter: 'community', related: ['집배원', '택배'] },
+                    { name: '은행', emoji: '🏦', filter: 'community', related: ['ATM'] },
+                    { name: '소방서', emoji: '🚒', filter: 'community', related: ['소방차', '119'] },
+                    { name: '경찰서', emoji: '🚔', filter: 'community', related: ['파출소', '112'] },
+                    { name: '버스 정류장', emoji: '🚌', filter: 'community', related: ['버스', '시내버스'] },
+                    { name: '지하철역', emoji: '🚇', filter: 'community', related: ['전철', '지하철'] },
+                    { name: '미용실', emoji: '💈', filter: 'community', related: ['이발소', '헤어샵'] },
+                    { name: '식당', emoji: '🍽️', filter: 'community', related: ['음식점', '분식집'] },
+                    { name: '산', emoji: '⛰️', filter: 'nature', related: ['산길', '등산로'] },
+                    { name: '바다', emoji: '🌊', filter: 'nature', related: ['해변', '모래사장', '파도'] },
+                    { name: '강', emoji: '🏞️', filter: 'nature', related: ['하천', '시냇물'] },
+                    { name: '숲', emoji: '🌲', filter: 'nature', related: ['나무', '숲 속'] },
+                    { name: '들판', emoji: '🌾', filter: 'nature', related: ['논', '밭', '풀밭'] }
+                ]
+            },
+            verb: {
+                title: '💬 서술어',
+                filters: [{ id: 'all', label: '모두' }, { id: 'state', label: '🌈 상태 말' }, { id: 'action', label: '🏃 움직임 말' }],
+                items: [
+                    { name: '예쁘다', emoji: '🌸', filter: 'state', related: ['귀엽다', '아름답다'], forms: { 현재: '예쁘다', 관형: '예쁜', 부사: '예쁘게', 과거: '예뻤다', 요: '예뻐요' } },
+                    { name: '크다', emoji: '📏', filter: 'state', related: ['거대하다', '높다'], forms: { 현재: '크다', 관형: '큰', 부사: '크게', 과거: '컸다', 요: '커요' } },
+                    { name: '작다', emoji: '🐭', filter: 'state', related: ['조그맣다'], forms: { 현재: '작다', 관형: '작은', 부사: '작게', 과거: '작았다', 요: '작아요' } },
+                    { name: '많다', emoji: '💰', filter: 'state', related: ['풍부하다', '가득하다'], forms: { 현재: '많다', 관형: '많은', 부사: '많이', 과거: '많았다', 요: '많아요' } },
+                    { name: '빠르다', emoji: '⚡', filter: 'state', related: ['날쌔다'], forms: { 현재: '빠르다', 관형: '빠른', 부사: '빠르게', 과거: '빨랐다', 요: '빨라요' } },
+                    { name: '느리다', emoji: '🐢', filter: 'state', related: ['느긋하다'], forms: { 현재: '느리다', 관형: '느린', 부사: '느리게', 과거: '느렸다', 요: '느려요' } },
+                    { name: '좋다', emoji: '👍', filter: 'state', related: ['훌륭하다', '멋지다'], forms: { 현재: '좋다', 관형: '좋은', 부사: '좋게', 과거: '좋았다', 요: '좋아요' } },
+                    { name: '착하다', emoji: '😇', filter: 'state', related: ['친절하다', '다정하다'], forms: { 현재: '착하다', 관형: '착한', 부사: '착하게', 과거: '착했다', 요: '착해요' } },
+                    { name: '친절하다', emoji: '🤝', filter: 'state', related: ['다정하다', '상냥하다'], forms: { 현재: '친절하다', 관형: '친절한', 부사: '친절하게', 과거: '친절했다', 요: '친절해요' } },
+                    { name: '따뜻하다', emoji: '☀️', filter: 'state', related: ['뜨겁다', '포근하다'], forms: { 현재: '따뜻하다', 관형: '따뜻한', 부사: '따뜻하게', 과거: '따뜻했다', 요: '따뜻해요' } },
+                    { name: '차갑다', emoji: '❄️', filter: 'state', related: ['시리다', '냉랭하다'], forms: { 현재: '차갑다', 관형: '차가운', 부사: '차갑게', 과거: '차가웠다', 요: '차가워요' } },
+                    { name: '맛있다', emoji: '😋', filter: 'state', related: ['맛나다'], forms: { 현재: '맛있다', 관형: '맛있는', 부사: '맛있게', 과거: '맛있었다', 요: '맛있어요' } },
+                    { name: '재미있다', emoji: '🎉', filter: 'state', related: ['신나다', '흥미롭다'], forms: { 현재: '재미있다', 관형: '재미있는', 부사: '재미있게', 과거: '재미있었다', 요: '재미있어요' } },
+                    { name: '필요하다', emoji: '❗', filter: 'state', related: ['중요하다'], forms: { 현재: '필요하다', 관형: '필요한', 부사: '필요하게', 과거: '필요했다', 요: '필요해요' } },
+                    { name: '먹다', emoji: '🍽️', filter: 'action', related: ['드시다', '맛보다'], forms: { 현재: '먹는다', 관형: '먹는', 부사: '먹으며', 과거: '먹었다', 요: '먹어요' } },
+                    { name: '마시다', emoji: '🥤', filter: 'action', related: ['들이키다'], forms: { 현재: '마신다', 관형: '마시는', 부사: '마시며', 과거: '마셨다', 요: '마셔요' } },
+                    { name: '자다', emoji: '😴', filter: 'action', related: ['주무시다', '잠들다'], forms: { 현재: '잔다', 관형: '자는', 부사: '자며', 과거: '잤다', 요: '자요' } },
+                    { name: '가다', emoji: '🚶', filter: 'action', related: ['걷다', '달리다', '출발하다'], forms: { 현재: '간다', 관형: '가는', 부사: '가며', 과거: '갔다', 요: '가요' } },
+                    { name: '오다', emoji: '🏠', filter: 'action', related: ['도착하다', '돌아오다'], forms: { 현재: '온다', 관형: '오는', 부사: '오며', 과거: '왔다', 요: '와요' } },
+                    { name: '놀다', emoji: '🎮', filter: 'action', related: ['뛰어놀다', '즐기다'], forms: { 현재: '논다', 관형: '노는', 부사: '놀며', 과거: '놀았다', 요: '놀아요' } },
+                    { name: '공부하다', emoji: '📚', filter: 'action', related: ['배우다', '연습하다'], forms: { 현재: '공부한다', 관형: '공부하는', 부사: '공부하며', 과거: '공부했다', 요: '공부해요' } },
+                    { name: '읽다', emoji: '📖', filter: 'action', related: ['독서하다'], forms: { 현재: '읽는다', 관형: '읽는', 부사: '읽으며', 과거: '읽었다', 요: '읽어요' } },
+                    { name: '쓰다', emoji: '✏️', filter: 'action', related: ['적다', '기록하다'], forms: { 현재: '쓴다', 관형: '쓰는', 부사: '쓰며', 과거: '썼다', 요: '써요' } },
+                    { name: '그리다', emoji: '🎨', filter: 'action', related: ['색칠하다', '스케치하다'], forms: { 현재: '그린다', 관형: '그리는', 부사: '그리며', 과거: '그렸다', 요: '그려요' } },
+                    { name: '뛰다', emoji: '🏃', filter: 'action', related: ['달리다'], forms: { 현재: '뛴다', 관형: '뛰는', 부사: '뛰며', 과거: '뛰었다', 요: '뛰어요' } },
+                    { name: '웃다', emoji: '😄', filter: 'action', related: ['미소 짓다', '활짝 웃다'], forms: { 현재: '웃는다', 관형: '웃는', 부사: '웃으며', 과거: '웃었다', 요: '웃어요' } },
+                    { name: '울다', emoji: '😢', filter: 'action', related: ['눈물 흘리다'], forms: { 현재: '운다', 관형: '우는', 부사: '울며', 과거: '울었다', 요: '울어요' } },
+                    { name: '도와주다', emoji: '🤝', filter: 'action', related: ['돕다'], forms: { 현재: '도와준다', 관형: '도와주는', 부사: '도와주며', 과거: '도와줬다', 요: '도와줘요' } },
+                    { name: '사랑하다', emoji: '❤️', filter: 'action', related: ['좋아하다', '아끼다'], forms: { 현재: '사랑한다', 관형: '사랑하는', 부사: '사랑하며', 과거: '사랑했다', 요: '사랑해요' } },
+                    { name: '멀다', emoji: '🛣️', filter: 'state', related: ['가깝다'], forms: { 현재: '멀다', 관형: '먼', 부사: '멀리', 과거: '멀었다', 요: '멀어요' } },
+                    { name: '가깝다', emoji: '📍', filter: 'state', related: ['멀다'], forms: { 현재: '가깝다', 관형: '가까운', 부사: '가까이', 과거: '가까웠다', 요: '가까워요' } },
+                    { name: '넓다', emoji: '🟦', filter: 'state', related: ['좁다'], forms: { 현재: '넓다', 관형: '넓은', 부사: '넓게', 과거: '넓었다', 요: '넓어요' } },
+                    { name: '좁다', emoji: '🔲', filter: 'state', related: ['넓다'], forms: { 현재: '좁다', 관형: '좁은', 부사: '좁게', 과거: '좁았다', 요: '좁아요' } },
+                    { name: '조용하다', emoji: '🤫', filter: 'state', related: ['시끄럽다'], forms: { 현재: '조용하다', 관형: '조용한', 부사: '조용히', 과거: '조용했다', 요: '조용해요' } },
+                    { name: '시끄럽다', emoji: '📢', filter: 'state', related: ['조용하다'], forms: { 현재: '시끄럽다', 관형: '시끄러운', 부사: '시끄럽게', 과거: '시끄러웠다', 요: '시끄러워요' } },
+                    { name: '깨끗하다', emoji: '✨', filter: 'state', related: ['더럽다'], forms: { 현재: '깨끗하다', 관형: '깨끗한', 부사: '깨끗하게', 과거: '깨끗했다', 요: '깨끗해요' } }
+                ]
+            }
+        };
+
+        /* =====================================================
+           획순 엔진 v6
+           수정사항:
+           - ㄷ: 3획→2획 (①가로 ②ㄴ꺾기)
+           - ㅌ: ①위가로 ②가운데 가로 ③왼세로-아래가로 꺾기(ㄴ모양)
+           - ㅇ: 글자위치별 rx/ry 비율 조정, 반시계(rotate90)
+           - 복합모음(ㅐ,ㅔ 등) 세로줄 길이를 영역 전체로 확보
+        ===================================================== */
+
+        var CHO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+        var JUNG = ['ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ', 'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ'];
+        var JONG = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+
+        function decompose(ch) {
+            var c = ch.charCodeAt(0) - 0xAC00;
+            if (c < 0 || c > 11171) return null;
+            return { cho: Math.floor(c / 28 / 21), jung: Math.floor((c / 28) % 21), jong: c % 28 };
+        }
+
+        var DOUBLE_JONG = {
+            'ㄲ': ['ㄱ', 'ㄱ'], 'ㄳ': ['ㄱ', 'ㅅ'], 'ㄵ': ['ㄴ', 'ㅈ'], 'ㄶ': ['ㄴ', 'ㅎ'],
+            'ㄺ': ['ㄹ', 'ㄱ'], 'ㄻ': ['ㄹ', 'ㅁ'], 'ㄼ': ['ㄹ', 'ㅂ'], 'ㄽ': ['ㄹ', 'ㅅ'],
+            'ㄾ': ['ㄹ', 'ㅌ'], 'ㄿ': ['ㄹ', 'ㅍ'], 'ㅀ': ['ㄹ', 'ㅎ'], 'ㅄ': ['ㅂ', 'ㅅ']
+        };
+        var DOUBLE_CHO = {
+            'ㄲ': ['ㄱ', 'ㄱ'], 'ㄸ': ['ㄷ', 'ㄷ'], 'ㅃ': ['ㅂ', 'ㅂ'], 'ㅆ': ['ㅅ', 'ㅅ'], 'ㅉ': ['ㅈ', 'ㅈ']
+        };
+        var COMPLEX_JUNG = {
+            'ㅘ': ['ㅗ', 'ㅏ'], 'ㅙ': ['ㅗ', 'ㅐ'], 'ㅚ': ['ㅗ', 'ㅣ'],
+            'ㅝ': ['ㅜ', 'ㅓ'], 'ㅞ': ['ㅜ', 'ㅔ'], 'ㅟ': ['ㅜ', 'ㅣ'],
+            'ㅢ': ['ㅡ', 'ㅣ']
+        };
+        var H_VOWEL = {
+            'ㅗ': 1, 'ㅛ': 1, 'ㅜ': 1, 'ㅠ': 1, 'ㅡ': 1,
+            'ㅘ': 1, 'ㅙ': 1, 'ㅚ': 1, 'ㅝ': 1, 'ㅞ': 1, 'ㅟ': 1, 'ㅢ': 1
+        };
+
+        /* ── 획 데이터 (0~100 단위)
+           line: {type:'line', pts}
+           circle: {type:'circle', cx, cy, rx, ry}  ← 반시계, 12시방향시작
+           ── */
+        var JAMO_DATA = {
+            /* ── 자음 ── */
+            'ㄱ': [{ type: 'line', pts: [[10, 12], [88, 12], [88, 90]] }],
+
+            'ㄴ': [{ type: 'line', pts: [[12, 12], [12, 90], [90, 90]] }],
+
+            /* ㄷ = 2획: ①위가로  ②ㄴ꺾기(왼세로→아래가로) */
+            'ㄷ': [{ type: 'line', pts: [[12, 14], [88, 14]] },
+            { type: 'line', pts: [[12, 14], [12, 88], [88, 88]] }],
+
+            'ㄹ': [{ type: 'line', pts: [[12, 14], [88, 14], [88, 48]] },
+            { type: 'line', pts: [[12, 48], [88, 48]] },
+            { type: 'line', pts: [[12, 48], [12, 90], [88, 90]] }],
+
+            'ㅁ': [{ type: 'line', pts: [[12, 14], [12, 90]] },
+            { type: 'line', pts: [[12, 14], [88, 14], [88, 90]] },
+            { type: 'line', pts: [[12, 90], [88, 90]] }],
+
+            'ㅂ': [{ type: 'line', pts: [[18, 12], [18, 90]] },
+            { type: 'line', pts: [[82, 12], [82, 90]] },
+            { type: 'line', pts: [[18, 50], [82, 50]] },
+            { type: 'line', pts: [[18, 90], [82, 90]] }],
+
+            'ㅅ': [{ type: 'line', pts: [[50, 12], [12, 90]] },
+            { type: 'line', pts: [[50, 12], [88, 90]] }],
+
+            /* ㅇ: cx/cy/rx/ry 는 100단위 기준 (배치시 실제 크기로 변환됨)
+               반시계(12시 방향 시작)는 SVG rotate(90) + dasharray로 처리 */
+            'ㅇ': [{ type: 'circle', cx: 50, cy: 52, rx: 38, ry: 38 }],
+
+            'ㅈ': [{ type: 'line', pts: [[12, 22], [88, 22]] },
+            { type: 'line', pts: [[50, 22], [12, 90]] },
+            { type: 'line', pts: [[50, 22], [88, 90]] }],
+
+            'ㅊ': [{ type: 'line', pts: [[36, 4], [64, 4]] },
+            { type: 'line', pts: [[12, 24], [88, 24]] },
+            { type: 'line', pts: [[50, 24], [12, 90]] },
+            { type: 'line', pts: [[50, 24], [88, 90]] }],
+
+            'ㅋ': [{ type: 'line', pts: [[12, 22], [88, 22], [88, 90]] },
+            { type: 'line', pts: [[12, 54], [80, 54]] }],
+
+            /* ㅌ = 3획
+               ①위가로(좌→우)
+               ②가운데 가로(좌→우)
+               ③왼쪽 세로에서 아래가로 연결(위에서 내려와 우로)
+               구현: ①[12, 14]→[88, 14]  ②[12, 50]→[88, 50]  ③[12, 14]→[12, 88]→[88, 88] */
+            'ㅌ': [{ type: 'line', pts: [[12, 14], [88, 14]] },
+            { type: 'line', pts: [[12, 50], [88, 50]] },
+            { type: 'line', pts: [[12, 14], [12, 88], [88, 88]] }],
+
+            'ㅍ': [{ type: 'line', pts: [[12, 22], [88, 22]] },
+            { type: 'line', pts: [[32, 22], [32, 86]] },
+            { type: 'line', pts: [[68, 22], [68, 86]] },
+            { type: 'line', pts: [[12, 86], [88, 86]] }],
+
+            'ㅎ': [{ type: 'line', pts: [[36, 4], [64, 4]] },
+            { type: 'line', pts: [[12, 26], [88, 26]] },
+            { type: 'circle', cx: 50, cy: 68, rx: 28, ry: 28 }],
+
+            /* ── 세로 모음 ──
+               기준: 세로줄은 항상 전체 높이(0~100) 사용
+               가지는 세로줄 중간~끝 지점에서 뻗어나감 */
+            'ㅏ': [{ type: 'line', pts: [[28, 5], [28, 95]] },
+            { type: 'line', pts: [[28, 50], [90, 50]] }],
+
+            'ㅑ': [{ type: 'line', pts: [[28, 5], [28, 95]] },
+            { type: 'line', pts: [[28, 28], [90, 28]] },
+            { type: 'line', pts: [[28, 65], [90, 65]] }],
+
+            'ㅓ': [{ type: 'line', pts: [[10, 50], [72, 50]] },
+            { type: 'line', pts: [[72, 5], [72, 95]] }],
+
+            'ㅕ': [{ type: 'line', pts: [[10, 28], [72, 28]] },
+            { type: 'line', pts: [[10, 65], [72, 65]] },
+            { type: 'line', pts: [[72, 5], [72, 95]] }],
+
+            'ㅣ': [{ type: 'line', pts: [[50, 5], [50, 95]] }],
+
+            /* ㅐ: ①왼세로(전체높이) ②가로가지 ③오른세로(전체높이) */
+            'ㅐ': [{ type: 'line', pts: [[20, 5], [20, 95]] },
+            { type: 'line', pts: [[20, 50], [62, 50]] },
+            { type: 'line', pts: [[76, 5], [76, 95]] }],
+
+            'ㅒ': [{ type: 'line', pts: [[20, 5], [20, 95]] },
+            { type: 'line', pts: [[20, 30], [62, 30]] },
+            { type: 'line', pts: [[20, 68], [62, 68]] },
+            { type: 'line', pts: [[76, 5], [76, 95]] }],
+
+            /* ㅔ: ①가로가지 ②왼세로(전체높이) ③오른세로(전체높이) */
+            'ㅔ': [{ type: 'line', pts: [[10, 50], [56, 50]] },
+            { type: 'line', pts: [[56, 5], [56, 95]] },
+            { type: 'line', pts: [[80, 5], [80, 95]] }],
+
+            'ㅖ': [{ type: 'line', pts: [[10, 30], [56, 30]] },
+            { type: 'line', pts: [[10, 68], [56, 68]] },
+            { type: 'line', pts: [[56, 5], [56, 95]] },
+            { type: 'line', pts: [[80, 5], [80, 95]] }],
+
+            /* ── 가로 모음 ── */
+            'ㅗ': [{ type: 'line', pts: [[50, 14], [50, 60]] },
+            { type: 'line', pts: [[10, 60], [90, 60]] }],
+
+            'ㅛ': [{ type: 'line', pts: [[30, 14], [30, 60]] },
+            { type: 'line', pts: [[70, 14], [70, 60]] },
+            { type: 'line', pts: [[10, 60], [90, 60]] }],
+
+            'ㅜ': [{ type: 'line', pts: [[10, 40], [90, 40]] },
+            { type: 'line', pts: [[50, 40], [50, 88]] }],
+
+            'ㅠ': [{ type: 'line', pts: [[10, 40], [90, 40]] },
+            { type: 'line', pts: [[30, 40], [30, 88]] },
+            { type: 'line', pts: [[70, 40], [70, 88]] }],
+
+            'ㅡ': [{ type: 'line', pts: [[10, 50], [90, 50]] }]
+        };
+
+        /* ── 배치 영역 계산 (200×200 px) ── */
+        function getBoxes(jung, jong) {
+            var isH = H_VOWEL[jung] ? true : false;
+            var hasCx = COMPLEX_JUNG[jung] ? true : false;
+            var hasJ = jong ? true : false;
+
+            if (!isH) {
+                if (hasJ) {
+                    return {
+                        cB: [10, 10, 100, 100],
+                        jgB: [112, 8, 78, 122],
+                        jnB: [18, 118, 164, 70]
+                    };
+                } else {
+                    return {
+                        cB: [8, 18, 108, 162],
+                        jgB: [118, 8, 72, 172]
+                    };
+                }
+            } else {
+                if (hasCx) {
+                    if (hasJ) {
+                        return {
+                            cB: [10, 8, 92, 80],
+                            jgB: [10, 90, 180, 52],
+                            jnB: [34, 145, 132, 48],
+                            cxLeft: true
+                        };
+                    } else {
+                        return {
+                            cB: [10, 8, 92, 90],
+                            jgB: [10, 100, 180, 82],
+                            cxLeft: true
+                        };
+                    }
+                } else {
+                    if (hasJ) {
+                        return {
+                            cB: [44, 8, 112, 76],
+                            jgB: [12, 86, 176, 54],
+                            jnB: [38, 142, 124, 50]
+                        };
+                    } else {
+                        return {
+                            cB: [44, 8, 112, 90],
+                            jgB: [12, 100, 176, 82]
+                        };
+                    }
+                }
+            }
+        }
+
+        /* ── 단위 획 → px 변환 ── */
+        function mapS(stroke, bx, by, bw, bh) {
+            if (stroke.type === 'circle') {
+                /* 정원에 가깝게: 영역의 가로/세로 중 작은 쪽 기준으로 반지름 통일 */
+                var rPx = Math.min(stroke.rx / 100 * bw, stroke.ry / 100 * bh);
+                return {
+                    type: 'circle',
+                    cx: bx + stroke.cx / 100 * bw,
+                    cy: by + stroke.cy / 100 * bh,
+                    rx: rPx,
+                    ry: rPx
+                };
+            }
+            return {
+                type: 'line',
+                pts: stroke.pts.map(function (p) { return [bx + p[0] / 100 * bw, by + p[1] / 100 * bh]; })
+            };
+        }
+
+        function jamoSt(jamo, bx, by, bw, bh) {
+            var src = JAMO_DATA[jamo];
+            if (!src) return [];
+            return src.map(function (s) { return mapS(s, bx, by, bw, bh); });
+        }
+
+        function groupSt(jamos, bx, by, bw, bh) {
+            var n = jamos.length, out = [];
+            for (var k = 0; k < n; k++) {
+                out = out.concat(jamoSt(jamos[k], bx + bw / n * k, by, bw / n, bh));
+            }
+            return out;
+        }
+
+        /* 복합모음: 가로부분(ㅗ/ㅜ 등)은 왼쪽 위, 세로부분(ㅏ/ㅓ/ㅣ 등)은 오른쪽 전체높이
+           세로모음이 '병원'처럼 충분히 길게 나오도록 vw 확보 + 전체 높이 사용 */
+        function complexJungSt(parts, jgB, boxes) {
+            var bx = jgB[0], by = jgB[1], bw = jgB[2], bh = jgB[3];
+            var p0 = parts[0], p1 = parts[1];
+            var out = [];
+            var cB_top = (boxes && boxes.cB) ? boxes.cB[1] : by;
+            var v_top = cB_top;
+            var v_height = (by + bh) - v_top;
+            if (p1 === 'ㅣ') {
+                /* ㅚ,ㅟ,ㅢ: 세로줄(ㅣ)은 오른쪽 끝, 전체 높이 */
+                var hw = Math.round(bw * 0.66);
+                out = out.concat(jamoSt(p0, bx, by, hw, bh));
+                out = out.concat(jamoSt('ㅣ', bx + hw, v_top, bw - hw, v_height));
+            } else {
+                /* ㅘ,ㅙ,ㅝ,ㅞ: 가로모음(좌상) + 세로모음(우, 전체높이) */
+                var hw = Math.round(bw * 0.46), vw = bw - hw;
+                /* 가로모음은 위쪽 60% 영역에 */
+                out = out.concat(jamoSt(p0, bx, by, hw, Math.round(bh * 0.62)));
+                /* 세로모음(ㅏ/ㅓ/ㅐ/ㅔ)은 오른쪽 전체 높이 */
+                out = out.concat(jamoSt(p1, bx + hw, v_top, vw, v_height));
+            }
+            return out;
+        }
+
+        /* ── 음절 전체 획 생성 ── */
+        function buildSyllableStrokes(ch) {
+            var d = decompose(ch);
+            if (!d) return jamoSt(ch, 20, 20, 160, 160);
+
+            var cho = CHO[d.cho], jung = JUNG[d.jung];
+            var jong = d.jong > 0 ? JONG[d.jong] : null;
+            var boxes = getBoxes(jung, jong);
+            var cB = boxes.cB, jgB = boxes.jgB, jnB = boxes.jnB;
+
+            var st = [];
+            /* 초성 */
+            var cList = DOUBLE_CHO[cho] ? DOUBLE_CHO[cho] : [cho];
+            st = st.concat(groupSt(cList, cB[0], cB[1], cB[2], cB[3]));
+            /* 중성 */
+            if (COMPLEX_JUNG[jung]) {
+                st = st.concat(complexJungSt(COMPLEX_JUNG[jung], jgB, boxes));
+            } else {
+                st = st.concat(jamoSt(jung, jgB[0], jgB[1], jgB[2], jgB[3]));
+            }
+            /* 종성 */
+            if (jong && jnB) {
+                var jList = DOUBLE_JONG[jong] ? DOUBLE_JONG[jong] : [jong];
+                st = st.concat(groupSt(jList, jnB[0], jnB[1], jnB[2], jnB[3]));
+            }
+            return st;
+        }
+
+        /* ── SVG 렌더 헬퍼 ── */
+        /* 완성된 원 (반시계: rotate90 → dashoffset 방향이 반시계) */
+        /* ㅇ 그리기: 12시(위)에서 시작해 반시계방향(왼쪽으로).
+           각도 theta: -90도(12시)에서 시작, 반시계는 각도가 감소.
+           SVG 좌표는 y가 아래로 증가하므로,
+           x = cx + r*sin(-t), y = cy - r*cos(-t) 형태로 12시 시작 반시계 구현 */
+        function circlePointAt(s, frac) {
+            /* frac 0~1, 12시에서 반시계로 frac*360도 진행 */
+            var ang = -Math.PI / 2 - frac * 2 * Math.PI;   /* 음수방향 = 반시계 */
+            return [s.cx + s.rx * Math.cos(ang), s.cy + s.ry * Math.sin(ang)];
+        }
+        function circleArcPath(s, prog) {
+            /* prog(0~1)만큼의 호를 path로 생성 (12시 시작, 반시계) */
+            if (prog <= 0) return '';
+            if (prog >= 1) prog = 0.9999;
+            var steps = Math.max(8, Math.round(48 * prog));
+            var d = '';
+            for (var i = 0; i <= steps; i++) {
+                var f = prog * (i / steps);
+                var p = circlePointAt(s, f);
+                d += (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1);
+            }
+            return d;
+        }
+        function circleFullSVG(s, color, width) {
+            /* 완성된 원: 거의 한 바퀴 + 살짝 겹쳐 닫기 */
+            var d = '';
+            var steps = 56;
+            for (var i = 0; i <= steps; i++) {
+                var f = (i / steps);
+                var p = circlePointAt(s, f);
+                d += (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1);
+            }
+            return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + width +
+                '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+        }
+        function circlePartSVG(s, prog, color, width) {
+            var d = circleArcPath(s, prog);
+            if (!d) {
+                /* 시작점 점만 표시 */
+                var p = circlePointAt(s, 0);
+                return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (width / 2).toFixed(1) + '" fill="' + color + '"/>';
+            }
+            var sp = circlePointAt(s, 0);
+            return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + width +
+                '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+                '<circle cx="' + sp[0].toFixed(1) + '" cy="' + sp[1].toFixed(1) + '" r="6" fill="' + color + '"/>';
+        }
+
+        function strokeFullSVG(s, color, width) {
+            if (s.type === 'circle') return circleFullSVG(s, color, width);
+            var pts = s.pts;
+            if (!pts || pts.length < 2) return '';
+            var d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+            for (var i = 1; i < pts.length; i++) d += ' L' + pts[i][0].toFixed(1) + ',' + pts[i][1].toFixed(1);
+            return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + width +
+                '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+        }
+
+        function partialLine(pts, prog) {
+            if (prog >= 1 || pts.length < 2) return pts;
+            var total = 0, segs = [];
+            for (var i = 1; i < pts.length; i++) {
+                var dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1];
+                segs.push(Math.sqrt(dx * dx + dy * dy)); total += segs[segs.length - 1];
+            }
+            var tgt = total * prog, acc = 0, out = [pts[0]];
+            for (var i = 1; i < pts.length; i++) {
+                if (acc + segs[i - 1] <= tgt) { out.push(pts[i]); acc += segs[i - 1]; }
+                else { var r = segs[i - 1] > 0 ? (tgt - acc) / segs[i - 1] : 0; out.push([pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * r, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * r]); break; }
+            }
+            return out;
+        }
+
+        /* ── 획순 상태 ── */
+        var sWord = '', sChars = [], sIdx = 0;
+        var sStrokes = [], sStep = 0, sSubProg = 0;
+        var sTimer = null, sIsPlaying = false;
+
+        function setupStroke(word) {
+            sWord = word; sChars = [];
+            for (var i = 0; i < word.length; i++) { var c = word[i]; if (c.trim()) sChars.push(c); }
+            sIdx = 0; sIsPlaying = false; clearTimeout(sTimer);
+            var tabs = document.getElementById('strokeTabs');
+            tabs.innerHTML = '';
+            sChars.forEach(function (ch, i) {
+                var b = document.createElement('button');
+                b.className = 'stroke-tab' + (i === 0 ? ' on' : '');
+                b.textContent = ch;
+                b.setAttribute('data-i', i);
+                b.onclick = function () { selectSChar(parseInt(this.getAttribute('data-i'))); };
+                tabs.appendChild(b);
+            });
+            loadSChar(0);
+        }
+
+        function selectSChar(i) {
+            sIdx = i; sIsPlaying = false; clearTimeout(sTimer);
+            document.getElementById('sPlayBtn').textContent = '▶ 자동';
+            document.querySelectorAll('.stroke-tab').forEach(function (b, j) { b.classList.toggle('on', j === i); });
+            loadSChar(i);
+        }
+
+        function loadSChar(i) {
+            sStrokes = buildSyllableStrokes(sChars[i]);
+            sStep = 0; sSubProg = 0;
+            startAutoDraw();
+        }
+
+        function drawStroke() {
+            var svg = document.getElementById('strokeSVG');
+            if (!svg) return;
+            var n = sStrokes.length, html = '';
+            for (var i = 0; i < sStep && i < n; i++) html += strokeFullSVG(sStrokes[i], '#2255DD', 9);
+            if (sStep < n) {
+                var cur = sStrokes[sStep];
+                if (cur.type === 'circle') {
+                    html += circlePartSVG(cur, sSubProg, '#EE1111', 10);
+                } else {
+                    var pPts = partialLine(cur.pts, sSubProg);
+                    if (pPts.length >= 2) {
+                        var pd = 'M' + pPts[0][0].toFixed(1) + ',' + pPts[0][1].toFixed(1);
+                        for (var i = 1; i < pPts.length; i++) pd += ' L' + pPts[i][0].toFixed(1) + ',' + pPts[i][1].toFixed(1);
+                        html += '<path d="' + pd + '" stroke="#EE1111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+                    }
+                    if (cur.pts && cur.pts.length > 0) {
+                        html += '<circle cx="' + cur.pts[0][0].toFixed(1) + '" cy="' + cur.pts[0][1].toFixed(1) + '" r="6" fill="#EE1111"/>';
+                    }
+                }
+            }
+            html += '<text x="192" y="18" text-anchor="end" font-size="13" fill="#bbb" font-family="sans-serif">' + Math.min(sStep, n) + '/' + n + '획</text>';
+            svg.innerHTML = html;
+        }
+
+        function startAutoDraw() {
+            sIsPlaying = true;
+            document.getElementById('sPlayBtn').textContent = '⏸ 멈춤';
+            if (sStep >= sStrokes.length) { sStep = 0; sSubProg = 0; }
+            clearTimeout(sTimer); stepAutoDraw();
+        }
+        function stepAutoDraw() {
+            if (!sIsPlaying) { drawStroke(); return; }
+            drawStroke();
+            var n = sStrokes.length;
+            if (sStep >= n) {
+                sIsPlaying = false;
+                document.getElementById('sPlayBtn').textContent = '▶ 자동';
+                document.getElementById('strokeMsg').textContent = '✓ 완성! 잘했어요! 🎉';
+                return;
+            }
+            document.getElementById('strokeMsg').textContent = (sStep + 1) + '번째 획을 써요!';
+            var isCircle = (sStrokes[sStep].type === 'circle');
+            sSubProg += isCircle ? 0.07 : 0.14;
+            if (sSubProg >= 1) { sSubProg = 0; sStep++; sTimer = setTimeout(stepAutoDraw, 220); }
+            else { sTimer = setTimeout(stepAutoDraw, 40); }
+        }
+        function sTogglePlay() {
+            if (sIsPlaying) { sIsPlaying = false; clearTimeout(sTimer); document.getElementById('sPlayBtn').textContent = '▶ 자동'; document.getElementById('strokeMsg').textContent = '잠깐 멈췄어요'; }
+            else { if (sStep >= sStrokes.length) { sStep = 0; sSubProg = 0; } startAutoDraw(); }
+        }
+        function sPrev() {
+            sIsPlaying = false; clearTimeout(sTimer); document.getElementById('sPlayBtn').textContent = '▶ 자동';
+            if (sSubProg > 0) { sSubProg = 0; } else if (sStep > 0) { sStep--; sSubProg = 0; }
+            drawStroke();
+            document.getElementById('strokeMsg').textContent = Math.min(sStep, sStrokes.length) + '획까지 그렸어요';
+        }
+        function sReset() {
+            sIsPlaying = false; clearTimeout(sTimer); document.getElementById('sPlayBtn').textContent = '▶ 자동';
+            sStep = 0; sSubProg = 0; drawStroke();
+            document.getElementById('strokeMsg').textContent = '▶ 버튼을 눌러 따라 써보세요!';
+        }
+
+        /* =====================================================
+           문장 만들기 v4 — 의미 기반 자연스러운 한국어 문장 생성
+           낱말별 의미 그룹(크기, 맛, 온도, 거리 등)과 동사별 목적어
+           유형을 세밀하게 매칭하여 조합마다 자연스러운 문장을 생성.
+        ===================================================== */
+
+        /* ── 조사 처리 ── */
+        function hasJong(word) {
+            var last = word[word.length - 1];
+            var c = last.charCodeAt(0) - 0xAC00;
+            if (c < 0 || c > 11171) return false;
+            return (c % 28) !== 0;
+        }
+        function jongType(word) {
+            var last = word[word.length - 1];
+            var c = last.charCodeAt(0) - 0xAC00;
+            if (c < 0 || c > 11171) return 'none';
+            var j = c % 28;
+            if (j === 0) return 'none';
+            if (j === 8) return 'rieul';
+            return 'other';
+        }
+        /* 은/는 */
+        function J_eun(w) {
+            if (w === '나') return '나는'; if (w === '저') return '저는'; if (w === '우리') return '우리는';
+            return w + (hasJong(w) ? '은' : '는');
+        }
+        /* 이/가 */
+        function J_i(w) {
+            if (w === '나') return '내가'; if (w === '저') return '제가'; if (w === '우리') return '우리가'; if (w === '누구') return '누가';
+            return w + (hasJong(w) ? '이' : '가');
+        }
+        /* 을/를 */
+        function J_eul(w) {
+            if (w === '나') return '나를';
+            return w + (hasJong(w) ? '을' : '를');
+        }
+        /* 와/과 */
+        function J_wa(w) { return w + (hasJong(w) ? '과' : '와'); }
+        /* 에 / 에서 / 로 */
+        function J_e(w) { return w + '에'; }
+        function J_eseo(w) { return w + '에서'; }
+        function J_ro(w) { return w + (jongType(w) === 'none' || jongType(w) === 'rieul' ? '로' : '으로'); }
+        /* 이다 (서술격 조사) */
+        function J_ida(w) { return w + (hasJong(w) ? '이다' : '다'); }
+        function J_ieyo(w) { return w + (hasJong(w) ? '이에요' : '예요'); }
+        /* 도 */
+        function J_do(w) { return w + '도'; }
+        /* 아/야 (호격) */
+        function J_a(w) { return w + (hasJong(w) ? '아' : '야'); }
+        /* 께/께서 (높임 대상) */
+        var HIGH = { '할머니': 1, '할아버지': 1, '선생님': 1, '엄마': 1, '아빠': 1, '교수님': 1 };
+        function isHigh(w) { return HIGH[w] ? true : false; }
+
+        /* ── 서술어 활용 정보 ── */
+        function getVerb(name) {
+            for (var i = 0; i < DATA.verb.items.length; i++) if (DATA.verb.items[i].name === name) return DATA.verb.items[i];
+            return null;
+        }
+        function getEmotion(name) {
+            for (var i = 0; i < DATA.emotion.items.length; i++) if (DATA.emotion.items[i].name === name) return DATA.emotion.items[i];
+            return null;
+        }
+        /* 낱말 카테고리 */
+        function wordCat(w) {
+            if (['나', '우리', '친구', '엄마', '아빠', '할머니', '할아버지', '선생님', '형', '오빠', '언니', '누나', '동생', '아기', '어린이'].indexOf(w) >= 0) return 'person';
+            for (var i = 0; i < DATA.animal.items.length; i++)if (DATA.animal.items[i].name === w) return 'animal';
+            for (var i = 0; i < DATA.food.items.length; i++)if (DATA.food.items[i].name === w) return 'food';
+            for (var i = 0; i < DATA.place.items.length; i++)if (DATA.place.items[i].name === w) return 'place';
+            for (var i = 0; i < DATA.object.items.length; i++)if (DATA.object.items[i].name === w) return 'object';
+            if (getVerb(w)) return 'verb';
+            if (getEmotion(w)) return 'emotion';
+            return 'noun';
+        }
+        /* 서술어 종류: 'state'(형용사) | 'action'(동사) | 'emotion' | null */
+        function predType(w) {
+            var v = getVerb(w);
+            if (v) return v.filter;       /* 'state' or 'action' */
+            if (getEmotion(w)) return 'emotion';
+            return null;
+        }
+
+        /* ── 형용사 의미 그룹 ── */
+        function adjSemantic(P) {
+            if (['크다', '작다'].indexOf(P) >= 0) return 'size';
+            if (['멀다', '가깝다'].indexOf(P) >= 0) return 'distance';
+            if (['넓다', '좁다'].indexOf(P) >= 0) return 'space';
+            if (['빠르다', '느리다'].indexOf(P) >= 0) return 'speed';
+            if (['맛있다'].indexOf(P) >= 0) return 'taste';
+            if (['재미있다'].indexOf(P) >= 0) return 'fun';
+            if (['따뜻하다', '차갑다'].indexOf(P) >= 0) return 'temp';
+            if (['예쁘다'].indexOf(P) >= 0) return 'beauty';
+            if (['착하다', '친절하다'].indexOf(P) >= 0) return 'kind';
+            if (['좋다'].indexOf(P) >= 0) return 'good';
+            if (['많다'].indexOf(P) >= 0) return 'amount';
+            if (['조용하다', '시끄럽다'].indexOf(P) >= 0) return 'noise';
+            if (['깨끗하다'].indexOf(P) >= 0) return 'clean';
+            if (['필요하다'].indexOf(P) >= 0) return 'need';
+            return 'general';
+        }
+
+        /* ── 동사 의미 그룹 ── */
+        function verbSemantic(P) {
+            if (['먹다', '마시다'].indexOf(P) >= 0) return 'eat';
+            if (['가다', '오다'].indexOf(P) >= 0) return 'go';
+            if (['읽다'].indexOf(P) >= 0) return 'read';
+            if (['쓰다'].indexOf(P) >= 0) return 'write';
+            if (['그리다'].indexOf(P) >= 0) return 'draw';
+            if (['놀다'].indexOf(P) >= 0) return 'play';
+            if (['자다'].indexOf(P) >= 0) return 'sleep';
+            if (['뛰다', '달리기'].indexOf(P) >= 0) return 'run';
+            if (['공부하다'].indexOf(P) >= 0) return 'study';
+            if (['웃다'].indexOf(P) >= 0) return 'laugh';
+            if (['울다'].indexOf(P) >= 0) return 'cry';
+            if (['도와주다'].indexOf(P) >= 0) return 'help';
+            if (['사랑하다'].indexOf(P) >= 0) return 'love';
+            return 'general';
+        }
+
+        /* 서술어 활용형 */
+        function predPresent(w) {
+            var v = getVerb(w); if (v && v.forms) return v.forms['현재'];
+            var e = getEmotion(w); if (e && e.forms && e.forms['현재']) return e.forms['현재'];
+            return w;
+        }
+        function predPast(w) {
+            var v = getVerb(w); if (v && v.forms && v.forms['과거']) return v.forms['과거'];
+            var e = getEmotion(w); if (e && e.forms && e.forms['과거']) return e.forms['과거'];
+            return w;
+        }
+        function predPolite(w) {
+            var v = getVerb(w); if (v && v.forms && v.forms['요']) return v.forms['요'];
+            var e = getEmotion(w); if (e && e.forms && e.forms['요']) return e.forms['요'];
+            return w;
+        }
+        function predAdverb(w) {
+            var v = getVerb(w); if (v && v.forms && v.forms['부사']) return v.forms['부사'];
+            var e = getEmotion(w); if (e && e.forms && e.forms['부사']) return e.forms['부사'];
+            return w;
+        }
+        function predAdj(w) {
+            var v = getVerb(w); if (v && v.forms && v.forms['관형']) return v.forms['관형'];
+            var e = getEmotion(w); if (e && e.forms && e.forms['관형']) return e.forms['관형'];
+            return w;
+        }
+
+        /* ── 문장 생성 핵심 ──
+           word1, word2 두 낱말을 받아 자연스러운 문장 배열 반환 */
+        function makeExamples(w1, w2, callback) {
+            var sents = buildSentences(w1, w2);
+            /* 중복 제거 */
+            var seen = {}, out = [];
+            for (var i = 0; i < sents.length; i++) {
+                var t = sents[i].trim();
+                if (t && !seen[t]) { seen[t] = 1; out.push(t); }
+            }
+            callback(out.slice(0, 5));
+        }
+
+        function buildSentences(w1, w2) {
+            var c1 = wordCat(w1), c2 = wordCat(w2);
+            var t1 = predType(w1), t2 = predType(w2);
+
+            /* 어느 쪽이 서술어인지 판별 → 항상 (명사 N, 서술어 P) 정렬 */
+            var N, P, ptype;
+            if (t2) { N = w1; P = w2; ptype = t2; }
+            else if (t1) { N = w2; P = w1; ptype = t1; }
+            else { /* 둘 다 명사 */
+                return nounNoun(w1, w2, c1, c2);
+            }
+            var ncat = wordCat(N);
+
+            if (ptype === 'state') return nounAdj(N, P, ncat);
+            if (ptype === 'emotion') return nounEmotion(N, P, ncat);
+            if (ptype === 'action') return nounVerb(N, P, ncat);
+            return [J_eun(N) + ' ' + predPresent(P) + '.'];
+        }
+
+        /* ── 명사 + 형용사(상태) ── */
+        function nounAdj(N, P, ncat) {
+            var pres = predPresent(P), pol = predPolite(P), past = predPast(P);
+            var adj = predAdj(P);
+            var sem = adjSemantic(P);
+            var out = [];
+
+            if (ncat === 'place') {
+                if (sem === 'distance') {
+                    out.push(J_eun(N) + ' 우리 집에서 ' + pol + '.');
+                    out.push(J_e(N) + ' 걸어서 갈 수 있을 만큼 ' + pol + '.');
+                    out.push(J_e(N) + ' 가는 길이 ' + pres + '.');
+                    out.push(N + '까지 얼마나 ' + (P === '멀다' ? '먼' : '가까운') + '지 몰라요.');
+                } else if (sem === 'space') {
+                    out.push(J_i(N) + ' 정말 ' + pol + '.');
+                    out.push(adj + ' ' + J_eseo(N) + ' 뛰어놀았어요.');
+                    out.push(J_i(N) + ' 생각보다 ' + past + '.');
+                } else if (sem === 'noise') {
+                    out.push(J_i(N) + ' 아주 ' + pol + '.');
+                    out.push(adj + ' ' + J_eseo(N) + ' 공부했어요.');
+                    out.push(J_eseo(N) + ' ' + predAdverb(P) + ' 해 주세요.');
+                    out.push(J_i(N) + ' 너무 ' + past + '.');
+                } else if (sem === 'clean') {
+                    out.push(J_i(N) + ' 아주 ' + pol + '.');
+                    out.push(J_eul(N) + ' ' + predAdverb(P) + ' 청소했어요.');
+                    out.push(adj + ' ' + J_i(N) + ' 좋아요.');
+                } else if (sem === 'fun') {
+                    out.push(J_eseo(N) + ' 하는 활동이 ' + pol + '.');
+                    out.push(J_e(N) + ' 가면 ' + adj + ' 것이 많아요.');
+                    out.push(J_eun(N) + ' ' + adj + ' 곳이에요.');
+                    out.push(J_e(N) + ' 가는 게 제일 ' + pol + '.');
+                } else if (sem === 'good') {
+                    out.push(J_i(N) + ' 정말 ' + pol + '.');
+                    out.push(J_eun(N) + ' 내가 제일 좋아하는 곳이에요.');
+                    out.push(J_e(N) + ' 가면 기분이 ' + pol + '.');
+                } else if (sem === 'size') {
+                    out.push(J_i(N) + ' 정말 ' + pol + '.');
+                    out.push(adj + ' ' + J_e(N) + ' 가 봤어요.');
+                    out.push(J_eun(N) + ' 생각보다 ' + past + '.');
+                } else {
+                    out.push(J_i(N) + ' ' + pol + '.');
+                    out.push(J_eun(N) + ' 정말 ' + adj + ' 곳이에요.');
+                    out.push(J_e(N) + ' 가면 ' + pres + '.');
+                }
+            } else if (ncat === 'food') {
+                if (sem === 'taste') {
+                    out.push(J_i(N) + ' 정말 ' + pol + '.');
+                    out.push(adj + ' ' + J_eul(N) + ' 먹고 싶어요.');
+                    out.push('엄마가 만든 ' + J_i(N) + ' 제일 ' + pol + '.');
+                    out.push(J_eul(N) + ' ' + predAdverb(P) + ' 먹었어요.');
+                } else if (sem === 'temp') {
+                    out.push(adj + ' ' + J_eul(N) + ' 먹었어요.');
+                    out.push(J_i(N) + ' 아직 ' + pol + '.');
+                    out.push(J_i(N) + ' 너무 ' + (P === '차갑다' ? '차가워서 이가 시려요.' : '뜨거워서 식혀야 해요.'));
+                } else if (sem === 'size') {
+                    out.push(J_i(N) + ' 정말 ' + pol + '.');
+                    out.push(adj + ' ' + J_eul(N) + ' 하나 주세요.');
+                    out.push(J_i(N) + ' 생각보다 ' + past + '.');
+                } else if (sem === 'good') {
+                    out.push(J_i(N) + ' 제일 ' + pol + '.');
+                    out.push('나는 ' + J_i(N) + ' ' + pol + '.');
+                    out.push(J_eun(N) + ' 언제 먹어도 ' + pol + '.');
+                } else if (sem === 'amount') {
+                    out.push(J_i(N) + ' 정말 ' + pol + '.');
+                    out.push(J_i(N) + ' 이렇게 ' + adj + ' 줄 몰랐어요.');
+                    out.push(adj + ' ' + J_eul(N) + ' 다 먹었어요.');
+                } else {
+                    out.push(J_i(N) + ' ' + pol + '.');
+                    out.push(adj + ' ' + J_i(N) + ' 좋아요.');
+                    out.push('이 ' + J_eun(N) + ' 정말 ' + pres + '.');
+                }
+            } else if (ncat === 'animal') {
+                if (sem === 'size') {
+                    out.push(J_i(N) + ' 정말 ' + pol + '.');
+                    out.push(adj + ' ' + J_eul(N) + ' 봤어요.');
+                    out.push(J_eun(N) + ' 생각보다 ' + past + '.');
+                    out.push('동물원에서 본 ' + J_eun(N) + ' 아주 ' + past + '.');
+                } else if (sem === 'speed') {
+                    out.push(J_eun(N) + ' 정말 ' + pol + '.');
+                    out.push(J_i(N) + ' ' + predAdverb(P) + ' 달려요.');
+                    out.push(adj + ' ' + J_i(N) + ' 멋있어요.');
+                } else if (sem === 'beauty') {
+                    out.push(J_i(N) + ' 참 ' + pol + '.');
+                    out.push(adj + ' ' + J_eul(N) + ' 보고 싶어요.');
+                    out.push('우리 집 ' + J_eun(N) + ' 아주 ' + pol + '.');
+                } else if (sem === 'kind') {
+                    out.push(J_eun(N) + ' 참 ' + pol + '.');
+                    out.push(adj + ' ' + J_i(N) + ' 좋아요.');
+                    out.push('우리 ' + J_eun(N) + ' 정말 ' + pol + '.');
+                } else if (sem === 'good') {
+                    out.push(J_i(N) + ' 제일 ' + pol + '.');
+                    out.push('나는 ' + J_i(N) + ' ' + pol + '.');
+                    out.push(J_eun(N) + ' 정말 ' + adj + ' 동물이에요.');
+                } else {
+                    out.push(J_i(N) + ' 참 ' + pol + '.');
+                    out.push(J_eun(N) + ' 정말 ' + pres + '.');
+                    out.push(adj + ' ' + J_i(N) + ' 좋아요.');
+                }
+            } else if (ncat === 'object') {
+                if (sem === 'size') {
+                    out.push('이 ' + J_eun(N) + ' 너무 ' + pol + '.');
+                    out.push(adj + ' ' + J_eul(N) + ' 가져왔어요.');
+                    out.push('이 ' + J_eun(N) + ' 생각보다 ' + past + '.');
+                } else if (sem === 'good') {
+                    out.push('이 ' + J_eun(N) + ' 정말 ' + pol + '.');
+                    out.push(adj + ' ' + J_eul(N) + ' 찾고 있어요.');
+                    out.push('나는 이 ' + J_i(N) + ' ' + pol + '.');
+                } else if (sem === 'need') {
+                    out.push(J_i(N) + ' ' + pol + '.');
+                    out.push(J_eun(N) + ' 꼭 ' + adj + ' 거예요.');
+                    out.push(adj + ' ' + J_eul(N) + ' 사야 해요.');
+                } else if (sem === 'clean') {
+                    out.push(J_i(N) + ' 아주 ' + pol + '.');
+                    out.push(J_eul(N) + ' ' + predAdverb(P) + ' 닦았어요.');
+                    out.push(adj + ' ' + J_i(N) + ' 좋아요.');
+                } else {
+                    out.push('이 ' + J_eun(N) + ' ' + pol + '.');
+                    out.push(J_eun(N) + ' 정말 ' + pres + '.');
+                    out.push(adj + ' ' + J_eul(N) + ' 갖고 싶어요.');
+                }
+            } else if (ncat === 'person') {
+                if (sem === 'kind' || sem === 'beauty') {
+                    if (isHigh(N)) {
+                        out.push(N + '께서는 정말 ' + adj + ' 분이에요.');
+                        out.push(J_eun(N) + ' 참 ' + pol + '.');
+                        out.push(adj + ' ' + J_i(N) + ' 좋아요.');
+                    } else {
+                        out.push(J_eun(N) + ' 정말 ' + pol + '.');
+                        out.push(J_eun(N) + ' 참 ' + adj + ' 사람이에요.');
+                        out.push(adj + ' ' + J_i(N) + ' 좋아요.');
+                    }
+                } else if (sem === 'size' || sem === 'speed') {
+                    out.push(J_i(N) + ' 정말 ' + pol + '.');
+                    out.push(J_eun(N) + ' 우리 반에서 제일 ' + pol + '.');
+                    out.push(J_eun(N) + ' 작년보다 더 ' + past + '.');
+                } else if (sem === 'good') {
+                    if (isHigh(N)) {
+                        out.push(J_eun(N) + ' 정말 ' + adj + ' 분이에요.');
+                        out.push(N + '께서 ' + pol + '.');
+                    } else {
+                        out.push(J_eun(N) + ' 정말 ' + pol + '.');
+                        out.push(J_i(N) + ' 제일 ' + pol + '.');
+                        out.push(J_wa(N) + ' 함께하면 ' + pol + '.');
+                    }
+                } else {
+                    if (isHigh(N)) {
+                        out.push(N + '께서는 ' + pol + '.');
+                        out.push(J_eun(N) + ' 참 ' + pres + '.');
+                    } else {
+                        out.push(J_eun(N) + ' ' + pol + '.');
+                        out.push(J_i(N) + ' 정말 ' + pres + '.');
+                        out.push(J_eun(N) + ' 참 ' + adj + ' 사람이에요.');
+                    }
+                }
+            } else {
+                out.push(J_i(N) + ' ' + pol + '.');
+                out.push(J_eun(N) + ' 정말 ' + pres + '.');
+                out.push(adj + ' ' + J_i(N) + ' 좋아요.');
+            }
+            return out;
+        }
+
+        /* ── 명사 + 기분(감정 형용사) ── */
+        function nounEmotion(N, P, ncat) {
+            var pres = predPresent(P), pol = predPolite(P), past = predPast(P);
+            var adj = predAdj(P);
+            var out = [];
+
+            /* 감정별 세분화 */
+            var isPositive = ['기쁘다', '신나다', '행복하다', '뿌듯하다', '설레다'].indexOf(P) >= 0;
+            var isNegative = ['슬프다', '화나다', '무섭다', '부끄럽다', '외롭다'].indexOf(P) >= 0;
+            var isNeutral = ['심심하다', '졸리다', '배고프다', '궁금하다', '놀라다'].indexOf(P) >= 0;
+
+            if (ncat === 'place') {
+                if (isPositive) {
+                    out.push(J_e(N) + ' 가면 ' + pol + '.');
+                    out.push(J_eseo(N) + ' 놀면 기분이 ' + pol + '.');
+                    out.push(J_e(N) + ' 갔더니 정말 ' + past + '.');
+                    out.push(J_e(N) + ' 가고 싶어요. 가면 ' + pol + '.');
+                } else if (isNegative) {
+                    if (P === '무섭다') {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_eseo(N) + ' ' + adj + ' 이야기를 들었어요.');
+                        out.push(J_e(N) + ' 혼자 가면 ' + pol + '.');
+                    } else if (P === '외롭다') {
+                        out.push(J_eseo(N) + ' 혼자 있으면 ' + pol + '.');
+                        out.push(adj + ' ' + J_e(N) + ' 같이 가 줘요.');
+                    } else {
+                        out.push(J_eseo(N) + ' ' + adj + ' 일이 있었어요.');
+                        out.push(J_e(N) + ' 갔다가 ' + past + '.');
+                    }
+                } else {
+                    if (P === '심심하다') {
+                        out.push(J_eseo(N) + ' 할 게 없어서 ' + pol + '.');
+                        out.push(J_e(N) + ' 가도 ' + pol + '.');
+                    } else if (P === '궁금하다') {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_e(N) + ' 가면 뭐가 있는지 ' + pol + '.');
+                        out.push(adj + ' ' + J_e(N) + ' 가 봐요.');
+                    } else if (P === '졸리다') {
+                        out.push(J_eseo(N) + ' ' + pol + '.');
+                        out.push(J_e(N) + ' 가면 ' + pol + '.');
+                    } else if (P === '배고프다') {
+                        out.push(J_eseo(N) + ' 밥을 못 먹어서 ' + pol + '.');
+                        out.push(J_e(N) + ' 가니까 ' + past + '.');
+                    } else if (P === '놀라다') {
+                        out.push(J_eseo(N) + ' 깜짝 ' + past + '.');
+                        out.push(J_e(N) + ' 갔다가 ' + past + '.');
+                    } else {
+                        out.push(J_e(N) + ' 가면 ' + pol + '.');
+                    }
+                }
+            } else if (ncat === 'person') {
+                if (isPositive) {
+                    if (isHigh(N)) {
+                        out.push(N + '께서 ' + pol + '.');
+                        out.push(J_eul(N) + ' 만나면 ' + pol + '.');
+                        out.push(J_i(N) + ' ' + adj + ' 표정을 지었어요.');
+                    } else {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_eul(N) + ' 만나면 ' + pol + '.');
+                        out.push(J_wa(N) + ' 함께라서 ' + pol + '.');
+                        out.push(J_i(N) + ' ' + predAdverb(P) + ' 웃었어요.');
+                    }
+                } else if (isNegative) {
+                    if (isHigh(N)) {
+                        out.push(N + '께서 많이 ' + past + '.');
+                        out.push(J_eun(N) + ' ' + adj + ' 마음이에요.');
+                    } else {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_i(N) + ' 많이 ' + past + '.');
+                        if (P === '외롭다') out.push(J_i(N) + ' 혼자라서 ' + pol + '.');
+                        if (P === '화나다') out.push(J_i(N) + ' ' + adj + ' 표정이에요.');
+                        if (P === '부끄럽다') out.push(J_i(N) + ' 얼굴이 빨개졌어요.');
+                    }
+                } else {
+                    if (P === '심심하다') {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_wa(N) + ' 같이 놀면 안 ' + pol + '.');
+                        out.push(J_i(N) + ' ' + predAdverb(P) + ' 해요.');
+                    } else if (P === '졸리다') {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_i(N) + ' 너무 ' + (isHigh(N) ? '졸려 하세요.' : '졸려 해요.'));
+                        out.push(adj + ' ' + J_i(N) + ' 하품을 했어요.');
+                    } else if (P === '배고프다') {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_i(N) + ' 배가 꼬르륵 소리가 나요.');
+                        out.push(adj + ' ' + J_i(N) + ' 밥을 먹었어요.');
+                    } else if (P === '궁금하다') {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_i(N) + ' 뭘 하는지 ' + pol + '.');
+                    } else if (P === '놀라다') {
+                        out.push(J_i(N) + ' 깜짝 ' + past + '.');
+                        out.push(J_i(N) + ' 너무 ' + (isHigh(N) ? '놀라셨어요.' : past + '.'));
+                    } else {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                    }
+                }
+            } else if (ncat === 'animal') {
+                if (isPositive) {
+                    out.push(J_eul(N) + ' 보면 ' + pol + '.');
+                    out.push(J_wa(N) + ' 놀면 ' + pol + '.');
+                    out.push(J_i(N) + ' 있어서 ' + pol + '.');
+                } else if (isNegative) {
+                    if (P === '무섭다') {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_eun(N) + ' 좀 ' + pol + '.');
+                        out.push(adj + ' ' + J_eun(N) + ' 만지기 싫어요.');
+                    } else {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_eul(N) + ' 보니까 ' + past + '.');
+                    }
+                } else {
+                    if (P === '궁금하다') {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_i(N) + ' 뭘 먹는지 ' + pol + '.');
+                        out.push(J_i(N) + ' 어디 사는지 ' + pol + '.');
+                    } else if (P === '놀라다') {
+                        out.push(J_eul(N) + ' 보고 ' + past + '.');
+                        out.push(J_i(N) + ' 갑자기 나타나서 ' + past + '.');
+                    } else {
+                        out.push(J_eul(N) + ' 보면 ' + pol + '.');
+                        out.push(J_i(N) + ' 있으면 ' + pol + '.');
+                    }
+                }
+            } else if (ncat === 'food') {
+                if (P === '배고프다') {
+                    out.push(J_i(N) + ' 먹고 싶어서 ' + pol + '.');
+                    out.push(J_eul(N) + ' 보니까 ' + past + '.');
+                    out.push(adj + ' 데 ' + J_eul(N) + ' 먹고 싶어요.');
+                } else if (P === '궁금하다') {
+                    out.push(J_i(N) + ' 무슨 맛인지 ' + pol + '.');
+                    out.push(J_eun(N) + ' 어떻게 만드는지 ' + pol + '.');
+                } else if (P === '놀라다') {
+                    out.push(J_i(N) + ' 이렇게 맛있는 줄 몰라서 ' + past + '.');
+                    out.push(J_eul(N) + ' 보고 ' + past + '.');
+                } else if (isPositive) {
+                    out.push(J_eul(N) + ' 먹으면 ' + pol + '.');
+                    out.push(adj + ' ' + J_eul(N) + ' 먹을 때 기분이 좋아요.');
+                    out.push(J_i(N) + ' 있어서 ' + pol + '.');
+                } else if (isNegative) {
+                    out.push(J_eul(N) + ' 못 먹어서 ' + pol + '.');
+                    out.push(J_i(N) + ' 없어서 ' + past + '.');
+                } else {
+                    out.push(J_eul(N) + ' 보니까 ' + pol + '.');
+                    out.push(J_eun(N) + ' 먹으면 ' + pol + '.');
+                }
+            } else if (ncat === 'object') {
+                if (isPositive) {
+                    out.push(J_eul(N) + ' 받아서 ' + pol + '.');
+                    out.push(adj + ' ' + J_eul(N) + ' 갖고 있어요.');
+                    out.push(J_i(N) + ' 새로 생겨서 ' + pol + '.');
+                } else if (isNegative) {
+                    if (P === '무섭다') {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                    } else {
+                        out.push(J_eul(N) + ' 잃어버려서 ' + pol + '.');
+                        out.push(J_i(N) + ' 없어져서 ' + past + '.');
+                    }
+                } else if (P === '궁금하다') {
+                    out.push(J_i(N) + ' 어떻게 쓰는지 ' + pol + '.');
+                    out.push('이 ' + J_eun(N) + ' 뭔지 ' + pol + '.');
+                } else {
+                    out.push(J_eul(N) + ' 보면 ' + pol + '.');
+                    out.push(J_i(N) + ' 있으면 ' + pol + '.');
+                }
+            } else {
+                out.push(J_i(N) + ' ' + pol + '.');
+                out.push(J_eun(N) + ' 정말 ' + pres + '.');
+            }
+            return out;
+        }
+
+        /* ── 명사 + 동사(움직임) ── */
+        function nounVerb(N, P, ncat) {
+            var pres = predPresent(P), pol = predPolite(P), past = predPast(P);
+            var adj = predAdj(P);
+            var vsem = verbSemantic(P);
+            var out = [];
+
+            if (vsem === 'eat') {
+                if (ncat === 'food') {
+                    out.push(J_eul(N) + ' 맛있게 ' + pol + '.');
+                    out.push('오늘 점심에 ' + J_eul(N) + ' ' + past + '.');
+                    out.push(J_eul(N) + ' ' + (P === '먹다' ? '먹고' : '마시고') + ' 싶어요.');
+                    out.push('동생이 ' + J_eul(N) + ' ' + pol + '.');
+                    out.push('우리 같이 ' + J_eul(N) + ' ' + (P === '먹다' ? '먹을까요?' : '마실까요?'));
+                } else if (ncat === 'person') {
+                    if (isHigh(N)) {
+                        out.push(N + '께서 맛있게 ' + pol + '.');
+                        out.push(J_wa(N) + ' 함께 ' + past + '.');
+                    } else {
+                        out.push(J_i(N) + ' 맛있게 ' + pol + '.');
+                        out.push(J_wa(N) + ' 같이 ' + pol + '.');
+                        out.push(J_i(N) + ' 밥을 잘 ' + pres + '.');
+                    }
+                } else if (ncat === 'animal') {
+                    out.push(J_i(N) + ' 밥을 ' + pol + '.');
+                    out.push(J_i(N) + ' 맛있게 ' + pol + '.');
+                    out.push(J_e(N) + ' 먹이를 줬어요.');
+                } else if (ncat === 'place') {
+                    out.push(J_eseo(N) + ' 밥을 ' + past + '.');
+                    out.push(J_eseo(N) + ' 맛있게 ' + pol + '.');
+                    out.push(J_e(N) + ' 가서 ' + past + '.');
+                } else {
+                    out.push(J_eul(N) + ' ' + pol + '.');
+                    out.push(J_eul(N) + ' ' + past + '.');
+                }
+            } else if (vsem === 'go') {
+                if (ncat === 'place') {
+                    out.push(J_e(N) + ' ' + pol + '.');
+                    out.push('우리 ' + J_e(N) + ' 같이 ' + (P === '가다' ? '갈까요?' : '올까요?') );
+                    out.push(J_e(N) + ' ' + (P === '가다' ? '가고' : '오고') + ' 싶어요.');
+                    out.push('오늘 ' + J_e(N) + ' ' + past + '.');
+                    out.push(J_ro(N) + ' 출발해요!');
+                } else if (ncat === 'person') {
+                    if (isHigh(N)) {
+                        out.push(N + '께서 ' + pol + '.');
+                        out.push(N + '께서 학교에 ' + pol + '.');
+                    } else {
+                        out.push(J_i(N) + ' 학교에 ' + pol + '.');
+                        out.push(J_wa(N) + ' 같이 ' + pol + '.');
+                        out.push(J_eun(N) + ' 집에 ' + past + '.');
+                    }
+                } else if (ncat === 'animal') {
+                    out.push(J_i(N) + ' ' + (P === '가다' ? '저쪽으로' : '이쪽으로') + ' ' + pol + '.');
+                    out.push(J_i(N) + ' 집으로 ' + past + '.');
+                    out.push(J_i(N) + ' 밖에 나' + (P === '가다' ? '갔어요.' : '왔어요.'));
+                } else {
+                    out.push(J_i(N) + ' ' + pol + '.');
+                    out.push(J_eun(N) + ' ' + past + '.');
+                }
+            } else if (vsem === 'read') {
+                if (ncat === 'object') {
+                    out.push(J_eul(N) + ' 재미있게 ' + past + '.');
+                    out.push('나는 매일 ' + J_eul(N) + ' ' + pol + '.');
+                    out.push(adj + ' ' + J_i(N) + ' 재미있어요.');
+                    out.push(J_eul(N) + ' 다 읽고 싶어요.');
+                } else if (ncat === 'person') {
+                    if (isHigh(N)) {
+                        out.push(N + '께서 책을 ' + pol + '.');
+                    } else {
+                        out.push(J_i(N) + ' 책을 ' + pol + '.');
+                        out.push(J_eun(N) + ' 책 읽는 것을 좋아해요.');
+                        out.push(J_i(N) + ' 도서관에서 ' + pol + '.');
+                    }
+                } else if (ncat === 'place') {
+                    out.push(J_eseo(N) + ' 책을 ' + past + '.');
+                    out.push(J_eseo(N) + ' 조용히 ' + pol + '.');
+                } else {
+                    out.push(J_eul(N) + ' ' + pol + '.');
+                    out.push(J_eul(N) + ' 재미있게 ' + past + '.');
+                }
+            } else if (vsem === 'write') {
+                if (ncat === 'object') {
+                    out.push(J_e(N) + ' 글을 ' + past + '.');
+                    out.push(J_e(N) + ' 이름을 ' + pol + '.');
+                    out.push(J_ro(N) + ' 편지를 ' + past + '.');
+                } else if (ncat === 'person') {
+                    if (isHigh(N)) {
+                        out.push(N + '께서 글을 ' + pol + '.');
+                    } else {
+                        out.push(J_i(N) + ' 글을 ' + pol + '.');
+                        out.push(J_eun(N) + ' 글씨를 예쁘게 ' + pol + '.');
+                        out.push(J_i(N) + ' 일기를 ' + past + '.');
+                    }
+                } else if (ncat === 'place') {
+                    out.push(J_eseo(N) + ' 글을 ' + past + '.');
+                    out.push(J_eseo(N) + ' 편지를 ' + pol + '.');
+                } else {
+                    out.push(J_eul(N) + ' ' + pol + '.');
+                }
+            } else if (vsem === 'draw') {
+                if (ncat === 'animal') {
+                    out.push(J_eul(N) + ' ' + pol + '.');
+                    out.push(J_eul(N) + ' 예쁘게 ' + past + '.');
+                    out.push(adj + ' ' + J_i(N) + ' 귀여워요.');
+                    out.push('스케치북에 ' + J_eul(N) + ' ' + past + '.');
+                } else if (ncat === 'food') {
+                    out.push(J_eul(N) + ' ' + pol + '.');
+                    out.push(J_eul(N) + ' 예쁘게 ' + past + '.');
+                    out.push('맛있는 ' + J_eul(N) + ' ' + pol + '.');
+                } else if (ncat === 'object') {
+                    out.push(J_eul(N) + ' ' + pol + '.');
+                    out.push(J_eul(N) + ' 색칠해서 ' + past + '.');
+                } else if (ncat === 'person') {
+                    out.push(J_i(N) + ' 그림을 ' + pol + '.');
+                    out.push(J_eun(N) + ' 그림을 잘 ' + pol + '.');
+                    out.push(J_i(N) + ' 예쁘게 ' + past + '.');
+                } else if (ncat === 'place') {
+                    out.push(J_eseo(N) + ' 그림을 ' + past + '.');
+                    out.push(J_eul(N) + ' ' + past + '.');
+                } else {
+                    out.push(J_eul(N) + ' ' + pol + '.');
+                }
+            } else if (vsem === 'play') {
+                if (ncat === 'place') {
+                    out.push(J_eseo(N) + ' 신나게 ' + past + '.');
+                    out.push(J_eseo(N) + ' 친구들이랑 ' + pol + '.');
+                    out.push(J_e(N) + ' 가서 ' + pol + '.');
+                    out.push(J_eseo(N) + ' 재미있게 ' + past + '.');
+                } else if (ncat === 'person') {
+                    if (isHigh(N)) {
+                        out.push(J_wa(N) + ' 같이 ' + past + '.');
+                    } else {
+                        out.push(J_wa(N) + ' 같이 ' + pol + '.');
+                        out.push(J_i(N) + ' 밖에서 ' + pol + '.');
+                        out.push(J_wa(N) + ' 신나게 ' + past + '.');
+                    }
+                } else if (ncat === 'animal') {
+                    out.push(J_wa(N) + ' 같이 ' + pol + '.');
+                    out.push(J_i(N) + ' 밖에서 뛰어' + pol + '.');
+                    out.push(J_wa(N) + ' 재미있게 ' + past + '.');
+                } else if (ncat === 'object') {
+                    out.push(J_ro(N) + ' ' + pol + '.');
+                    out.push(J_eul(N) + ' 가지고 ' + pol + '.');
+                    out.push(J_ro(N) + ' 재미있게 ' + past + '.');
+                } else {
+                    out.push(J_wa(N) + ' ' + pol + '.');
+                    out.push(J_eun(N) + ' ' + past + '.');
+                }
+            } else if (vsem === 'study') {
+                if (ncat === 'place') {
+                    out.push(J_eseo(N) + ' 열심히 ' + past + '.');
+                    out.push(J_eseo(N) + ' ' + pol + '.');
+                    out.push(J_e(N) + ' 가서 ' + pol + '.');
+                } else if (ncat === 'person') {
+                    if (isHigh(N)) {
+                        out.push(N + '께서 열심히 ' + pol + '.');
+                    } else {
+                        out.push(J_i(N) + ' 열심히 ' + pol + '.');
+                        out.push(J_eun(N) + ' 매일 ' + pol + '.');
+                        out.push(J_wa(N) + ' 같이 ' + pol + '.');
+                    }
+                } else if (ncat === 'object') {
+                    out.push(J_ro(N) + ' ' + pol + '.');
+                    out.push(J_eul(N) + ' 보면서 ' + past + '.');
+                } else {
+                    out.push(J_eun(N) + ' ' + pol + '.');
+                    out.push(J_i(N) + ' 열심히 ' + pres + '.');
+                }
+            } else if (vsem === 'sleep') {
+                if (ncat === 'place') {
+                    out.push(J_eseo(N) + ' ' + past + '.');
+                    out.push(J_eseo(N) + ' 푹 ' + past + '.');
+                    out.push(J_eseo(N) + ' 잠이 들었어요.');
+                } else if (ncat === 'person') {
+                    if (isHigh(N)) {
+                        out.push(N + '께서 주무세요.');
+                        out.push(N + '께서 푹 주무셨어요.');
+                    } else {
+                        out.push(J_i(N) + ' 쿨쿨 ' + pol + '.');
+                        out.push(J_i(N) + ' 푹 ' + past + '.');
+                        out.push(J_i(N) + ' 벌써 잠들었어요.');
+                    }
+                } else if (ncat === 'animal') {
+                    out.push(J_i(N) + ' 쿨쿨 ' + pol + '.');
+                    out.push(J_i(N) + ' 새근새근 ' + pol + '.');
+                    out.push(J_eun(N) + ' 따뜻한 곳에서 ' + pol + '.');
+                } else {
+                    out.push(J_i(N) + ' ' + pol + '.');
+                }
+            } else if (vsem === 'run') {
+                if (ncat === 'place') {
+                    out.push(J_eseo(N) + ' 신나게 ' + past + '.');
+                    out.push(J_eseo(N) + ' 열심히 ' + pol + '.');
+                    out.push(J_eul(N) + ' 달리며 ' + past + '.');
+                } else if (ncat === 'person') {
+                    out.push(J_i(N) + ' 빠르게 ' + pol + '.');
+                    out.push(J_eun(N) + ' 정말 빠르게 ' + pres + '.');
+                    out.push(J_wa(N) + ' 같이 ' + past + '.');
+                } else if (ncat === 'animal') {
+                    out.push(J_i(N) + ' 빠르게 ' + pol + '.');
+                    out.push(J_i(N) + ' 신나게 ' + pol + '.');
+                    out.push(J_eun(N) + ' 정말 빠르게 ' + pres + '.');
+                } else {
+                    out.push(J_i(N) + ' ' + pol + '.');
+                }
+            } else if (vsem === 'laugh') {
+                if (ncat === 'person') {
+                    if (isHigh(N)) {
+                        out.push(N + '께서 활짝 ' + pol + '.');
+                        out.push(N + '께서 기분 좋게 ' + past + '.');
+                    } else {
+                        out.push(J_i(N) + ' 하하하 ' + pol + '.');
+                        out.push(J_i(N) + ' 활짝 ' + past + '.');
+                        out.push(adj + ' ' + J_i(N) + ' 예뻐요.');
+                    }
+                } else if (ncat === 'animal') {
+                    out.push(J_eul(N) + ' 보고 ' + past + '.');
+                    out.push(J_i(N) + ' 재미있어서 ' + past + '.');
+                } else if (ncat === 'place') {
+                    out.push(J_eseo(N) + ' 크게 ' + past + '.');
+                    out.push(J_eseo(N) + ' 친구들이 ' + pol + '.');
+                } else {
+                    out.push(J_eul(N) + ' 보고 ' + past + '.');
+                }
+            } else if (vsem === 'cry') {
+                if (ncat === 'person') {
+                    if (isHigh(N)) {
+                        out.push(N + '께서 ' + past + '.');
+                    } else {
+                        out.push(J_i(N) + ' 엉엉 ' + past + '.');
+                        out.push(J_i(N) + ' 슬퍼서 ' + past + '.');
+                        out.push(adj + ' ' + J_eul(N) + ' 달래 줬어요.');
+                    }
+                } else if (ncat === 'animal') {
+                    out.push(J_eul(N) + ' 보고 ' + past + '.');
+                    out.push(J_i(N) + ' 슬퍼서 ' + past + '.');
+                } else {
+                    out.push(J_i(N) + ' ' + pol + '.');
+                }
+            } else if (vsem === 'help') {
+                if (ncat === 'person') {
+                    if (isHigh(N)) {
+                        out.push(J_eul(N) + ' ' + past + '.');
+                        out.push(N + '께 ' + pol + '.');
+                    } else {
+                        out.push(J_eul(N) + ' ' + past + '.');
+                        out.push(J_i(N) + ' 나를 ' + pol + '.');
+                        out.push(J_wa(N) + ' 서로 ' + pol + '.');
+                    }
+                } else if (ncat === 'animal') {
+                    out.push(J_eul(N) + ' ' + past + '.');
+                    out.push('다친 ' + J_eul(N) + ' ' + past + '.');
+                } else if (ncat === 'place') {
+                    out.push(J_eseo(N) + ' 사람들을 ' + past + '.');
+                } else {
+                    out.push(J_eul(N) + ' ' + pol + '.');
+                }
+            } else if (vsem === 'love') {
+                if (ncat === 'person') {
+                    if (isHigh(N)) {
+                        out.push(J_eul(N) + ' ' + pol + '.');
+                        out.push(N + '께서 나를 ' + pol + '.');
+                        out.push(J_eun(N) + ' 우리를 많이 ' + pol + '.');
+                    } else {
+                        out.push(J_eul(N) + ' ' + pol + '.');
+                        out.push(J_wa(N) + ' 서로 ' + pol + '.');
+                        out.push(J_eun(N) + ' 내가 제일 ' + adj + ' 사람이에요.');
+                    }
+                } else if (ncat === 'animal') {
+                    out.push(J_eul(N) + ' 정말 ' + pol + '.');
+                    out.push('나는 ' + J_eul(N) + ' ' + pol + '.');
+                    out.push(J_eun(N) + ' 내가 제일 ' + adj + ' 동물이에요.');
+                } else if (ncat === 'food') {
+                    out.push(J_eul(N) + ' 정말 ' + pol + '.');
+                    out.push('나는 ' + J_eul(N) + ' ' + pol + '.');
+                    out.push(J_eun(N) + ' 내가 제일 좋아하는 음식이에요.');
+                } else if (ncat === 'place') {
+                    out.push(J_eul(N) + ' ' + pol + '.');
+                    out.push('나는 ' + J_eul(N) + ' ' + pol + '.');
+                    out.push(J_eun(N) + ' 내가 제일 좋아하는 곳이에요.');
+                } else {
+                    out.push(J_eul(N) + ' ' + pol + '.');
+                    out.push('나는 ' + J_eul(N) + ' 정말 ' + pol + '.');
+                }
+            } else {
+                /* 일반 동사 */
+                if (ncat === 'person') {
+                    if (isHigh(N)) {
+                        out.push(N + '께서 ' + pol + '.');
+                        out.push(N + '께서 ' + past + '.');
+                    } else {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_eun(N) + ' 열심히 ' + pres + '.');
+                        out.push(J_wa(N) + ' 같이 ' + past + '.');
+                    }
+                } else if (ncat === 'animal') {
+                    out.push(J_i(N) + ' ' + pol + '.');
+                    out.push(J_eun(N) + ' ' + past + '.');
+                } else if (ncat === 'place') {
+                    out.push(J_eseo(N) + ' ' + past + '.');
+                    out.push(J_eseo(N) + ' ' + pol + '.');
+                } else if (ncat === 'food') {
+                    out.push(J_eul(N) + ' ' + pol + '.');
+                    out.push(J_eul(N) + ' ' + past + '.');
+                } else if (ncat === 'object') {
+                    out.push(J_eul(N) + ' ' + pol + '.');
+                    out.push(J_ro(N) + ' ' + past + '.');
+                } else {
+                    out.push(J_i(N) + ' ' + pol + '.');
+                    out.push(J_eun(N) + ' ' + pres + '.');
+                }
+            }
+            return out;
+        }
+
+        /* ── 명사 + 명사 ── */
+        function nounNoun(w1, w2, c1, c2) {
+            var out = [];
+
+            /* 장소 + (사람/동물/사물/음식) */
+            if (c1 === 'place' && (c2 === 'person' || c2 === 'animal' || c2 === 'object' || c2 === 'food')) {
+                out.push(J_e(w1) + ' ' + J_i(w2) + ' 있어요.');
+                if (c2 === 'person') {
+                    out.push(J_eun(w2) + ' ' + J_eseo(w1) + ' 놀아요.');
+                    out.push(J_i(w2) + ' ' + J_e(w1) + ' 갔어요.');
+                } else if (c2 === 'animal') {
+                    out.push(J_eseo(w1) + ' ' + J_eul(w2) + ' 봤어요.');
+                    out.push(J_e(w1) + ' ' + J_i(w2) + ' 살아요.');
+                } else if (c2 === 'food') {
+                    out.push(J_eseo(w1) + ' ' + J_eul(w2) + ' 먹었어요.');
+                    out.push(J_eseo(w1) + ' ' + J_eul(w2) + ' 팔아요.');
+                } else {
+                    out.push(J_eseo(w1) + ' ' + J_eul(w2) + ' 찾았어요.');
+                    out.push(J_eun(w2) + ' ' + J_e(w1) + ' 있어요.');
+                }
+            } else if (c2 === 'place' && (c1 === 'person' || c1 === 'animal' || c1 === 'object' || c1 === 'food')) {
+                out.push(J_e(w2) + ' ' + J_i(w1) + ' 있어요.');
+                if (c1 === 'person') {
+                    out.push(J_eun(w1) + ' ' + J_e(w2) + ' 갔어요.');
+                    out.push(J_i(w1) + ' ' + J_eseo(w2) + ' 놀아요.');
+                } else if (c1 === 'animal') {
+                    out.push(J_eseo(w2) + ' ' + J_eul(w1) + ' 봤어요.');
+                    out.push(J_i(w1) + ' ' + J_e(w2) + ' 살아요.');
+                } else if (c1 === 'food') {
+                    out.push(J_eseo(w2) + ' ' + J_eul(w1) + ' 먹었어요.');
+                    out.push(J_eseo(w2) + ' ' + J_eul(w1) + ' 샀어요.');
+                } else {
+                    out.push(J_eseo(w2) + ' ' + J_eul(w1) + ' 찾았어요.');
+                }
+            /* 사람/동물 + 음식 */
+            } else if ((c1 === 'person' || c1 === 'animal') && c2 === 'food') {
+                out.push(J_eun(w1) + ' ' + J_eul(w2) + ' 좋아해요.');
+                out.push(J_i(w1) + ' ' + J_eul(w2) + ' 먹어요.');
+                out.push(J_wa(w1) + ' 같이 ' + J_eul(w2) + ' 먹고 싶어요.');
+                if (c1 === 'person') out.push(J_i(w1) + ' ' + J_eul(w2) + ' 만들었어요.');
+            } else if (c1 === 'food' && (c2 === 'person' || c2 === 'animal')) {
+                out.push(J_eun(w2) + ' ' + J_eul(w1) + ' 좋아해요.');
+                out.push(J_i(w2) + ' ' + J_eul(w1) + ' 먹어요.');
+                out.push(J_wa(w2) + ' 같이 ' + J_eul(w1) + ' 먹고 싶어요.');
+            /* 사람/동물 + 물건 */
+            } else if ((c1 === 'person' || c1 === 'animal') && c2 === 'object') {
+                out.push(J_eun(w1) + ' ' + J_eul(w2) + ' 가지고 있어요.');
+                out.push(J_i(w1) + ' ' + J_eul(w2) + ' 좋아해요.');
+                out.push(J_i(w1) + ' ' + J_ro(w2) + ' 놀아요.');
+            } else if (c1 === 'object' && (c2 === 'person' || c2 === 'animal')) {
+                out.push(J_eun(w2) + ' ' + J_eul(w1) + ' 가지고 있어요.');
+                out.push(J_i(w2) + ' ' + J_eul(w1) + ' 좋아해요.');
+                out.push(J_i(w2) + ' ' + J_ro(w1) + ' 놀아요.');
+            /* 사람 + 사람 */
+            } else if (c1 === 'person' && c2 === 'person') {
+                out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 친구예요.');
+                out.push(J_i(w1) + ' ' + J_wa(w2) + ' 함께 놀아요.');
+                out.push(J_eun(w1) + ' ' + J_wa(w2) + ' 사이가 좋아요.');
+                out.push(J_i(w1) + ' ' + J_eul(w2) + ' 좋아해요.');
+            /* 동물 + 동물 */
+            } else if (c1 === 'animal' && c2 === 'animal') {
+                out.push(J_wa(w1) + ' ' + J_i(w2) + ' 함께 놀아요.');
+                out.push(J_eun(w1) + ' ' + J_wa(w2) + ' 친구예요.');
+                out.push(J_i(w1) + ' ' + J_wa(w2) + ' 나란히 있어요.');
+                out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 같이 살아요.');
+            /* 음식 + 음식 */
+            } else if (c1 === 'food' && c2 === 'food') {
+                out.push(J_wa(w1) + ' ' + J_eul(w2) + ' 같이 먹었어요.');
+                out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 둘 다 맛있어요.');
+                out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 잘 어울려요.');
+                out.push(J_wa(w1) + ' ' + J_i(w2) + ' 제일 좋아요.');
+            /* 물건 + 물건 */
+            } else if (c1 === 'object' && c2 === 'object') {
+                out.push(J_wa(w1) + ' ' + J_i(w2) + ' 있어요.');
+                out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 둘 다 필요해요.');
+                out.push(J_wa(w1) + ' ' + J_eul(w2) + ' 가방에 넣었어요.');
+            /* 장소 + 장소 */
+            } else if (c1 === 'place' && c2 === 'place') {
+                out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 가까워요.');
+                out.push(J_eseo(w1) + ' ' + J_ro(w2) + ' 갔어요.');
+                out.push(J_wa(w1) + ' ' + J_e(w2) + ' 갔다 왔어요.');
+            /* 사람 + 동물 */
+            } else if (c1 === 'person' && c2 === 'animal') {
+                out.push(J_eun(w1) + ' ' + J_eul(w2) + ' 좋아해요.');
+                out.push(J_i(w1) + ' ' + J_wa(w2) + ' 산책해요.');
+                out.push(J_i(w1) + ' ' + J_eul(w2) + ' 키워요.');
+            } else if (c1 === 'animal' && c2 === 'person') {
+                out.push(J_eun(w2) + ' ' + J_eul(w1) + ' 좋아해요.');
+                out.push(J_i(w2) + ' ' + J_wa(w1) + ' 산책해요.');
+                out.push(J_i(w2) + ' ' + J_eul(w1) + ' 키워요.');
+            } else {
+                /* 일반 명사+명사 */
+                out.push(J_wa(w1) + ' ' + J_i(w2) + ' 있어요.');
+                out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 다 좋아요.');
+            }
+            return out;
+        }
+
+        /* ── 화면 상태 & UI ── */
+        var selW1 = '', selW2 = '', sW1CatI = 0, sW2CatI = 0;
+
+        var WORD_CATS_DEF = {
+            '사람·대명사': ['나', '우리', '친구', '엄마', '아빠', '할머니', '할아버지', '선생님', '형', '오빠', '언니', '누나', '동생', '아기', '어린이'],
+            '동물': null, '음식': null, '장소': null, '물건': null
+        };
+        var builtW1Cats = {}, builtW2Cats = {};
+
+        function buildWordCats() {
+            builtW1Cats = {};
+            builtW1Cats['사람·대명사'] = WORD_CATS_DEF['사람·대명사'];
+            builtW1Cats['동물'] = DATA.animal.items.map(function (x) { return x.name; });
+            builtW1Cats['음식'] = DATA.food.items.map(function (x) { return x.name; });
+            builtW1Cats['장소'] = DATA.place.items.map(function (x) { return x.name; });
+            builtW1Cats['물건'] = DATA.object.items.map(function (x) { return x.name; });
+            builtW2Cats = {};
+            builtW2Cats['서술어'] = DATA.verb.items.map(function (v) { return v.name; });
+            builtW2Cats['기분'] = DATA.emotion.items.map(function (v) { return v.name; });
+            builtW2Cats['음식'] = DATA.food.items.map(function (x) { return x.name; });
+            builtW2Cats['장소'] = DATA.place.items.map(function (x) { return x.name; });
+        }
+
+        function openSent() {
+            buildWordCats();
+            resetSent();
+            showScreen('sentence-screen');
+        }
+
+        function resetSent() {
+            selW1 = ''; selW2 = ''; sW1CatI = 0; sW2CatI = 0;
+            document.getElementById('dSubj').value = '';
+            document.getElementById('dPred').value = '';
+            renderSelBar();
+            document.getElementById('makeBtn').disabled = true;
+            renderW1Tabs(); renderW2Tabs();
+        }
+
+        function renderSelBar() {
+            var el = document.getElementById('selBar');
+            if (!selW1 && !selW2) { el.innerHTML = '<span class="sel-hint">아래에서 낱말을 두 개 골라보세요!</span>'; return; }
+            var h = '';
+            if (selW1) h += '<span class="sel-badge">① ' + selW1 + '</span>';
+            if (selW1 && selW2) h += '<span class="sel-plus">+</span>';
+            if (selW2) h += '<span class="sel-badge">② ' + selW2 + '</span>';
+            el.innerHTML = h;
+        }
+
+        function renderW1Tabs() {
+            var tabs = document.getElementById('subjTabs'); tabs.innerHTML = '';
+            Object.keys(builtW1Cats).forEach(function (k, i) {
+                var b = document.createElement('button');
+                b.className = 'cat-tab' + (i === sW1CatI ? ' on' : '');
+                b.textContent = k; b.setAttribute('data-i', i);
+                b.onclick = function () { sW1CatI = parseInt(this.getAttribute('data-i')); renderW1Tabs(); renderW1Chips(); };
+                tabs.appendChild(b);
+            });
+            renderW1Chips();
+        }
+        function renderW1Chips() {
+            var grid = document.getElementById('subjChips'); grid.innerHTML = '';
+            Object.values(builtW1Cats)[sW1CatI].forEach(function (w) {
+                var b = document.createElement('button');
+                b.className = 'w-chip' + (selW1 === w ? ' on' : '');
+                b.textContent = w;
+                b.onclick = function () { selW1 = w; renderSelBar(); document.getElementById('makeBtn').disabled = !(selW1 && selW2); renderW1Chips(); };
+                grid.appendChild(b);
+            });
+        }
+        function renderW2Tabs() {
+            var tabs = document.getElementById('predTabs'); tabs.innerHTML = '';
+            Object.keys(builtW2Cats).forEach(function (k, i) {
+                var b = document.createElement('button');
+                b.className = 'cat-tab' + (i === sW2CatI ? ' on' : '');
+                b.textContent = k; b.setAttribute('data-i', i);
+                b.onclick = function () { sW2CatI = parseInt(this.getAttribute('data-i')); renderW2Tabs(); renderW2Chips(); };
+                tabs.appendChild(b);
+            });
+            renderW2Chips();
+        }
+        function renderW2Chips() {
+            var grid = document.getElementById('predChips'); grid.innerHTML = '';
+            Object.values(builtW2Cats)[sW2CatI].forEach(function (w) {
+                var b = document.createElement('button');
+                b.className = 'w-chip' + (selW2 === w ? ' on' : '');
+                b.textContent = w;
+                b.onclick = function () { selW2 = w; renderSelBar(); document.getElementById('makeBtn').disabled = !(selW1 && selW2); renderW2Chips(); };
+                grid.appendChild(b);
+            });
+        }
+
+        function showSentences() { if (selW1 && selW2) renderSentModal(selW1, selW2); }
+        function doDirectSent() {
+            var s = document.getElementById('dSubj').value.trim();
+            var p = document.getElementById('dPred').value.trim();
+            if (!s || !p) { alert('낱말을 두 개 모두 입력해 주세요!'); return; }
+            renderSentModal(s, p);
+        }
+        function renderSentModal(w1, w2) {
+            document.getElementById('smWords').textContent = '"' + w1 + '" + "' + w2 + '"';
+            var list = document.getElementById('smList');
+            list.innerHTML = '';
+            makeExamples(w1, w2, function (sentences) {
+                list.innerHTML = '';
+                sentences.forEach(function (s) {
+                    var d = document.createElement('div');
+                    d.className = 'sm-item'; d.textContent = s;
+                    list.appendChild(d);
+                });
+            });
+            document.getElementById('sentModal').classList.add('open');
+        }
+        function closeSentModal() { document.getElementById('sentModal').classList.remove('open'); }
+        function onSentBg(e) { if (e.target === document.getElementById('sentModal')) closeSentModal(); }
+
+        /* =====================================================
+           화면 이동 & 카테고리
+        ===================================================== */
+        var curCat = '';
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('active'); });
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goHome() { sIsPlaying = false; clearTimeout(sTimer); showScreen('home'); }
+
+        function openCat(cat) {
+            curCat = cat;
+            var data = DATA[cat];
+            document.getElementById('detailTitle').textContent = data.title;
+            renderFilters(cat, data.filters);
+            renderItems(cat, data.items, 'all');
+            showScreen('detail');
+        }
+
+        function renderFilters(cat, filters) {
+            var row = document.getElementById('filterRow');
+            row.innerHTML = '';
+            filters.forEach(function (f, idx) {
+                var b = document.createElement('button');
+                b.className = 'filter-btn' + (idx === 0 ? ' fa-' + cat : '');
+                b.textContent = f.label;
+                b.setAttribute('data-fid', f.id);
+                b.onclick = function () {
+                    document.querySelectorAll('.filter-btn').forEach(function (x) { x.classList.remove('fa-' + cat); });
+                    b.classList.add('fa-' + cat);
+                    renderItems(cat, DATA[cat].items, f.id);
+                };
+                row.appendChild(b);
+            });
+        }
+
+        function renderItems(cat, items, fid) {
+            var grid = document.getElementById('itemGrid');
+            grid.innerHTML = '';
+            var list = fid === 'all' ? items : items.filter(function (it) { return it.filter === fid; });
+            list.forEach(function (item) {
+                var card = document.createElement('div');
+                card.className = 'item-card';
+                card.style.color = 'var(--' + cat + ')';
+                card.innerHTML = '<span class="item-emoji">' + item.emoji + '</span><div class="item-name">' + item.name + '</div>';
+                card.onclick = (function (it) { return function () { openModal(it, cat); }; })(item);
+                grid.appendChild(card);
+            });
+        }
+
+        /* =====================================================
+           낱말 모달
+        ===================================================== */
+        function openModal(item, cat) {
+            sIsPlaying = false; clearTimeout(sTimer);
+            document.getElementById('mEmoji').textContent = item.emoji;
+            document.getElementById('mWord').textContent = item.name;
+            /* 음절 박스 */
+            var sylRow = document.getElementById('mSyls');
+            sylRow.innerHTML = '';
+            var chars = [];
+            for (var i = 0; i < item.name.length; i++) {
+                var c = item.name[i];
+                if (c.trim()) chars.push(c);
+            }
+            chars.forEach(function (ch) {
+                var b = document.createElement('div');
+                b.className = 'syllable-box syl-' + cat;
+                b.textContent = ch;
+                sylRow.appendChild(b);
+            });
+            /* 획순 */
+            setupStroke(item.name);
+            /* 서술어 변형 */
+            var fb = document.getElementById('formsBox');
+            if (item.forms) {
+                fb.innerHTML = '<div class="forms-box"><div class="forms-title">📝 이렇게도 써요!</div><div class="forms-grid">'
+                    + '<div class="form-cell"><div class="form-role">기본형</div><div class="form-val">' + (item.forms['현재'] || '') + '</div></div>'
+                    + '<div class="form-cell"><div class="form-role">꾸며 쓸 때</div><div class="form-val">' + (item.forms['관형'] || '') + '~</div></div>'
+                    + '<div class="form-cell"><div class="form-role">어떻게</div><div class="form-val">' + (item.forms['부사'] || '') + '</div></div>'
+                    + '<div class="form-cell"><div class="form-role">지난 일</div><div class="form-val">' + (item.forms['과거'] || '') + '</div></div>'
+                    + '</div></div>';
+            } else {
+                fb.innerHTML = '';
+            }
+            /* 관련 낱말 */
+            var rb = document.getElementById('relBox');
+            rb.className = 'related-box bg-' + cat;
+            var chipsHtml = '';
+            if (item.related && item.related.length) {
+                chipsHtml = '<div class="related-title">관련 낱말</div><div class="chip-wrap" id="relChips"></div>';
+            }
+            rb.innerHTML = chipsHtml;
+            if (item.related && item.related.length) {
+                var cw = document.getElementById('relChips');
+                item.related.forEach(function (r) {
+                    var btn = document.createElement('button');
+                    btn.className = 'rel-chip rchip-' + cat;
+                    btn.textContent = r;
+                    btn.onclick = (function (rr, cc) {
+                        return function () { closeModal(); setTimeout(function () { openModal({ name: rr, emoji: '📝', related: [] }, cc); }, 100); };
+                    })(r, cat);
+                    cw.appendChild(btn);
+                });
+            }
+            /* 모달 표시 */
+            var box = document.getElementById('modalBox');
+            box.style.maxHeight = '92vh';
+            box.style.overflowY = 'auto';
+            document.getElementById('modal').classList.add('open');
+        }
+
+        function closeModal() { sIsPlaying = false; clearTimeout(sTimer); document.getElementById('sPlayBtn').textContent = '▶ 자동'; document.getElementById('modal').classList.remove('open'); }
+        function onModalBg(e) { if (e.target === document.getElementById('modal')) closeModal(); }
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); closeSentModal(); } });
+    </script>
+</body>
+
+</html>
