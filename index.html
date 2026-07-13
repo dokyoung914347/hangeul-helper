@@ -4,1026 +4,370 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>한글 도우미 ✨</title>
+    <title>한글 도우미 ✏️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --animal: #FF6B6B;
-            --animal-soft: #FFF0F0;
-            --food: #FF9F43;
-            --food-soft: #FFF7EE;
-            --job: #10AC84;
-            --job-soft: #E8FBF5;
-            --sport: #5F27CD;
-            --sport-soft: #F0EBFF;
-            --emotion: #48DBFB;
-            --emotion-soft: #E8FAFF;
-            --object: #FF9FF3;
-            --object-soft: #FFF0FE;
-            --place: #F9CA24;
-            --place-soft: #FFFDE8;
-            --verb: #6C5CE7;
-            --verb-soft: #F0EEFF;
-            --sentence: #00B894;
-            --sentence-soft: #E8FBF5;
-            --shadow: 0 8px 24px rgba(0, 0, 0, .10);
-            --shadow-hover: 0 16px 40px rgba(0, 0, 0, .15);
+            /* 크레용 카테고리 색 (부드럽게 조화) */
+            --animal: #ef6f6c;   --animal-soft: #fdecec;
+            --food: #f2994a;     --food-soft: #fdf0e4;
+            --job: #26b6a4;      --job-soft: #e2f7f4;
+            --sport: #5468d6;    --sport-soft: #e9edfb;
+            --emotion: #35a7d4;  --emotion-soft: #e6f4fb;
+            --object: #e372b8;   --object-soft: #fcebf5;
+            --place: #e0a83e;    --place-soft: #fbf2df;
+            --verb: #9a68d6;     --verb-soft: #f2eafb;
+            --adj: #d76a9e;      --adj-soft: #fbe9f2;
+            --vehicle: #5a86c9;  --vehicle-soft: #e9eef9;
+            --sentence: #22b586; --sentence-soft: #e3f7ef;
+
+            --ink: #37354a;
+            --ink-soft: #857f96;
+            --line: #ece7f2;
+            --paper: #fbf7f1;
+
+            --r-lg: 28px;
+            --r: 22px;
+            --r-sm: 16px;
+
+            --shadow-sm: 0 2px 6px rgba(55, 53, 74, .06);
+            --shadow: 0 10px 24px rgba(55, 53, 74, .09);
+            --shadow-lg: 0 22px 48px rgba(55, 53, 74, .16);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-            background: #F4F7FF;
+            font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(900px 500px at 12% -8%, #fdeede 0%, transparent 60%),
+                radial-gradient(1000px 600px at 100% 0%, #e9effc 0%, transparent 55%),
+                var(--paper);
             min-height: 100vh;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .screen {
-            display: none;
-            width: 100%;
-            min-height: 100vh;
-            padding: 24px 20px 40px;
+        .display { font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; }
+
+        .screen { display: none; width: 100%; min-height: 100vh; padding: 22px 20px 48px; }
+        .screen.active { display: block; }
+        .wrap { max-width: 920px; margin: 0 auto; }
+
+        /* ============ HOME ============ */
+        .home-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #fff; border-radius: 999px; padding: 7px 16px 7px 10px;
+            box-shadow: var(--shadow-sm); font-weight: 700; color: var(--ink-soft);
+            font-size: .95rem;
         }
+        .home-badge span { font-size: 1.2rem; }
 
-        .screen.active {
-            display: block;
+        .home-header { text-align: center; padding: 26px 0 34px; }
+        .mascot {
+            width: 96px; height: 96px; margin: 0 auto 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3.2rem; border-radius: 30px;
+            background: #fff; box-shadow: var(--shadow);
+            border: 3px dashed #f0d9bf;
+            animation: float 3.2s ease-in-out infinite;
         }
+        @keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
 
-        #home {
-            background: linear-gradient(160deg, #EEF2FF 0%, #F4F7FF 60%);
-        }
-
-        .home-header {
-            text-align: center;
-            padding: 30px 0 36px;
-        }
-
-        .home-header .mascot {
-            font-size: 4rem;
-            display: block;
-            margin-bottom: 8px;
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-
-            0%,
-            100% {
-                transform: translateY(0)
-            }
-
-            50% {
-                transform: translateY(-10px)
-            }
-        }
-
-        .home-header h1 {
-            font-size: 2.2rem;
-            font-weight: 900;
-            color: #2C3E50;
-            margin-bottom: 6px;
-        }
-
-        .home-header p {
-            font-size: 1.1rem;
-            color: #7F8C8D;
-            font-weight: 700;
-        }
+        .home-header h1 { font-size: 2.35rem; color: var(--ink); letter-spacing: -.5px; }
+        .home-header p { margin-top: 8px; font-size: 1.08rem; color: var(--ink-soft); font-weight: 500; }
 
         .category-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            max-width: 680px;
-            margin: 0 auto;
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
         }
-
-        @media(min-width:640px) {
-            .category-grid {
-                grid-template-columns: repeat(3, 1fr);
-                max-width: 900px;
-            }
-        }
+        @media (min-width: 640px) { .category-grid { grid-template-columns: repeat(3, 1fr); } }
 
         .cat-card {
-            background: #fff;
-            border-radius: 24px;
-            padding: 28px 16px 22px;
-            text-align: center;
-            cursor: pointer;
-            box-shadow: var(--shadow);
-            border-bottom: 5px solid transparent;
-            transition: transform .18s, box-shadow .18s;
-            position: relative;
-            overflow: hidden;
+            position: relative; background: #fff; border-radius: var(--r-lg);
+            padding: 26px 14px 20px; text-align: center; cursor: pointer;
+            box-shadow: var(--shadow-sm); border: 2px solid var(--line);
+            transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
         }
-
-        .cat-card::before {
-            content: '';
-            position: absolute;
-            top: -20px;
-            right: -20px;
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            opacity: .12;
-            transition: transform .3s;
-        }
-
-        .cat-card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .cat-card:hover::before {
-            transform: scale(1.6);
-        }
-
-        .cat-card:active {
-            transform: scale(.96);
-        }
-
-        .cat-card.animal {
-            border-color: var(--animal);
-        }
-
-        .cat-card.animal::before {
-            background: var(--animal);
-        }
-
-        .cat-card.food {
-            border-color: var(--food);
-        }
-
-        .cat-card.food::before {
-            background: var(--food);
-        }
-
-        .cat-card.job {
-            border-color: var(--job);
-        }
-
-        .cat-card.job::before {
-            background: var(--job);
-        }
-
-        .cat-card.sport {
-            border-color: var(--sport);
-        }
-
-        .cat-card.sport::before {
-            background: var(--sport);
-        }
-
-        .cat-card.emotion {
-            border-color: var(--emotion);
-        }
-
-        .cat-card.emotion::before {
-            background: var(--emotion);
-        }
-
-        .cat-card.object {
-            border-color: var(--object);
-        }
-
-        .cat-card.object::before {
-            background: var(--object);
-        }
-
-        .cat-card.place {
-            border-color: var(--place);
-        }
-
-        .cat-card.place::before {
-            background: var(--place);
-        }
-
-        .cat-card.verb {
-            border-color: var(--verb);
-        }
-
-        .cat-card.verb::before {
-            background: var(--verb);
-        }
-
-        .cat-card.sentence {
-            border-color: var(--sentence);
-        }
-
-        .cat-card.sentence::before {
-            background: var(--sentence);
-        }
+        .cat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .cat-card:active { transform: translateY(-1px) scale(.98); }
+        .cat-card:focus-visible { outline: 3px solid var(--sport); outline-offset: 3px; }
 
         .cat-emoji {
-            font-size: 3.4rem;
-            display: block;
-            margin-bottom: 12px;
+            width: 74px; height: 74px; margin: 0 auto 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.7rem; border-radius: 22px;
         }
+        .cat-name { font-size: 1.35rem; color: var(--ink); }
+        .cat-sub { font-size: .82rem; color: var(--ink-soft); font-weight: 700; margin-top: 3px; }
 
-        .cat-name {
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: #2C3E50;
-        }
+        /* 카테고리별 색 (타일 배경 + 테두리 + 이름색) */
+        .cat-card.animal .cat-emoji { background: var(--animal-soft); }   .cat-card.animal:hover { border-color: var(--animal); }
+        .cat-card.food .cat-emoji { background: var(--food-soft); }       .cat-card.food:hover { border-color: var(--food); }
+        .cat-card.job .cat-emoji { background: var(--job-soft); }         .cat-card.job:hover { border-color: var(--job); }
+        .cat-card.sport .cat-emoji { background: var(--sport-soft); }     .cat-card.sport:hover { border-color: var(--sport); }
+        .cat-card.emotion .cat-emoji { background: var(--emotion-soft); } .cat-card.emotion:hover { border-color: var(--emotion); }
+        .cat-card.object .cat-emoji { background: var(--object-soft); }   .cat-card.object:hover { border-color: var(--object); }
+        .cat-card.place .cat-emoji { background: var(--place-soft); }     .cat-card.place:hover { border-color: var(--place); }
+        .cat-card.verb .cat-emoji { background: var(--verb-soft); }       .cat-card.verb:hover { border-color: var(--verb); }
+        .cat-card.adj .cat-emoji { background: var(--adj-soft); }         .cat-card.adj:hover { border-color: var(--adj); }
+        .cat-card.vehicle .cat-emoji { background: var(--vehicle-soft); }     .cat-card.vehicle:hover { border-color: var(--vehicle); }
+        .cat-card.sentence { background: var(--sentence); border-color: transparent; }
+        .cat-card.sentence .cat-emoji { background: rgba(255,255,255,.22); }
+        .cat-card.sentence .cat-name { color: #fff; }
+        .cat-card.sentence:hover { border-color: #fff; }
 
-        /* DETAIL */
-        #detail {
-            background: #F4F7FF;
-        }
-
-        .detail-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-
+        /* ============ DETAIL ============ */
+        .top-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
         .back-btn {
-            background: #fff;
-            border: none;
-            border-radius: 50px;
-            padding: 10px 20px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: #555;
-            cursor: pointer;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, .1);
-            transition: transform .15s;
-            font-family: inherit;
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #fff; border: 2px solid var(--line); border-radius: 999px;
+            padding: 9px 18px; font-size: 1rem; font-weight: 700; color: var(--ink-soft);
+            cursor: pointer; box-shadow: var(--shadow-sm); font-family: inherit;
+            transition: transform .14s, border-color .14s, color .14s;
         }
+        .back-btn:hover { transform: translateX(-3px); border-color: var(--sport); color: var(--sport); }
+        .detail-title { font-size: 1.85rem; color: var(--ink); }
 
-        .back-btn:hover {
-            transform: scale(1.05);
-        }
-
-        .detail-title {
-            font-size: 1.9rem;
-            font-weight: 900;
-            color: #2C3E50;
-        }
-
-        .filter-row {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-        }
-
+        .filter-row { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
         .filter-btn {
-            background: #fff;
-            border: 2px solid transparent;
-            border-radius: 50px;
-            padding: 10px 22px;
-            font-size: 1rem;
-            font-weight: 800;
-            color: #666;
-            cursor: pointer;
-            transition: all .18s;
-            font-family: inherit;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+            background: #fff; border: 2px solid var(--line); border-radius: 999px;
+            padding: 9px 20px; font-size: .98rem; font-weight: 700; color: var(--ink-soft);
+            cursor: pointer; transition: all .16s; font-family: inherit; box-shadow: var(--shadow-sm);
         }
+        .filter-btn:hover { transform: translateY(-2px); }
 
-        .item-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            max-width: 800px;
-        }
-
-        @media(max-width:480px) {
-            .item-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+        .item-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        @media (max-width: 480px) { .item-grid { grid-template-columns: repeat(2, 1fr); } }
 
         .item-card {
-            background: #fff;
-            border-radius: 20px;
-            padding: 22px 10px 18px;
-            text-align: center;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, .07);
-            border: 3px solid transparent;
-            transition: transform .15s, border-color .15s;
+            background: #fff; border-radius: var(--r); padding: 22px 10px 16px; position: relative;
+            text-align: center; cursor: pointer; box-shadow: var(--shadow-sm);
+            border: 2px solid var(--line);
+            transition: transform .15s, border-color .15s, box-shadow .15s;
         }
+        .item-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: currentColor; }
+        .item-card:active { transform: scale(.96); }
+        .item-emoji { font-size: 2.9rem; display: block; margin-bottom: 8px; }
+        .item-name { font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 1.3rem; color: var(--ink); }
+        .think-btn { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border: none; border-radius: 50%; background: #f4f1f9; color: #9a8fb0; font-size: .95rem; cursor: pointer; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(55,53,74,.12); transition: transform .12s, background .12s; padding: 0; }
+        .think-btn:hover { transform: scale(1.15) rotate(-6deg); background: #ebe5f4; }
+        .thought-pop { position: fixed; z-index: 1500; display: none; width: max-content; max-width: 250px; }
+        .thought-pop.open { display: block; animation: popIn .2s cubic-bezier(.34,1.56,.64,1); }
+        .tp-inner { background: #fff; border-radius: 18px; box-shadow: 0 14px 34px rgba(55,53,74,.24); padding: 12px 14px; border: 2px solid #efeaf5; }
+        .tp-title { font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: .9rem; color: var(--ink-soft); margin-bottom: 9px; }
+        .tp-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+        .tp-chip { border: none; border-radius: 999px; padding: 7px 13px; font-size: .95rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: transform .1s; }
+        .tp-chip:hover { transform: scale(1.07); }
+        .tp-tail1, .tp-tail2 { position: absolute; background: #fff; border: 2px solid #efeaf5; border-radius: 50%; }
+        .tp-tail1 { width: 15px; height: 15px; left: 50%; margin-left: -7px; bottom: -9px; }
+        .tp-tail2 { width: 8px; height: 8px; left: 50%; margin-left: -4px; bottom: -20px; }
+        .thought-pop.below .tp-tail1 { bottom: auto; top: -9px; }
+        .thought-pop.below .tp-tail2 { bottom: auto; top: -20px; }
 
-        .item-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .item-card:active {
-            transform: scale(.95);
-        }
-
-        .item-emoji {
-            font-size: 3rem;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .item-name {
-            font-size: 1.3rem;
-            font-weight: 900;
-            color: #333;
-        }
-
-        /* MODAL */
+        /* ============ MODAL: 낱말 ============ */
         .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(30, 30, 60, .55);
-            justify-content: center;
-            align-items: flex-start;
-            z-index: 2000;
-            padding: 16px;
-            backdrop-filter: blur(3px);
-            overflow-y: auto;
+            display: none; position: fixed; inset: 0; z-index: 2000;
+            background: rgba(48, 44, 66, .5); backdrop-filter: blur(4px);
+            justify-content: center; align-items: flex-start; padding: 16px; overflow-y: auto;
         }
-
-        .modal-overlay.open {
-            display: flex;
-        }
-
+        .modal-overlay.open { display: flex; }
         .modal-box {
-            background: #fff;
-            border-radius: 32px;
-            padding: 40px 28px 28px;
-            text-align: center;
-            max-width: 440px;
-            width: 100%;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, .2);
-            position: relative;
-            animation: popIn .25s cubic-bezier(.34, 1.56, .64, 1);
-            margin: auto;
+            background: #fff; border-radius: var(--r-lg); padding: 36px 26px 26px;
+            text-align: center; max-width: 440px; width: 100%; margin: auto;
+            box-shadow: var(--shadow-lg); position: relative;
+            animation: popIn .28s cubic-bezier(.34, 1.56, .64, 1);
         }
-
-        @keyframes popIn {
-            from {
-                transform: scale(.7);
-                opacity: 0
-            }
-
-            to {
-                transform: scale(1);
-                opacity: 1
-            }
-        }
-
+        @keyframes popIn { from { transform: scale(.8) translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
         .modal-close {
-            position: absolute;
-            top: 14px;
-            right: 18px;
-            font-size: 2rem;
-            color: #bbb;
-            cursor: pointer;
-            background: none;
-            border: none;
-            line-height: 1;
-            font-family: inherit;
+            position: absolute; top: 14px; right: 16px; width: 38px; height: 38px;
+            border-radius: 50%; border: none; background: #f3f0f8; color: #9b93ad;
+            font-size: 1.3rem; cursor: pointer; line-height: 1; font-family: inherit;
+            transition: background .15s, color .15s;
         }
+        .modal-close:hover { background: #eae5f2; color: var(--ink); }
 
-        .modal-close:hover {
-            color: #666;
-        }
+        .modal-emoji { font-size: 4.2rem; display: block; }
+        .item-emoji .ico, .modal-emoji .ico { width: 1.6em; height: 1.6em; vertical-align: middle; }
+        .modal-word { font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 2.9rem; color: var(--ink); margin: 6px 0 16px; }
 
-        .modal-emoji {
-            font-size: 4.5rem;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .modal-word {
-            font-size: 3rem;
-            font-weight: 900;
-            color: #1a1a2e;
-            margin: 6px 0 14px;
-        }
-
-        .syllable-row {
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
-
+        .syllable-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
         .syllable-box {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            font-weight: 900;
-            border: 3px solid transparent;
+            width: 54px; height: 54px; border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 1.9rem;
+            border: 2.5px solid transparent;
         }
 
         /* 획순 */
-        .stroke-section {
-            margin: 10px 0 14px;
-            background: #f5f6ff;
-            border-radius: 18px;
-            padding: 14px 12px;
-        }
-
-        .stroke-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .stroke-label {
-            font-size: .9rem;
-            font-weight: 800;
-            color: #888;
-        }
-
-        .stroke-tabs {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
+        .stroke-section { margin: 8px 0 14px; background: #f8f6fc; border-radius: 20px; padding: 15px 13px; }
+        .stroke-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+        .stroke-label { font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 1rem; color: var(--verb); }
+        .stroke-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
         .stroke-tab {
-            background: #fff;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            width: 44px;
-            height: 44px;
-            font-size: 1.5rem;
-            font-weight: 900;
-            cursor: pointer;
-            transition: all .15s;
-            font-family: inherit;
+            background: #fff; border: 2px solid var(--line); border-radius: 12px;
+            width: 46px; height: 46px; font-family: 'Jua', 'Noto Sans KR', sans-serif;
+            font-size: 1.5rem; cursor: pointer; transition: all .15s; color: var(--ink);
         }
-
-        .stroke-tab.on {
-            border-color: #5F27CD;
-            background: #5F27CD;
-            color: #fff;
-        }
-
+        .stroke-tab.on { border-color: var(--verb); background: var(--verb); color: #fff; }
         .stroke-svg-wrap {
-            width: 200px;
-            height: 200px;
-            margin: 0 auto 8px;
-            background: #fff;
-            border-radius: 14px;
-            border: 2px solid #eee;
-            overflow: hidden;
+            width: 210px; height: 210px; margin: 0 auto 10px; background: #fff;
+            border-radius: 16px; border: 2px solid #efeaf5; overflow: hidden;
+            background-image:
+                linear-gradient(#f4eefc 1px, transparent 1px),
+                linear-gradient(90deg, #f4eefc 1px, transparent 1px);
+            background-size: 105px 105px;
         }
-
-        .stroke-svg-wrap canvas,
-        .stroke-svg-wrap svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        .stroke-btns {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            margin-bottom: 6px;
-        }
-
+        .stroke-svg-wrap svg { width: 100%; height: 100%; display: block; }
+        .stroke-btns { display: flex; gap: 8px; justify-content: center; margin-bottom: 6px; }
         .stroke-btn {
-            background: #fff;
-            border: 2px solid #ddd;
-            border-radius: 50px;
-            padding: 6px 16px;
-            font-size: .88rem;
-            font-weight: 800;
-            cursor: pointer;
-            font-family: inherit;
-            transition: all .15s;
+            background: #fff; border: 2px solid var(--line); border-radius: 999px;
+            padding: 7px 16px; font-size: .9rem; font-weight: 700; color: var(--ink-soft);
+            cursor: pointer; font-family: inherit; transition: all .15s;
         }
-
-        .stroke-btn:hover {
-            background: #f0eeff;
-            border-color: #5F27CD;
-            color: #5F27CD;
-        }
-
-        .stroke-msg {
-            font-size: .82rem;
-            color: #aaa;
-            text-align: center;
-        }
+        .stroke-btn:hover { border-color: var(--verb); color: var(--verb); background: var(--verb-soft); }
+        .stroke-msg { font-size: .85rem; color: var(--ink-soft); text-align: center; font-weight: 500; min-height: 18px; }
 
         /* 서술어 변형 */
-        .forms-box {
-            background: #f0eeff;
-            border-radius: 16px;
-            padding: 12px 14px;
-            text-align: left;
-            margin: 8px 0;
-        }
-
-        .forms-title {
-            font-size: .85rem;
-            font-weight: 800;
-            color: #6C5CE7;
-            margin-bottom: 8px;
-        }
-
-        .forms-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 6px;
-        }
-
-        .form-cell {
-            background: #fff;
-            border-radius: 10px;
-            padding: 6px 10px;
-            text-align: center;
-        }
-
-        .form-role {
-            font-size: .68rem;
-            color: #aaa;
-            font-weight: 700;
-            margin-bottom: 2px;
-        }
-
-        .form-val {
-            font-size: 1rem;
-            font-weight: 900;
-            color: #6C5CE7;
-        }
+        .forms-box { background: var(--verb-soft); border-radius: var(--r-sm); padding: 13px 15px; text-align: left; margin: 10px 0; }
+        .forms-title { font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: .98rem; color: var(--verb); margin-bottom: 9px; }
+        .forms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+        .form-cell { background: #fff; border-radius: 11px; padding: 7px 10px; text-align: center; }
+        .form-role { font-size: .7rem; color: var(--ink-soft); font-weight: 700; margin-bottom: 2px; }
+        .form-val { font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 1.05rem; color: var(--verb); }
 
         /* 관련 낱말 */
-        .related-box {
-            border-radius: 16px;
-            padding: 14px 16px;
-            text-align: left;
-            margin-top: 6px;
-        }
-
-        .related-title {
-            font-size: .95rem;
-            font-weight: 700;
-            color: #888;
-            margin-bottom: 10px;
-        }
-
-        .chip-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
+        .related-box { border-radius: var(--r-sm); padding: 4px 4px 2px; text-align: left; margin-top: 4px; }
+        .related-title { font-size: .92rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 10px; }
+        .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
         .rel-chip {
-            border-radius: 50px;
-            padding: 7px 16px;
-            font-size: 1rem;
-            font-weight: 800;
-            cursor: pointer;
-            border: none;
-            font-family: inherit;
-            transition: transform .12s;
+            border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: .98rem;
+            cursor: pointer; border: none; font-family: inherit; transition: transform .12s;
         }
+        .rel-chip:hover { transform: scale(1.06); }
 
-        .rel-chip:hover {
-            transform: scale(1.06);
-        }
-
-        /* 문장 만들기 화면 */
-        #sentence-screen {
-            background: #F4F7FF;
-        }
-
-        .sent-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
-        }
-
+        /* ============ 문장 만들기 ============ */
+        .sent-intro { color: var(--ink-soft); font-size: .98rem; font-weight: 500; margin-bottom: 14px; line-height: 1.5; }
         .sel-bar {
-            background: #fff;
-            border-radius: 18px;
-            padding: 14px 18px;
-            box-shadow: var(--shadow);
-            margin-bottom: 14px;
-            max-width: 900px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            background: #fff; border-radius: var(--r); padding: 15px 18px; box-shadow: var(--shadow-sm);
+            margin-bottom: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+            border: 2px dashed var(--sentence); min-height: 62px;
         }
-
-        .sel-badge {
-            background: #00B894;
-            color: #fff;
-            border-radius: 12px;
-            padding: 6px 16px;
-            font-size: 1.1rem;
-            font-weight: 900;
-        }
-
-        .sel-plus {
-            font-size: 1.4rem;
-            color: #aaa;
-            font-weight: 900;
-        }
-
-        .sel-hint {
-            font-size: .95rem;
-            color: #aaa;
-            font-weight: 700;
-        }
+        .sel-badge { font-family: 'Jua', 'Noto Sans KR', sans-serif; background: var(--sentence); color: #fff; border-radius: 13px; padding: 7px 16px; font-size: 1.1rem; }
+        .sel-plus { font-size: 1.4rem; color: var(--ink-soft); font-weight: 700; }
+        .sel-hint { font-size: .98rem; color: var(--ink-soft); font-weight: 500; }
 
         .make-btn {
-            width: 100%;
-            max-width: 900px;
-            background: #00B894;
-            border: none;
-            border-radius: 16px;
-            padding: 14px;
-            font-size: 1.2rem;
-            font-weight: 900;
-            color: #fff;
-            cursor: pointer;
-            font-family: inherit;
-            transition: all .18s;
-            margin-bottom: 16px;
-            display: block;
+            width: 100%; background: var(--sentence); border: none; border-radius: var(--r);
+            padding: 15px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 1.25rem; color: #fff;
+            cursor: pointer; margin-bottom: 18px; box-shadow: var(--shadow-sm);
+            transition: transform .15s, background .15s, box-shadow .15s;
         }
+        .make-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow); background: #1c9f76; }
+        .make-btn:disabled { background: #d9d5e0; color: #fff; cursor: not-allowed; }
 
-        .make-btn:hover {
-            background: #009874;
-        }
+        .sent-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 600px) { .sent-cols { grid-template-columns: 1fr; } }
+        .sent-panel { background: #fff; border-radius: var(--r); padding: 18px; box-shadow: var(--shadow-sm); border: 2px solid var(--line); }
+        .panel-title { font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+        .step-dot { background: var(--sentence); color: #fff; border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
 
-        .make-btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-        }
-
-        .sent-cols {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            max-width: 900px;
-        }
-
-        @media(max-width:600px) {
-            .sent-cols {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .sent-panel {
-            background: #fff;
-            border-radius: 22px;
-            padding: 18px;
-            box-shadow: var(--shadow);
-        }
-
-        .panel-title {
-            font-size: 1.05rem;
-            font-weight: 900;
-            color: #2C3E50;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .step-dot {
-            background: var(--sentence);
-            color: #fff;
-            border-radius: 50%;
-            width: 26px;
-            height: 26px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: .9rem;
-            font-weight: 900;
-            flex-shrink: 0;
-        }
-
-        .cat-tabs {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            margin-bottom: 10px;
-        }
-
+        .cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
         .cat-tab {
-            background: #f0f0f0;
-            border: none;
-            border-radius: 20px;
-            padding: 6px 12px;
-            font-size: .85rem;
-            font-weight: 800;
-            cursor: pointer;
-            font-family: inherit;
-            color: #666;
-            transition: all .15s;
+            background: #f3f0f8; border: none; border-radius: 999px; padding: 6px 13px;
+            font-size: .86rem; font-weight: 700; cursor: pointer; font-family: inherit;
+            color: var(--ink-soft); transition: all .15s;
         }
+        .cat-tab.on { background: var(--sentence); color: #fff; }
 
-        .cat-tab.on {
-            background: var(--sentence);
-            color: #fff;
-        }
-
-        .chip-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            max-height: 240px;
-            overflow-y: auto;
-        }
-
+        .chip-grid { display: flex; flex-wrap: wrap; gap: 8px; max-height: 246px; overflow-y: auto; padding: 2px; }
         .w-chip {
-            background: #f0faf7;
-            border: 2px solid #b2ebdf;
-            border-radius: 50px;
-            padding: 7px 14px;
-            font-size: .95rem;
-            font-weight: 800;
-            color: #00B894;
-            cursor: pointer;
-            transition: all .15s;
-            font-family: inherit;
+            background: var(--sentence-soft); border: 2px solid #b6ecda; border-radius: 999px;
+            padding: 8px 15px; font-size: .96rem; font-weight: 700; color: #17916b;
+            cursor: pointer; transition: all .15s; font-family: inherit;
         }
+        .w-chip:hover { background: #b6ecda; }
+        .w-chip.on { background: var(--sentence); color: #fff; border-color: var(--sentence); }
 
-        .w-chip:hover {
-            background: #b2ebdf;
-        }
-
-        .w-chip.on {
-            background: #00B894;
-            color: #fff;
-            border-color: #00B894;
-        }
-
-        /* 직접입력 */
-        .direct-box {
-            background: #fff;
-            border-radius: 20px;
-            padding: 18px;
-            box-shadow: var(--shadow);
-            max-width: 900px;
-            margin-top: 14px;
-        }
-
-        .direct-label {
-            font-size: .95rem;
-            font-weight: 900;
-            color: #555;
-            margin-bottom: 10px;
-        }
-
-        .direct-row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
+        .direct-box { background: #fff; border-radius: var(--r); padding: 18px; box-shadow: var(--shadow-sm); margin-top: 16px; border: 2px solid var(--line); }
+        .direct-label { font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 1rem; color: var(--ink); margin-bottom: 12px; }
+        .direct-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
         .d-input {
-            border: 2px solid #b2ebdf;
-            border-radius: 12px;
-            padding: 10px 14px;
-            font-size: 1rem;
-            font-weight: 800;
-            font-family: inherit;
-            color: #2C3E50;
-            outline: none;
-            flex: 1;
-            min-width: 110px;
+            border: 2px solid #b6ecda; border-radius: 13px; padding: 11px 14px; font-size: 1rem;
+            font-weight: 700; font-family: inherit; color: var(--ink); outline: none; flex: 1; min-width: 120px;
         }
-
-        .d-input:focus {
-            border-color: #00B894;
-        }
-
+        .d-input:focus { border-color: var(--sentence); }
         .d-btn {
-            background: #00B894;
-            border: none;
-            border-radius: 12px;
-            padding: 11px 18px;
-            font-size: .95rem;
-            font-weight: 800;
-            color: #fff;
-            cursor: pointer;
-            font-family: inherit;
-            white-space: nowrap;
+            background: var(--sentence); border: none; border-radius: 13px; padding: 12px 18px;
+            font-size: .95rem; font-weight: 700; color: #fff; cursor: pointer; font-family: inherit; white-space: nowrap;
+            transition: background .15s;
         }
-
-        .d-btn:hover {
-            background: #009874;
-        }
+        .d-btn:hover { background: #1c9f76; }
 
         /* 문장 결과 모달 */
         .sent-modal-box {
-            background: #fff;
-            border-radius: 32px;
-            padding: 36px 24px 28px;
-            max-width: 460px;
-            width: 100%;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, .2);
-            position: relative;
-            animation: popIn .25s cubic-bezier(.34, 1.56, .64, 1);
-            margin: auto;
+            background: #fff; border-radius: var(--r-lg); padding: 34px 24px 26px; max-width: 470px;
+            width: 100%; margin: auto; box-shadow: var(--shadow-lg); position: relative;
+            animation: popIn .28s cubic-bezier(.34, 1.56, .64, 1);
         }
-
-        .sm-label {
-            font-size: .9rem;
-            color: #aaa;
-            font-weight: 800;
-            margin-bottom: 4px;
-        }
-
-        .sm-words {
-            font-size: 1.7rem;
-            font-weight: 900;
-            color: #00B894;
-            margin-bottom: 16px;
-        }
-
-        .sm-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            text-align: left;
-        }
-
+        .sm-label { font-size: .9rem; color: var(--ink-soft); font-weight: 700; margin-bottom: 4px; }
+        .sm-words { font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 1.6rem; color: var(--sentence); margin-bottom: 16px; }
+        .sm-list { display: flex; flex-direction: column; gap: 10px; text-align: left; }
         .sm-item {
-            background: #f0faf7;
-            border-radius: 12px;
-            padding: 13px 16px;
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #2C3E50;
-            border-left: 5px solid #00B894;
+            background: var(--sentence-soft); border-radius: 13px; padding: 14px 16px;
+            font-size: 1.12rem; font-weight: 700; color: var(--ink); border-left: 5px solid var(--sentence);
         }
-
-        .sm-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 18px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
+        .sm-actions { display: flex; gap: 12px; margin-top: 18px; justify-content: center; flex-wrap: wrap; }
         .sm-btn {
-            background: #fff;
-            border: 2px solid #00B894;
-            border-radius: 50px;
-            padding: 9px 20px;
-            font-size: .95rem;
-            font-weight: 800;
-            color: #00B894;
-            cursor: pointer;
-            font-family: inherit;
-            transition: all .18s;
+            background: #fff; border: 2px solid var(--sentence); border-radius: 999px; padding: 10px 20px;
+            font-size: .95rem; font-weight: 700; color: var(--sentence); cursor: pointer; font-family: inherit; transition: all .16s;
         }
+        .sm-btn:hover { background: var(--sentence); color: #fff; }
+        .sm-btn.ai { background: var(--sentence); color: #fff; }
+        .sm-btn.ai:hover { background: #1c9f76; }
+        .sm-btn:disabled { opacity: .55; cursor: wait; }
+        .sm-status { font-size: .85rem; color: var(--ink-soft); font-weight: 600; margin-top: 10px; min-height: 16px; }
+        .sm-item.ai { background: #fff7e8; border-left-color: #f0a92e; }
+        .ai-tag { display: inline-block; font-size: .68rem; font-weight: 800; color: #b97d12; background: #fbe6bd; border-radius: 999px; padding: 2px 7px; margin-right: 6px; vertical-align: middle; }
 
-        .sm-btn:hover {
-            background: #00B894;
-            color: #fff;
-        }
+        /* ============ 색상 유틸 (JS가 클래스명으로 사용) ============ */
+        .syl-animal { background: var(--animal-soft); color: var(--animal); border-color: var(--animal); }
+        .syl-food { background: var(--food-soft); color: var(--food); border-color: var(--food); }
+        .syl-job { background: var(--job-soft); color: var(--job); border-color: var(--job); }
+        .syl-sport { background: var(--sport-soft); color: var(--sport); border-color: var(--sport); }
+        .syl-emotion { background: var(--emotion-soft); color: #1f88ad; border-color: var(--emotion); }
+        .syl-object { background: var(--object-soft); color: var(--object); border-color: var(--object); }
+        .syl-place { background: var(--place-soft); color: #b8860b; border-color: var(--place); }
+        .syl-verb { background: var(--verb-soft); color: var(--verb); border-color: var(--verb); }
+        .syl-adj { background: var(--adj-soft); color: var(--adj); border-color: var(--adj); }
+        .syl-vehicle { background: var(--vehicle-soft); color: var(--vehicle); border-color: var(--vehicle); }
 
-        /* 색상 유틸 */
-        .syl-animal {
-            background: var(--animal-soft);
-            color: var(--animal);
-            border-color: var(--animal);
-        }
+        .rchip-animal { background: var(--animal-soft); color: var(--animal); }
+        .rchip-food { background: var(--food-soft); color: var(--food); }
+        .rchip-job { background: var(--job-soft); color: var(--job); }
+        .rchip-sport { background: var(--sport-soft); color: var(--sport); }
+        .rchip-emotion { background: var(--emotion-soft); color: #1f88ad; }
+        .rchip-object { background: var(--object-soft); color: var(--object); }
+        .rchip-place { background: var(--place-soft); color: #b8860b; }
+        .rchip-verb { background: var(--verb-soft); color: var(--verb); }
+        .rchip-adj { background: var(--adj-soft); color: var(--adj); }
+        .rchip-vehicle { background: var(--vehicle-soft); color: var(--vehicle); }
 
-        .syl-food {
-            background: var(--food-soft);
-            color: var(--food);
-            border-color: var(--food);
-        }
+        .fa-animal { background: var(--animal) !important; color: #fff !important; border-color: var(--animal) !important; }
+        .fa-food { background: var(--food) !important; color: #fff !important; border-color: var(--food) !important; }
+        .fa-job { background: var(--job) !important; color: #fff !important; border-color: var(--job) !important; }
+        .fa-sport { background: var(--sport) !important; color: #fff !important; border-color: var(--sport) !important; }
+        .fa-emotion { background: var(--emotion) !important; color: #fff !important; border-color: var(--emotion) !important; }
+        .fa-object { background: var(--object) !important; color: #fff !important; border-color: var(--object) !important; }
+        .fa-place { background: var(--place) !important; color: #fff !important; border-color: var(--place) !important; }
+        .fa-verb { background: var(--verb) !important; color: #fff !important; border-color: var(--verb) !important; }
+        .fa-adj { background: var(--adj) !important; color: #fff !important; border-color: var(--adj) !important; }
+        .fa-vehicle { background: var(--vehicle) !important; color: #fff !important; border-color: var(--vehicle) !important; }
 
-        .syl-job {
-            background: var(--job-soft);
-            color: var(--job);
-            border-color: var(--job);
-        }
-
-        .syl-sport {
-            background: var(--sport-soft);
-            color: var(--sport);
-            border-color: var(--sport);
-        }
-
-        .syl-emotion {
-            background: var(--emotion-soft);
-            color: var(--emotion);
-            border-color: var(--emotion);
-        }
-
-        .syl-object {
-            background: var(--object-soft);
-            color: var(--object);
-            border-color: var(--object);
-        }
-
-        .syl-place {
-            background: var(--place-soft);
-            color: #b8860b;
-            border-color: var(--place);
-        }
-
-        .syl-verb {
-            background: var(--verb-soft);
-            color: var(--verb);
-            border-color: var(--verb);
-        }
-
-        .rchip-animal {
-            background: var(--animal-soft);
-            color: var(--animal);
-        }
-
-        .rchip-food {
-            background: var(--food-soft);
-            color: var(--food);
-        }
-
-        .rchip-job {
-            background: var(--job-soft);
-            color: var(--job);
-        }
-
-        .rchip-sport {
-            background: var(--sport-soft);
-            color: var(--sport);
-        }
-
-        .rchip-emotion {
-            background: var(--emotion-soft);
-            color: var(--emotion);
-        }
-
-        .rchip-object {
-            background: var(--object-soft);
-            color: var(--object);
-        }
-
-        .rchip-place {
-            background: var(--place-soft);
-            color: #b8860b;
-        }
-
-        .rchip-verb {
-            background: var(--verb-soft);
-            color: var(--verb);
-        }
-
-        .fa-animal {
-            background: var(--animal) !important;
-            color: #fff !important;
-        }
-
-        .fa-food {
-            background: var(--food) !important;
-            color: #fff !important;
-        }
-
-        .fa-job {
-            background: var(--job) !important;
-            color: #fff !important;
-        }
-
-        .fa-sport {
-            background: var(--sport) !important;
-            color: #fff !important;
-        }
-
-        .fa-emotion {
-            background: var(--emotion) !important;
-            color: #333 !important;
-        }
-
-        .fa-object {
-            background: var(--object) !important;
-            color: #fff !important;
-        }
-
-        .fa-place {
-            background: var(--place) !important;
-            color: #333 !important;
-        }
-
-        .fa-verb {
-            background: var(--verb) !important;
-            color: #fff !important;
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
@@ -1032,82 +376,81 @@
 
     <!-- HOME -->
     <div id="home" class="screen active">
-        <div class="home-header">
-            <span class="mascot">✏️</span>
-            <h1>무엇을 써볼까요?</h1>
-            <p>알고 싶은 낱말의 그림을 눌러보세요!</p>
-        </div>
-        <div class="category-grid">
-            <div class="cat-card animal" onclick="openCat('animal')"><span class="cat-emoji">🐶</span>
-                <div class="cat-name">동물</div>
+        <div class="wrap">
+            <div class="home-badge"><span>✏️</span> 한글 도우미</div>
+            <div class="home-header">
+                <div class="mascot">🐥</div>
+                <h1 class="display">무엇을 써볼까요?</h1>
+                <p>알고 싶은 낱말의 그림을 눌러 보세요!</p>
             </div>
-            <div class="cat-card food" onclick="openCat('food')"><span class="cat-emoji">🍔</span>
-                <div class="cat-name">음식</div>
-            </div>
-            <div class="cat-card job" onclick="openCat('job')"><span class="cat-emoji">👮</span>
-                <div class="cat-name">직업</div>
-            </div>
-            <div class="cat-card sport" onclick="openCat('sport')"><span class="cat-emoji">⚽</span>
-                <div class="cat-name">운동</div>
-            </div>
-            <div class="cat-card emotion" onclick="openCat('emotion')"><span class="cat-emoji">😄</span>
-                <div class="cat-name">기분</div>
-            </div>
-            <div class="cat-card object" onclick="openCat('object')"><span class="cat-emoji">🎒</span>
-                <div class="cat-name">물건</div>
-            </div>
-            <div class="cat-card place" onclick="openCat('place')"><span class="cat-emoji">🏫</span>
-                <div class="cat-name">장소</div>
-            </div>
-            <div class="cat-card verb" onclick="openCat('verb')"><span class="cat-emoji">💬</span>
-                <div class="cat-name">서술어</div>
-            </div>
-            <div class="cat-card sentence" onclick="openSent()"><span class="cat-emoji">📝</span>
-                <div class="cat-name">문장 만들기</div>
+            <div class="category-grid">
+                <div class="cat-card animal" tabindex="0" onclick="openCat('animal')" onkeydown="if(event.key==='Enter')openCat('animal')"><span class="cat-emoji">🐶</span><div class="cat-name display">동물</div></div>
+                <div class="cat-card food" tabindex="0" onclick="openCat('food')" onkeydown="if(event.key==='Enter')openCat('food')"><span class="cat-emoji">🍔</span><div class="cat-name display">음식</div></div>
+                <div class="cat-card job" tabindex="0" onclick="openCat('job')" onkeydown="if(event.key==='Enter')openCat('job')"><span class="cat-emoji">👮</span><div class="cat-name display">직업</div></div>
+                <div class="cat-card sport" tabindex="0" onclick="openCat('sport')" onkeydown="if(event.key==='Enter')openCat('sport')"><span class="cat-emoji">⚽</span><div class="cat-name display">운동</div></div>
+                <div class="cat-card emotion" tabindex="0" onclick="openCat('emotion')" onkeydown="if(event.key==='Enter')openCat('emotion')"><span class="cat-emoji">😄</span><div class="cat-name display">기분</div></div>
+                <div class="cat-card object" tabindex="0" onclick="openCat('object')" onkeydown="if(event.key==='Enter')openCat('object')"><span class="cat-emoji">🎒</span><div class="cat-name display">물건</div></div>
+                <div class="cat-card place" tabindex="0" onclick="openCat('place')" onkeydown="if(event.key==='Enter')openCat('place')"><span class="cat-emoji">🏫</span><div class="cat-name display">장소</div></div>
+                <div class="cat-card vehicle" tabindex="0" onclick="openCat('vehicle')" onkeydown="if(event.key==='Enter')openCat('vehicle')"><span class="cat-emoji">🚗</span><div class="cat-name display">탈것</div></div>
+                <div class="cat-card verb" tabindex="0" onclick="openCat('verb')" onkeydown="if(event.key==='Enter')openCat('verb')"><span class="cat-emoji">🏃</span><div class="cat-name display">어찌하다</div><div class="cat-sub">(움직임 말)</div></div>
+                <div class="cat-card adj" tabindex="0" onclick="openCat('adj')" onkeydown="if(event.key==='Enter')openCat('adj')"><span class="cat-emoji">🌈</span><div class="cat-name display">어떠하다</div><div class="cat-sub">(모양 상태 말)</div></div>
+                <div class="cat-card sentence" tabindex="0" onclick="openSent()" onkeydown="if(event.key==='Enter')openSent()"><span class="cat-emoji">📝</span><div class="cat-name display">문장 만들기</div></div>
             </div>
         </div>
     </div>
 
     <!-- DETAIL -->
     <div id="detail" class="screen">
-        <div class="detail-header">
-            <button class="back-btn" onclick="goHome()">◀ 홈으로</button>
-            <h2 class="detail-title" id="detailTitle"></h2>
+        <div class="wrap">
+            <div class="top-header">
+                <button class="back-btn" onclick="goHome()">◀ 홈으로</button>
+                <h2 class="detail-title display" id="detailTitle"></h2>
+            </div>
+            <div class="filter-row" id="filterRow"></div>
+            <div class="item-grid" id="itemGrid"></div>
         </div>
-        <div class="filter-row" id="filterRow"></div>
-        <div class="item-grid" id="itemGrid"></div>
     </div>
 
     <!-- SENTENCE SCREEN -->
     <div id="sentence-screen" class="screen">
-        <div class="sent-header">
-            <button class="back-btn" onclick="goHome()">◀ 홈으로</button>
-            <h2 class="detail-title">📝 문장 만들기</h2>
-        </div>
-        <p style="color:#888;font-size:.95rem;font-weight:700;margin-bottom:14px;max-width:900px;">낱말을 두 개 고르면 자연스러운 문장을
-            만들어 드려요! 같은 카테고리에서 골라도, 다른 카테고리에서 골라도 돼요.</p>
-        <div class="sel-bar" id="selBar"><span class="sel-hint">아래에서 낱말을 두 개 골라보세요!</span></div>
-        <button class="make-btn" id="makeBtn" onclick="showSentences()" disabled>✨ 문장 만들기!</button>
-        <div class="sent-cols">
-            <div class="sent-panel">
-                <div class="panel-title"><span class="step-dot">1</span>첫 번째 낱말</div>
-                <div class="cat-tabs" id="subjTabs"></div>
-                <div class="chip-grid" id="subjChips"></div>
+        <div class="wrap">
+            <div class="top-header">
+                <button class="back-btn" onclick="goHome()">◀ 홈으로</button>
+                <h2 class="detail-title display">📝 문장 만들기</h2>
             </div>
-            <div class="sent-panel">
-                <div class="panel-title"><span class="step-dot">2</span>두 번째 낱말</div>
-                <div class="cat-tabs" id="predTabs"></div>
-                <div class="chip-grid" id="predChips"></div>
+            <p class="sent-intro">낱말을 두 개 고르면 자연스러운 문장을 만들어 드려요! 같은 칸에서 골라도, 다른 칸에서 골라도 괜찮아요.</p>
+            <div class="sel-bar" id="selBar"><span class="sel-hint">아래에서 낱말을 두 개 골라 보세요!</span></div>
+            <button class="make-btn" id="makeBtn" onclick="showSentences()" disabled>✨ 문장 만들기</button>
+            <div class="sent-cols">
+                <div class="sent-panel">
+                    <div class="panel-title"><span class="step-dot">1</span>첫 번째 낱말</div>
+                    <div class="cat-tabs" id="subjTabs"></div>
+                    <div class="chip-grid" id="subjChips"></div>
+                </div>
+                <div class="sent-panel">
+                    <div class="panel-title"><span class="step-dot">2</span>두 번째 낱말</div>
+                    <div class="cat-tabs" id="predTabs"></div>
+                    <div class="chip-grid" id="predChips"></div>
+                </div>
+            </div>
+            <div class="direct-box">
+                <div class="direct-label">✍️ 직접 입력하기</div>
+                <div class="direct-row">
+                    <input class="d-input" id="dSubj" placeholder="첫 번째 낱말" maxlength="12">
+                    <input class="d-input" id="dPred" placeholder="두 번째 낱말" maxlength="12">
+                    <button class="d-btn" onclick="doDirectSent()">문장 만들기 ✨</button>
+                </div>
             </div>
         </div>
-        <div class="direct-box">
-            <div class="direct-label">✍️ 직접 입력하기</div>
-            <div class="direct-row">
-                <input class="d-input" id="dSubj" placeholder="첫 번째 낱말" maxlength="12">
-                <input class="d-input" id="dPred" placeholder="두 번째 낱말" maxlength="12">
-                <button class="d-btn" onclick="doDirectSent()">문장 만들기 ✨</button>
-            </div>
+    </div>
+
+    <!-- 생각 주머니 (관련 낱말) -->
+    <div id="thoughtPop" class="thought-pop">
+        <div class="tp-inner">
+            <div class="tp-title">💭 이런 낱말도 있어요</div>
+            <div class="tp-chips" id="tpChips"></div>
         </div>
+        <span class="tp-tail1"></span><span class="tp-tail2"></span>
     </div>
 
     <!-- MODAL 낱말 -->
@@ -1117,14 +460,12 @@
             <span class="modal-emoji" id="mEmoji"></span>
             <div class="modal-word" id="mWord"></div>
             <div class="syllable-row" id="mSyls"></div>
-            <!-- 획순 -->
             <div class="stroke-section">
                 <div class="stroke-header">
                     <span class="stroke-label">✏️ 획순 보기</span>
                     <div class="stroke-tabs" id="strokeTabs"></div>
                 </div>
-                <div class="stroke-svg-wrap"><svg id="strokeSVG" viewBox="0 0 200 200"
-                        xmlns="http://www.w3.org/2000/svg"></svg></div>
+                <div class="stroke-svg-wrap"><svg id="strokeSVG" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"></svg></div>
                 <div class="stroke-btns">
                     <button class="stroke-btn" onclick="sPrev()">◀ 이전</button>
                     <button class="stroke-btn" id="sPlayBtn" onclick="sTogglePlay()">▶ 자동</button>
@@ -1145,16 +486,45 @@
             <div class="sm-words" id="smWords"></div>
             <div class="sm-list" id="smList"></div>
             <div class="sm-actions">
+                <button class="sm-btn ai" id="aiBtn" onclick="askAI()">✨ AI가 새 문장 만들기</button>
                 <button class="sm-btn" onclick="closeSentModal();resetSent()">↺ 다시 만들기</button>
                 <button class="sm-btn" onclick="closeSentModal()">✕ 닫기</button>
             </div>
+            <div class="sm-status" id="smStatus"></div>
         </div>
     </div>
 
     <script>
         /* =====================================================
-           DATA
+           DATA  (그림·이름 불일치 및 중복 이모지 수정 완료)
         ===================================================== */
+        var ICONS = {
+            "삼계탕": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"86\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".07\"/><path d=\"M20 50 C20 70 31 80 50 80 C69 80 80 70 80 50 Z\" fill=\"#7d5641\"/><ellipse cx=\"50\" cy=\"50\" rx=\"31\" ry=\"15\" fill=\"#8a614a\" stroke=\"#5f402f\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"50\" rx=\"26\" ry=\"11.5\" fill=\"#f4efe2\"/><ellipse cx=\"50\" cy=\"48\" rx=\"15\" ry=\"10\" fill=\"#f1e4cd\" stroke=\"#dcc59f\" stroke-width=\"1.3\"/><path d=\"M40 44 q-4-5-1-9 q5 0 6 5\" fill=\"#ecdcc0\" stroke=\"#dcc59f\" stroke-width=\"1.2\"/><path d=\"M60 44 q4-5 1-9 q-5 0-6 5\" fill=\"#ecdcc0\" stroke=\"#dcc59f\" stroke-width=\"1.2\"/><ellipse cx=\"62\" cy=\"52\" rx=\"3\" ry=\"2.2\" fill=\"#8f2f2c\"/><circle cx=\"37\" cy=\"54\" r=\"1.6\" fill=\"#5fb356\"/><circle cx=\"52\" cy=\"57\" r=\"1.4\" fill=\"#5fb356\"/><path d=\"M44 34 q-3-5 0-10\" stroke=\"#d7dee2\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M56 34 q3-5 0-10\" stroke=\"#d7dee2\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/></svg>",
+            "된장찌개": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"86\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".07\"/><path d=\"M20 50 C20 70 31 80 50 80 C69 80 80 70 80 50 Z\" fill=\"#7d5641\"/><ellipse cx=\"50\" cy=\"50\" rx=\"31\" ry=\"15\" fill=\"#8a614a\" stroke=\"#5f402f\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"50\" rx=\"26\" ry=\"11.5\" fill=\"#a9702f\"/><ellipse cx=\"50\" cy=\"50\" rx=\"26\" ry=\"11.5\" fill=\"#8f5c22\" opacity=\".3\"/><rect x=\"36\" y=\"45\" width=\"10\" height=\"8\" rx=\"2\" fill=\"#f5efdd\" stroke=\"#e2d6bb\" stroke-width=\"1\"/><rect x=\"53\" y=\"48\" width=\"9\" height=\"7\" rx=\"2\" fill=\"#f5efdd\" stroke=\"#e2d6bb\" stroke-width=\"1\"/><circle cx=\"49\" cy=\"55\" r=\"3.4\" fill=\"#b7d178\"/><circle cx=\"49\" cy=\"55\" r=\"1.6\" fill=\"#dcecb3\"/><circle cx=\"63\" cy=\"52\" r=\"3\" fill=\"#b7d178\"/><circle cx=\"63\" cy=\"52\" r=\"1.3\" fill=\"#dcecb3\"/><ellipse cx=\"40\" cy=\"55\" rx=\"2.6\" ry=\"1.6\" fill=\"#d6452f\"/><circle cx=\"58\" cy=\"45\" r=\"1.4\" fill=\"#5fb356\"/><circle cx=\"45\" cy=\"47\" r=\"1.2\" fill=\"#5fb356\"/><path d=\"M44 34 q-3-5 0-10\" stroke=\"#d7dee2\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M56 34 q3-5 0-10\" stroke=\"#d7dee2\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/></svg>",
+            "불고기": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"70\" rx=\"38\" ry=\"9\" fill=\"#000\" opacity=\".06\"/><ellipse cx=\"50\" cy=\"58\" rx=\"40\" ry=\"17\" fill=\"#fff\" stroke=\"#e6e3ec\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"57\" rx=\"32\" ry=\"12.5\" fill=\"#faf7f2\"/><g stroke=\"#5f3a20\" stroke-width=\"1\"><path d=\"M26 57 q10-8 24-4 q12 4 24-3 q-9 9-24 6 q-14-2-24 1z\" fill=\"#8a542e\"/><path d=\"M29 61 q11-6 24-2 q11 3 22-4 q-8 9-24 6 q-13-2-22 0z\" fill=\"#7a4726\"/><path d=\"M31 52 q9-5 20-2 q10 2 18-2 q-7 7-19 5 q-12-2-19-1z\" fill=\"#96612f\"/></g><path d=\"M62 53 q6-2 10 1\" stroke=\"#efe6d3\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M38 55 q-5-1-9 2\" stroke=\"#efe6d3\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"46\" y=\"50\" width=\"8\" height=\"2.4\" rx=\"1.2\" fill=\"#5fb356\" transform=\"rotate(-12 50 51)\"/><rect x=\"58\" y=\"60\" width=\"7\" height=\"2.2\" rx=\"1.1\" fill=\"#5fb356\" transform=\"rotate(10 61 61)\"/><circle cx=\"50\" cy=\"57\" r=\".9\" fill=\"#fbf3e2\"/><circle cx=\"58\" cy=\"54\" r=\".9\" fill=\"#fbf3e2\"/><circle cx=\"42\" cy=\"56\" r=\".9\" fill=\"#fbf3e2\"/></svg>",
+            "떡볶이": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"74\" rx=\"34\" ry=\"8\" fill=\"#000\" opacity=\".06\"/><path d=\"M18 56 C18 68 30 74 50 74 C70 74 82 68 82 56 Z\" fill=\"#fff\" stroke=\"#e6e3ec\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"56\" rx=\"34\" ry=\"15\" fill=\"#fff\" stroke=\"#e6e3ec\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"56\" rx=\"29\" ry=\"12\" fill=\"#d84129\"/><ellipse cx=\"50\" cy=\"54\" rx=\"24\" ry=\"8.5\" fill=\"#e35733\" opacity=\".8\"/><g stroke=\"#e6b49a\" stroke-width=\"1\"><rect x=\"34\" y=\"49\" width=\"18\" height=\"8\" rx=\"4\" fill=\"#f7efe3\" transform=\"rotate(-6 43 53)\"/><rect x=\"48\" y=\"55\" width=\"18\" height=\"8\" rx=\"4\" fill=\"#f6ecdd\" transform=\"rotate(8 57 59)\"/><rect x=\"40\" y=\"58\" width=\"16\" height=\"7.5\" rx=\"3.7\" fill=\"#f7efe3\" transform=\"rotate(-14 48 62)\"/><rect x=\"54\" y=\"48\" width=\"16\" height=\"7.5\" rx=\"3.7\" fill=\"#f6ecdd\" transform=\"rotate(14 62 52)\"/></g><path d=\"M28 54 q4-6 10-3 q-1 6-7 6 q-4 0-3-3z\" fill=\"#ecd79a\" stroke=\"#d8bd71\" stroke-width=\"1\"/><circle cx=\"62\" cy=\"58\" r=\"1.8\" fill=\"#5fb356\"/><circle cx=\"44\" cy=\"50\" r=\"1.5\" fill=\"#5fb356\"/><circle cx=\"52\" cy=\"61\" r=\".9\" fill=\"#fff2df\"/></svg>",
+            "삼겹살": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"72\" rx=\"40\" ry=\"9\" fill=\"#000\" opacity=\".06\"/><ellipse cx=\"50\" cy=\"58\" rx=\"42\" ry=\"18\" fill=\"#3c3c44\" stroke=\"#2a2a30\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"57\" rx=\"35\" ry=\"14\" fill=\"#4a4a53\"/><path d=\"M20 57 q30 9 60 0\" stroke=\"#5b5b66\" stroke-width=\"1.4\" fill=\"none\" opacity=\".6\"/><g stroke=\"#a55a4a\" stroke-width=\"1\"><g transform=\"rotate(-10 41 54)\"><rect x=\"28\" y=\"48\" width=\"26\" height=\"10\" rx=\"4\" fill=\"#e0988c\"/><rect x=\"28\" y=\"50.5\" width=\"26\" height=\"2\" fill=\"#f3e4d4\"/><rect x=\"28\" y=\"54\" width=\"26\" height=\"1.8\" fill=\"#f3e4d4\"/></g><g transform=\"rotate(8 59 62)\"><rect x=\"47\" y=\"57\" width=\"26\" height=\"9.5\" rx=\"4\" fill=\"#dc8f83\"/><rect x=\"47\" y=\"59.5\" width=\"26\" height=\"1.9\" fill=\"#f0e0cf\"/><rect x=\"47\" y=\"62.6\" width=\"26\" height=\"1.7\" fill=\"#f0e0cf\"/></g></g><ellipse cx=\"66\" cy=\"52\" rx=\"3.4\" ry=\"2.8\" fill=\"#f4ecd8\" stroke=\"#dfcfa8\" stroke-width=\"1\"/></svg>",
+            "김밥": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"72\" rx=\"38\" ry=\"8\" fill=\"#000\" opacity=\".06\"/><rect x=\"12\" y=\"40\" width=\"76\" height=\"26\" rx=\"8\" fill=\"#e9d3ad\" stroke=\"#d3b784\" stroke-width=\"2\"/><rect x=\"12\" y=\"40\" width=\"76\" height=\"7\" rx=\"6\" fill=\"#f0deba\"/><g transform=\"translate(30 52)\"><circle r=\"12.5\" fill=\"#28352b\"/><circle r=\"9.8\" fill=\"#f6f1e4\"/><rect x=\"-4\" y=\"-5\" width=\"3.6\" height=\"3.6\" rx=\"1\" fill=\"#f2c94c\"/><rect x=\"0.4\" y=\"-4.4\" width=\"3.6\" height=\"4.2\" rx=\"1\" fill=\"#ef9a3c\"/><rect x=\"-4.4\" y=\"0\" width=\"3.6\" height=\"4.2\" rx=\"1\" fill=\"#63b34e\"/><rect x=\"0.4\" y=\"0.6\" width=\"3.6\" height=\"3.6\" rx=\"1\" fill=\"#e88ea0\"/><rect x=\"-1.2\" y=\"-1.2\" width=\"2.4\" height=\"2.4\" rx=\".6\" fill=\"#9c6b3f\"/></g><g transform=\"translate(50 52)\"><circle r=\"12.5\" fill=\"#28352b\"/><circle r=\"9.8\" fill=\"#f6f1e4\"/><rect x=\"-4.4\" y=\"-4\" width=\"3.6\" height=\"3.6\" rx=\"1\" fill=\"#63b34e\"/><rect x=\"0.4\" y=\"-4.4\" width=\"3.6\" height=\"4.2\" rx=\"1\" fill=\"#f2c94c\"/><rect x=\"-4\" y=\"0.6\" width=\"3.6\" height=\"3.6\" rx=\"1\" fill=\"#ef9a3c\"/><rect x=\"0.4\" y=\"0.6\" width=\"3.6\" height=\"3.6\" rx=\"1\" fill=\"#f2d64c\"/><rect x=\"-1.2\" y=\"-1.2\" width=\"2.4\" height=\"2.4\" rx=\".6\" fill=\"#e88ea0\"/></g><g transform=\"translate(70 52)\"><circle r=\"12.5\" fill=\"#28352b\"/><circle r=\"9.8\" fill=\"#f6f1e4\"/><rect x=\"-4\" y=\"-4.4\" width=\"3.6\" height=\"3.6\" rx=\"1\" fill=\"#ef9a3c\"/><rect x=\"0.4\" y=\"-4\" width=\"3.6\" height=\"4.2\" rx=\"1\" fill=\"#63b34e\"/><rect x=\"-4.4\" y=\"0.6\" width=\"3.6\" height=\"3.6\" rx=\"1\" fill=\"#f2c94c\"/><rect x=\"0.4\" y=\"0.6\" width=\"3.6\" height=\"3.6\" rx=\"1\" fill=\"#9c6b3f\"/><rect x=\"-1.2\" y=\"-1.2\" width=\"2.4\" height=\"2.4\" rx=\".6\" fill=\"#e88ea0\"/></g></svg>",
+            "비빔밥": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"86\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".07\"/><path d=\"M18 50 C18 71 30 81 50 81 C70 81 82 71 82 50 Z\" fill=\"#41414a\"/><ellipse cx=\"50\" cy=\"50\" rx=\"32\" ry=\"15.5\" fill=\"#54545e\" stroke=\"#2c2c33\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"50\" rx=\"27\" ry=\"12\" fill=\"#f6f1e4\"/><path d=\"M50 50 L27 45 A27 12 0 0 1 39 43 Z\" fill=\"#5fb356\"/><path d=\"M50 50 L39 43 A27 12 0 0 1 50 42 Z\" fill=\"#ef9a3c\"/><path d=\"M50 50 L50 42 A27 12 0 0 1 61 43 Z\" fill=\"#e8dcc0\"/><path d=\"M50 50 L61 43 A27 12 0 0 1 71 46 Z\" fill=\"#8a5a3a\"/><path d=\"M50 50 L71 46 A27 12 0 0 1 71 55 Z\" fill=\"#c94b3a\"/><path d=\"M50 50 L27 55 A27 12 0 0 1 27 45 Z\" fill=\"#b7d178\"/><ellipse cx=\"50\" cy=\"50\" rx=\"8\" ry=\"4.6\" fill=\"#fdfbf4\"/><circle cx=\"50\" cy=\"49.5\" r=\"3.2\" fill=\"#f4b63a\" stroke=\"#e79f27\" stroke-width=\"1\"/><circle cx=\"60\" cy=\"52\" r=\"1.8\" fill=\"#cf3a25\"/></svg>",
+            "라면": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"84\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".07\"/><path d=\"M18 50 q-9 0-9 5 q0 5 9 4z\" fill=\"#d7a636\" stroke=\"#b98c26\" stroke-width=\"1.4\"/><path d=\"M82 50 q9 0 9 5 q0 5-9 4z\" fill=\"#d7a636\" stroke=\"#b98c26\" stroke-width=\"1.4\"/><path d=\"M20 50 C20 70 31 80 50 80 C69 80 80 70 80 50 Z\" fill=\"#eec24a\"/><ellipse cx=\"50\" cy=\"50\" rx=\"30\" ry=\"14.5\" fill=\"#f4d770\" stroke=\"#c99e2f\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"50\" rx=\"25.5\" ry=\"11\" fill=\"#d94b2c\"/><g fill=\"none\" stroke=\"#f0d24a\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M33 48 q5-4 10 0 q5 4 10 0 q5-4 9 0\"/><path d=\"M35 53 q5-3 10 0 q5 3 10 0\"/></g><ellipse cx=\"60\" cy=\"51\" rx=\"6.5\" ry=\"4\" fill=\"#fdfbf4\"/><circle cx=\"60\" cy=\"50.5\" r=\"2.8\" fill=\"#f4b63a\" stroke=\"#e79f27\" stroke-width=\"1\"/><circle cx=\"40\" cy=\"53\" r=\"1.6\" fill=\"#5fb356\"/><circle cx=\"49\" cy=\"46\" r=\"1.4\" fill=\"#5fb356\"/><path d=\"M44 34 q-3-5 0-10\" stroke=\"#d7dee2\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/><path d=\"M56 34 q3-5 0-10\" stroke=\"#d7dee2\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/></svg>",
+            "국수": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"86\" rx=\"30\" ry=\"5\" fill=\"#000\" opacity=\".07\"/><path d=\"M18 50 C18 71 30 81 50 81 C70 81 82 71 82 50 Z\" fill=\"#fff\" stroke=\"#e2dfe9\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"50\" rx=\"32\" ry=\"15.5\" fill=\"#fff\" stroke=\"#e2dfe9\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"50\" rx=\"27\" ry=\"12\" fill=\"#f3ead0\"/><ellipse cx=\"50\" cy=\"49\" rx=\"18\" ry=\"8.5\" fill=\"#f7f1e2\"/><g stroke=\"#e7dcc2\" stroke-width=\"1\" fill=\"none\" opacity=\".8\"><path d=\"M36 48 q14-4 28 0\"/><path d=\"M37 51 q13-3 26 0\"/></g><rect x=\"40\" y=\"45\" width=\"9\" height=\"2.6\" rx=\"1.3\" fill=\"#f2ce55\" transform=\"rotate(-8 44 46)\"/><rect x=\"53\" y=\"47\" width=\"9\" height=\"2.6\" rx=\"1.3\" fill=\"#7cbf5a\" transform=\"rotate(10 57 48)\"/><rect x=\"46\" y=\"50\" width=\"8\" height=\"2.4\" rx=\"1.2\" fill=\"#33403a\" transform=\"rotate(-4 50 51)\"/><ellipse cx=\"61\" cy=\"53\" rx=\"2.4\" ry=\"1.4\" fill=\"#d6452f\"/></svg>",
+            "지우개": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"74\" rx=\"30\" ry=\"6\" fill=\"#000\" opacity=\".07\"/><path d=\"M22 44 L58 34 L78 40 L42 50 Z\" fill=\"#f4a7bb\"/><path d=\"M22 44 L42 50 L42 70 L22 64 Z\" fill=\"#e98aa4\"/><path d=\"M42 50 L78 40 L78 60 L42 70 Z\" fill=\"#f296ac\"/><path d=\"M22 54 L42 60 L78 50 L58 44 Z\" fill=\"#ffffff\" opacity=\".92\"/><path d=\"M22 54 L42 60 L42 66 L22 60 Z\" fill=\"#eef2f6\"/><path d=\"M42 60 L78 50 L78 56 L42 66 Z\" fill=\"#f6f9fc\"/><path d=\"M26 55 L60 46\" stroke=\"#7cc0e0\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+            "풀": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"82\" rx=\"18\" ry=\"5\" fill=\"#000\" opacity=\".07\"/><rect x=\"38\" y=\"34\" width=\"24\" height=\"46\" rx=\"6\" fill=\"#ffffff\" stroke=\"#dfe3ea\" stroke-width=\"2\"/><rect x=\"38\" y=\"46\" width=\"24\" height=\"16\" fill=\"#8a6fe0\"/><rect x=\"42\" y=\"26\" width=\"16\" height=\"10\" rx=\"4\" fill=\"#f2efe6\" stroke=\"#dcd6c6\" stroke-width=\"1.5\"/><ellipse cx=\"50\" cy=\"26\" rx=\"8\" ry=\"3.4\" fill=\"#f7f4ec\" stroke=\"#dcd6c6\" stroke-width=\"1.2\"/><text x=\"50\" y=\"58\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ffffff\" font-family=\"sans-serif\" font-weight=\"bold\">풀</text></svg>",
+            "색종이": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"52\" cy=\"74\" rx=\"30\" ry=\"6\" fill=\"#000\" opacity=\".07\"/><rect x=\"30\" y=\"28\" width=\"34\" height=\"34\" rx=\"3\" fill=\"#f2c94c\" stroke=\"#00000015\" stroke-width=\"1\" transform=\"rotate(-16 47 45)\"/><rect x=\"34\" y=\"30\" width=\"34\" height=\"34\" rx=\"3\" fill=\"#5fb356\" stroke=\"#00000015\" stroke-width=\"1\" transform=\"rotate(-6 51 47)\"/><rect x=\"38\" y=\"32\" width=\"34\" height=\"34\" rx=\"3\" fill=\"#5aa0e0\" stroke=\"#00000015\" stroke-width=\"1\" transform=\"rotate(6 55 49)\"/><rect x=\"42\" y=\"34\" width=\"34\" height=\"34\" rx=\"3\" fill=\"#ef6f6c\" stroke=\"#00000015\" stroke-width=\"1\" transform=\"rotate(16 59 51)\"/></svg>",
+            "김치": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"72\" rx=\"32\" ry=\"7\" fill=\"#000\" opacity=\".06\"/><ellipse cx=\"50\" cy=\"58\" rx=\"34\" ry=\"14\" fill=\"#fff\" stroke=\"#e6e3ec\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"57\" rx=\"27\" ry=\"10\" fill=\"#f7f2ea\"/><path d=\"M28 56 q10-10 22-6 q14 4 22-2 q-6 12-22 12 q-16 0-22-4z\" fill=\"#cf3a25\" stroke=\"#a52a1c\" stroke-width=\"1\"/><path d=\"M32 54 q10-6 20-3 q10 3 16-1\" fill=\"none\" stroke=\"#efd9c0\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M36 60 q9-4 18-1\" fill=\"none\" stroke=\"#efd9c0\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"53\" r=\"1\" fill=\"#7a1d12\"/><circle cx=\"44\" cy=\"58\" r=\"1\" fill=\"#7a1d12\"/><rect x=\"46\" y=\"50\" width=\"7\" height=\"2\" rx=\"1\" fill=\"#5fb356\" transform=\"rotate(-10 49 51)\"/></svg>",
+            "필통": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"76\" rx=\"32\" ry=\"6\" fill=\"#000\" opacity=\".07\"/><g transform=\"rotate(-12 46 44)\"><rect x=\"42\" y=\"24\" width=\"6\" height=\"26\" rx=\"2\" fill=\"#f2c94c\"/><path d=\"M42 24 l3-6 l3 6z\" fill=\"#f0c9a0\"/><path d=\"M43.5 21 l1.5-3 l1.5 3z\" fill=\"#4a4a52\"/></g><g transform=\"rotate(8 56 44)\"><rect x=\"53\" y=\"26\" width=\"6\" height=\"24\" rx=\"2\" fill=\"#ef6f6c\"/><path d=\"M53 26 l3-6 l3 6z\" fill=\"#f0c9a0\"/><path d=\"M54.5 23 l1.5-3 l1.5 3z\" fill=\"#4a4a52\"/></g><rect x=\"24\" y=\"46\" width=\"52\" height=\"26\" rx=\"9\" fill=\"#26b6a4\" stroke=\"#1c8f82\" stroke-width=\"2\"/><rect x=\"24\" y=\"53\" width=\"52\" height=\"4\" fill=\"#1c9b8c\" opacity=\".5\"/><circle cx=\"70\" cy=\"55\" r=\"2.4\" fill=\"#fff\" opacity=\".9\"/><path d=\"M50 46 v26\" stroke=\"#1c9b8c\" stroke-width=\"1.4\" opacity=\".4\"/></svg>",
+            "물감": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"74\" rx=\"32\" ry=\"6\" fill=\"#000\" opacity=\".06\"/><path d=\"M24 46 q0-16 26-16 q28 0 28 16 q0 8-8 8 q-6 0-6 5 q0 8-16 8 q-24 0-24-21z\" fill=\"#f4eee1\" stroke=\"#ddd5c2\" stroke-width=\"2\"/><circle cx=\"66\" cy=\"46\" r=\"4\" fill=\"#fff\" stroke=\"#ddd5c2\" stroke-width=\"1.6\"/><circle cx=\"35\" cy=\"41\" r=\"4\" fill=\"#ef6f6c\"/><circle cx=\"46\" cy=\"37\" r=\"4\" fill=\"#f2c94c\"/><circle cx=\"58\" cy=\"38\" r=\"4\" fill=\"#5aa0e0\"/><circle cx=\"40\" cy=\"51\" r=\"4\" fill=\"#5fb356\"/><g transform=\"rotate(38 60 60)\"><rect x=\"57\" y=\"40\" width=\"4\" height=\"26\" rx=\"2\" fill=\"#c98a4a\"/><rect x=\"57\" y=\"63\" width=\"4\" height=\"6\" fill=\"#9aa0aa\"/><path d=\"M57 68 l2 8 l2-8z\" fill=\"#8a6fe0\"/></g></svg>",
+            "책상": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"82\" rx=\"34\" ry=\"6\" fill=\"#000\" opacity=\".07\"/><rect x=\"24\" y=\"46\" width=\"6\" height=\"34\" rx=\"2\" fill=\"#b07a3c\"/><rect x=\"70\" y=\"46\" width=\"6\" height=\"34\" rx=\"2\" fill=\"#b07a3c\"/><rect x=\"16\" y=\"40\" width=\"68\" height=\"12\" rx=\"4\" fill=\"#d9a86a\" stroke=\"#b07a3c\" stroke-width=\"2\"/><rect x=\"16\" y=\"40\" width=\"68\" height=\"4\" rx=\"3\" fill=\"#e6bd86\"/><rect x=\"30\" y=\"30\" width=\"20\" height=\"11\" rx=\"1.5\" fill=\"#5aa0e0\" transform=\"rotate(-6 40 35)\"/><rect x=\"33\" y=\"31\" width=\"20\" height=\"11\" rx=\"1.5\" fill=\"#ef6f6c\" transform=\"rotate(4 43 36)\"/><rect x=\"56\" y=\"34\" width=\"16\" height=\"3.4\" rx=\"1.5\" fill=\"#f2c94c\" transform=\"rotate(-4 64 36)\"/></svg>",
+            "참새": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"86\" rx=\"22\" ry=\"4\" fill=\"#000\" opacity=\".07\"/><path d=\"M64 58 L84 53 L81 65 Z\" fill=\"#7a5230\"/><ellipse cx=\"50\" cy=\"58\" rx=\"20\" ry=\"17\" fill=\"#a9743f\"/><ellipse cx=\"46\" cy=\"64\" rx=\"13\" ry=\"10\" fill=\"#ecd7b0\"/><path d=\"M50 50 q16 2 20 14 q-12 4 -22 -2z\" fill=\"#8a5d31\"/><circle cx=\"37\" cy=\"47\" r=\"13\" fill=\"#a9743f\"/><path d=\"M29 41 q8 -8 16 0 q-8 3 -16 0z\" fill=\"#6f4a2a\"/><circle cx=\"33\" cy=\"46\" r=\"2.6\" fill=\"#241b12\"/><circle cx=\"33.9\" cy=\"45.2\" r=\".8\" fill=\"#fff\"/><path d=\"M24 47 l-8 2 l8 3z\" fill=\"#e0a52f\"/><path d=\"M46 74 v6 M54 74 v6\" stroke=\"#c98a4a\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+            "수건": "<svg viewBox=\"10 20 80 80\" class=\"ico\"><ellipse cx=\"50\" cy=\"80\" rx=\"26\" ry=\"5\" fill=\"#000\" opacity=\".07\"/><rect x=\"24\" y=\"34\" width=\"52\" height=\"42\" rx=\"6\" fill=\"#79c7e0\" stroke=\"#5aa9c6\" stroke-width=\"2\"/><path d=\"M24 48 h52 M24 62 h52\" stroke=\"#ffffff\" stroke-width=\"2.5\" opacity=\".7\"/><rect x=\"24\" y=\"34\" width=\"11\" height=\"42\" rx=\"5\" fill=\"#63b7d4\"/><rect x=\"41\" y=\"34\" width=\"8\" height=\"42\" fill=\"#eaf6fb\" opacity=\".85\"/></svg>"
+        };
+
+        function getIcon(item) {
+            var n = (typeof item === 'string') ? item : (item && item.name);
+            if (n && ICONS[n]) return ICONS[n];
+            return (item && item.emoji) ? item.emoji : '📝';
+        }
+
         var DATA = {
             animal: {
                 title: '🐶 동물',
@@ -1166,7 +536,7 @@
                     { name: '고양이', emoji: '🐱', filter: 'land', related: ['야옹이', '길고양이', '집고양이'] },
                     { name: '코끼리', emoji: '🐘', filter: 'land', related: ['아기 코끼리', '아프리카코끼리', '아시아코끼리'] },
                     { name: '호랑이', emoji: '🐯', filter: 'land', related: ['아기 호랑이', '백호', '시베리아호랑이'] },
-                    { name: '곰', emoji: '🐻', filter: 'land', related: ['아기 곰', '불곰', '반달가슴곰'] },
+                    { name: '곰', emoji: '🐻', filter: 'land', related: ['아기 곰', '불곰', '반달가슴곰', '북극곰'] },
                     { name: '원숭이', emoji: '🐒', filter: 'land', related: ['침팬지', '고릴라', '오랑우탄'] },
                     { name: '기린', emoji: '🦒', filter: 'land', related: ['아기 기린'] },
                     { name: '소', emoji: '🐄', filter: 'land', related: ['송아지', '황소', '젖소'] },
@@ -1174,12 +544,12 @@
                     { name: '돼지', emoji: '🐷', filter: 'land', related: ['새끼 돼지', '멧돼지'] },
                     { name: '양', emoji: '🐑', filter: 'land', related: ['새끼 양', '흑양'] },
                     { name: '염소', emoji: '🐐', filter: 'land', related: ['아기 염소', '산양', '흑염소'] },
-                    { name: '여우', emoji: '🦊', filter: 'land', related: ['북극여우', '붉은여우'] },
+                    { name: '여우', emoji: '🦊', filter: 'land', related: ['북극여우', '붉은여우', '사막여우'] },
                     { name: '늑대', emoji: '🐺', filter: 'land', related: ['회색늑대', '아기 늑대'] },
                     { name: '사슴', emoji: '🦌', filter: 'land', related: ['아기 사슴', '순록', '고라니'] },
                     { name: '다람쥐', emoji: '🐿️', filter: 'land', related: ['청설모', '날다람쥐'] },
                     { name: '뱀', emoji: '🐍', filter: 'land', related: ['구렁이', '방울뱀'] },
-                    { name: '개구리', emoji: '🐸', filter: 'land', related: ['청개구리', '올챙이'] },
+                    { name: '개구리', emoji: '🐸', filter: 'land', related: ['청개구리', '올챙이', '두꺼비', '맹꽁이'] },
                     { name: '거북이', emoji: '🐢', filter: 'sea', related: ['바다거북', '육지거북', '자라'] },
                     { name: '상어', emoji: '🦈', filter: 'sea', related: ['백상아리', '고래상어'] },
                     { name: '고래', emoji: '🐋', filter: 'sea', related: ['혹등고래', '범고래'] },
@@ -1189,33 +559,50 @@
                     { name: '물고기', emoji: '🐟', filter: 'sea', related: ['금붕어', '열대어', '참치'] },
                     { name: '오징어', emoji: '🦑', filter: 'sea', related: ['살오징어', '꼴뚜기'] },
                     { name: '새우', emoji: '🦐', filter: 'sea', related: ['왕새우', '가재'] },
-                    { name: '독수리', emoji: '🦅', filter: 'sky', related: ['참수리', '검독수리'] },
+                    { name: '독수리', emoji: '🦅', filter: 'sky', related: ['참수리', '검독수리', '매'] },
                     { name: '앵무새', emoji: '🦜', filter: 'sky', related: ['잉꼬', '코카투'] },
                     { name: '닭', emoji: '🐔', filter: 'sky', related: ['병아리', '수탉', '암탉'] },
-                    { name: '오리', emoji: '🦆', filter: 'sky', related: ['청둥오리', '아기 오리'] },
+                    { name: '오리', emoji: '🦆', filter: 'sky', related: ['청둥오리', '아기 오리', '거위'] },
                     { name: '부엉이', emoji: '🦉', filter: 'sky', related: ['수리부엉이', '흰올빼미'] },
-                    { name: '참새', emoji: '🐦', filter: 'sky', related: ['새끼 참새', '박새'] },
+                    { name: '참새', emoji: '🐦', filter: 'sky', related: ['새끼 참새', '박새', '제비'] },
                     { name: '비둘기', emoji: '🕊️', filter: 'sky', related: ['집비둘기', '산비둘기'] },
-                    { name: '펭귄', emoji: '🐧', filter: 'sky', related: ['황제펭귄'] }
+                    { name: '펭귄', emoji: '🐧', filter: 'sky', related: ['황제펭귄'] },
+                    { name: '판다', emoji: '🐼', filter: 'land', related: ['아기 판다', '레서판다'] },
+                    { name: '얼룩말', emoji: '🦓', filter: 'land', related: ['새끼 얼룩말'] },
+                    { name: '하마', emoji: '🦛', filter: 'land', related: ['아기 하마'] },
+                    { name: '코뿔소', emoji: '🦏', filter: 'land', related: ['흰코뿔소'] },
+                    { name: '낙타', emoji: '🐫', filter: 'land', related: ['단봉낙타', '쌍봉낙타'] },
+                    { name: '고슴도치', emoji: '🦔', filter: 'land', related: ['아기 고슴도치'] },
+                    { name: '나비', emoji: '🦋', filter: 'sky', related: ['호랑나비', '배추흰나비'] },
+                    { name: '벌', emoji: '🐝', filter: 'sky', related: ['꿀벌', '여왕벌'] },
+                    { name: '무당벌레', emoji: '🐞', filter: 'land', related: ['칠성무당벌레'] },
+                    { name: '개미', emoji: '🐜', filter: 'land', related: ['일개미', '여왕개미'] },
+                    { name: '달팽이', emoji: '🐌', filter: 'land', related: ['달팽이 껍데기', '민달팽이'] },
+                    { name: '박쥐', emoji: '🦇', filter: 'sky', related: ['과일박쥐'] },
+                    { name: '공룡', emoji: '🦕', filter: 'land', related: ['공룡 화석', '티라노사우르스', '트리케라톱스'] },
+                    { name: '쥐', emoji: '🐭', filter: 'land', related: ['생쥐', '햄스터', '들쥐'] },
+                    { name: '메뚜기', emoji: '🦗', filter: 'land', related: ['방아깨비'] },
+                    { name: '사마귀', emoji: '🦗', filter: 'land', related: ['버마재비'] },
+                    { name: '귀뚜라미', emoji: '🦗', filter: 'land', related: ['여치'] }
                 ]
             },
             food: {
                 title: '🍔 음식',
-                filters: [{ id: 'all', label: '모두' }, { id: 'korean', label: '🍚 한식' }, { id: 'snack', label: '🍭 간식' }, { id: 'fruit', label: '🍎 과일·채소' }],
+                filters: [{ id: 'all', label: '모두' }, { id: 'korean', label: '🍚 한식' }, { id: 'western', label: '🍝 양식' }, { id: 'chinese', label: '🥢 중식' }, { id: 'japanese', label: '🍣 일식' }, { id: 'snack', label: '🍭 간식' }, { id: 'fruit', label: '🍎 과일·채소' }],
                 items: [
                     { name: '김밥', emoji: '🍙', filter: 'korean', related: ['참치김밥', '야채김밥', '치즈김밥'] },
-                    { name: '떡볶이', emoji: '🌶️', filter: 'korean', related: ['국물떡볶이', '크림떡볶이'] },
-                    { name: '비빔밥', emoji: '🍲', filter: 'korean', related: ['돌솥비빔밥', '나물비빔밥'] },
+                    { name: '떡볶이', emoji: '🥘', filter: 'korean', related: ['국물떡볶이', '크림떡볶이'] },
+                    { name: '비빔밥', emoji: '🍚', filter: 'korean', related: ['돌솥비빔밥', '나물비빔밥'] },
                     { name: '삼겹살', emoji: '🥓', filter: 'korean', related: ['목살', '오겹살'] },
-                    { name: '된장찌개', emoji: '🍜', filter: 'korean', related: ['청국장', '순두부찌개', '김치찌개'] },
+                    { name: '된장찌개', emoji: '🥣', filter: 'korean', related: ['청국장', '순두부찌개', '김치찌개'] },
                     { name: '불고기', emoji: '🥩', filter: 'korean', related: ['소불고기', '제육볶음'] },
                     { name: '삼계탕', emoji: '🍗', filter: 'korean', related: ['닭백숙'] },
                     { name: '라면', emoji: '🍜', filter: 'korean', related: ['봉지라면', '컵라면'] },
-                    { name: '국수', emoji: '🍜', filter: 'korean', related: ['잔치국수', '비빔국수'] },
+                    { name: '국수', emoji: '🍲', filter: 'korean', related: ['잔치국수', '비빔국수'] },
                     { name: '아이스크림', emoji: '🍦', filter: 'snack', related: ['소프트아이스크림', '막대아이스크림'] },
-                    { name: '피자', emoji: '🍕', filter: 'snack', related: ['치즈피자', '불고기피자'] },
-                    { name: '햄버거', emoji: '🍔', filter: 'snack', related: ['치즈버거', '새우버거'] },
-                    { name: '과자', emoji: '🍪', filter: 'snack', related: ['새우깡', '포카칩'] },
+                    { name: '피자', emoji: '🍕', filter: 'western', related: ['치즈피자', '불고기피자'] },
+                    { name: '햄버거', emoji: '🍔', filter: 'western', related: ['치즈버거', '새우버거'] },
+                    { name: '과자', emoji: '🍪', filter: 'snack', related: ['쿠키'] },
                     { name: '케이크', emoji: '🎂', filter: 'snack', related: ['생일케이크', '딸기케이크'] },
                     { name: '초콜릿', emoji: '🍫', filter: 'snack', related: ['다크초콜릿', '밀크초콜릿'] },
                     { name: '사탕', emoji: '🍬', filter: 'snack', related: ['막대사탕', '젤리'] },
@@ -1223,11 +610,49 @@
                     { name: '바나나', emoji: '🍌', filter: 'fruit', related: ['미니바나나'] },
                     { name: '딸기', emoji: '🍓', filter: 'fruit', related: ['설향딸기'] },
                     { name: '포도', emoji: '🍇', filter: 'fruit', related: ['거봉', '샤인머스켓'] },
-                    { name: '수박', emoji: '🍉', filter: 'fruit', related: ['애플수박'] },
-                    { name: '당근', emoji: '🥕', filter: 'fruit', related: ['주스당근'] },
+                    { name: '수박', emoji: '🍉', filter: 'fruit', related: [] },
+                    { name: '당근', emoji: '🥕', filter: 'fruit', related: [] },
                     { name: '감자', emoji: '🥔', filter: 'fruit', related: ['찐감자', '군감자'] },
                     { name: '복숭아', emoji: '🍑', filter: 'fruit', related: ['황도', '백도'] },
-                    { name: '귤', emoji: '🍊', filter: 'fruit', related: ['한라봉', '천혜향'] }
+                    { name: '귤', emoji: '🍊', filter: 'fruit', related: ['한라봉', '천혜향'] },
+                    { name: '만두', emoji: '🥟', filter: 'chinese', related: ['물만두', '군만두', '왕만두'] },
+                    { name: '김치', emoji: '🥬', filter: 'korean', related: ['배추김치', '깍두기', '총각김치'] },
+                    { name: '달걀', emoji: '🥚', filter: 'korean', related: ['삶은 달걀', '계란찜', '계란'] },
+                    { name: '빵', emoji: '🍞', filter: 'snack', related: ['식빵', '단팥빵', '크림빵'] },
+                    { name: '도넛', emoji: '🍩', filter: 'snack', related: ['꽈배기'] },
+                    { name: '치즈', emoji: '🧀', filter: 'snack', related: ['슬라이스치즈'] },
+                    { name: '옥수수', emoji: '🌽', filter: 'fruit', related: ['찐옥수수'] },
+                    { name: '토마토', emoji: '🍅', filter: 'fruit', related: ['방울토마토'] },
+                    { name: '오이', emoji: '🥒', filter: 'fruit', related: ['오이지'] },
+                    { name: '버섯', emoji: '🍄', filter: 'fruit', related: ['표고버섯', '느타리버섯'] },
+                    { name: '카레', emoji: '🍛', filter: 'japanese', related: ['카레라이스'] },
+                    { name: '샌드위치', emoji: '🥪', filter: 'western', related: ['토스트', '햄샌드위치'] },
+                    { name: '주스', emoji: '🧃', filter: 'snack', related: ['오렌지주스', '사과주스'] },
+                    { name: '우유', emoji: '🥛', filter: 'snack', related: ['딸기우유', '초코우유'] },
+                    { name: '순대', emoji: '🍢', filter: 'korean', related: ['찹쌀순대', '순댓국'] },
+                    { name: '튀김', emoji: '🍤', filter: 'korean', related: ['오징어튀김', '야채튀김'] },
+                    { name: '미역국', emoji: '🍲', filter: 'korean', related: ['소고기미역국', '생일미역국'] },
+                    { name: '떡국', emoji: '🥣', filter: 'korean', related: ['떡만둣국', '설날 떡국'] },
+                    { name: '스파게티', emoji: '🍝', filter: 'western', related: ['크림스파게티', '토마토스파게티'] },
+                    { name: '스테이크', emoji: '🥩', filter: 'western', related: ['소고기스테이크'] },
+                    { name: '핫도그', emoji: '🌭', filter: 'western', related: ['치즈핫도그'] },
+                    { name: '감자튀김', emoji: '🍟', filter: 'western', related: ['프렌치프라이'] },
+                    { name: '짜장면', emoji: '🍜', filter: 'chinese', related: ['간짜장', '쟁반짜장'] },
+                    { name: '짬뽕', emoji: '🍲', filter: 'chinese', related: ['해물짬뽕', '짬뽕밥'] },
+                    { name: '탕수육', emoji: '🍤', filter: 'chinese', related: ['부먹', '찍먹'] },
+                    { name: '마라탕', emoji: '🥘', filter: 'chinese', related: ['마라샹궈', '훠궈'] },
+                    { name: '볶음밥', emoji: '🍚', filter: 'chinese', related: ['새우볶음밥', '김치볶음밥'] },
+                    { name: '초밥', emoji: '🍣', filter: 'japanese', related: ['연어초밥', '유부초밥'] },
+                    { name: '우동', emoji: '🍥', filter: 'japanese', related: ['유부우동', '튀김우동'] },
+                    { name: '돈가스', emoji: '🍖', filter: 'japanese', related: ['치즈돈가스', '생선가스'] },
+                    { name: '회', emoji: '🐟', filter: 'japanese', related: ['연어회', '광어회'] },
+                    { name: '콜라', emoji: '🥤', filter: 'snack', related: ['제로콜라'] },
+                    { name: '사이다', emoji: '🫧', filter: 'snack', related: ['탄산음료'] },
+                    { name: '배', emoji: '🍐', filter: 'fruit', related: ['신고배'] },
+                    { name: '참외', emoji: '🍈', filter: 'fruit', related: ['성환참외'] },
+                    { name: '키위', emoji: '🥝', filter: 'fruit', related: ['골드키위'] },
+                    { name: '양파', emoji: '🧅', filter: 'fruit', related: ['자색양파'] },
+                    { name: '브로콜리', emoji: '🥦', filter: 'fruit', related: ['콜리플라워'] }
                 ]
             },
             job: {
@@ -1239,16 +664,22 @@
                     { name: '군인', emoji: '🪖', filter: 'safety', related: ['육군', '해군', '공군'] },
                     { name: '의사', emoji: '👨‍⚕️', filter: 'care', related: ['내과 의사', '소아과 의사'] },
                     { name: '간호사', emoji: '👩‍⚕️', filter: 'care', related: ['병동 간호사', '보건교사'] },
-                    { name: '수의사', emoji: '🐾', filter: 'care', related: ['동물병원 수의사'] },
+                    { name: '수의사', emoji: '🐾', filter: 'care', related: ['동물병원 수의사', '사육사'] },
                     { name: '약사', emoji: '💊', filter: 'care', related: ['병원 약사', '약국 약사'] },
                     { name: '요리사', emoji: '👨‍🍳', filter: 'create', related: ['한식 요리사', '제과 제빵사'] },
-                    { name: '화가', emoji: '🎨', filter: 'create', related: ['동양화가', '삽화가'] },
-                    { name: '가수', emoji: '🎤', filter: 'create', related: ['아이돌', '솔로 가수'] },
+                    { name: '화가', emoji: '🧑‍🎨', filter: 'create', related: ['동양화가', '삽화가', '미술가'] },
+                    { name: '가수', emoji: '🎤', filter: 'create', related: ['아이돌', '솔로 가수', '음악가'] },
                     { name: '건축가', emoji: '🏗️', filter: 'create', related: ['실내 건축가'] },
-                    { name: '프로그래머', emoji: '💻', filter: 'create', related: ['앱 개발자', '게임 개발자'] },
+                    { name: '프로그래머', emoji: '🧑‍💻', filter: 'create', related: ['앱 개발자', '게임 개발자'] },
                     { name: '선생님', emoji: '👩‍🏫', filter: 'teach', related: ['초등학교 선생님', '유치원 선생님'] },
                     { name: '교수님', emoji: '🎓', filter: 'teach', related: ['대학교수', '연구원'] },
-                    { name: '코치', emoji: '🏅', filter: 'teach', related: ['축구 코치', '수영 코치'] }
+                    { name: '코치', emoji: '🏅', filter: 'teach', related: ['축구 코치', '수영 코치', '운동선수'] },
+                    { name: '농부', emoji: '🧑‍🌾', filter: 'create', related: ['과수원 농부', '어부'] },
+                    { name: '우주비행사', emoji: '🧑‍🚀', filter: 'create', related: ['우주인'] },
+                    { name: '과학자', emoji: '🧑‍🔬', filter: 'create', related: ['연구원'] },
+                    { name: '판사', emoji: '🧑‍⚖️', filter: 'safety', related: ['변호사'] },
+                    { name: '미용사', emoji: '💇', filter: 'create', related: ['헤어디자이너'] },
+                    { name: '조종사', emoji: '🧑‍✈️', filter: 'safety', related: ['승무원', '기장'] }
                 ]
             },
             sport: {
@@ -1262,15 +693,21 @@
                     { name: '테니스', emoji: '🎾', filter: 'ball', related: ['탁구', '배드민턴'] },
                     { name: '볼링', emoji: '🎳', filter: 'ball', related: ['5핀 볼링'] },
                     { name: '수영', emoji: '🏊', filter: 'water', related: ['자유형', '평영', '배영'] },
-                    { name: '다이빙', emoji: '🤽', filter: 'water', related: ['스프링보드 다이빙'] },
+                    { name: '다이빙', emoji: '🤿', filter: 'water', related: ['스프링보드 다이빙'] },
                     { name: '서핑', emoji: '🏄', filter: 'water', related: ['보디보드', '카이트서핑'] },
                     { name: '카누', emoji: '🚣', filter: 'water', related: ['카약', '래프팅'] },
                     { name: '태권도', emoji: '🥋', filter: 'art', related: ['겨루기', '품새', '격파'] },
-                    { name: '체조', emoji: '🤸', filter: 'art', related: ['마루 체조', '평균대 체조'] },
-                    { name: '달리기', emoji: '🏃', filter: 'art', related: ['100m 달리기', '이어달리기'] },
-                    { name: '줄넘기', emoji: '🪢', filter: 'art', related: ['단줄 넘기', '이중 줄넘기'] },
+                    { name: '체조', emoji: '🤸', filter: 'art', related: ['마루 체조', '평균대 체조', '뜀뛰기'] },
+                    { name: '달리기', emoji: '🏃', filter: 'art', related: ['100m 달리기', '이어달리기', '술래잡기', '숨바꼭질'] },
+                    { name: '줄넘기', emoji: '🪢', filter: 'art', related: ['길줄넘기'] },
                     { name: '자전거', emoji: '🚴', filter: 'art', related: ['산악자전거'] },
-                    { name: '스케이트', emoji: '⛸️', filter: 'art', related: ['피겨 스케이트', '인라인'] }
+                    { name: '스케이트', emoji: '⛸️', filter: 'art', related: ['피겨 스케이트', '인라인'] },
+                    { name: '스키', emoji: '🎿', filter: 'art', related: ['스노보드', '썰매'] },
+                    { name: '골프', emoji: '⛳', filter: 'ball', related: ['퍼팅'] },
+                    { name: '양궁', emoji: '🏹', filter: 'art', related: ['국궁'] },
+                    { name: '권투', emoji: '🥊', filter: 'art', related: ['복싱'] },
+                    { name: '배드민턴', emoji: '🏸', filter: 'ball', related: ['셔틀콕'] },
+                    { name: '탁구', emoji: '🏓', filter: 'ball', related: ['핑퐁'] }
                 ]
             },
             emotion: {
@@ -1283,15 +720,18 @@
                     { name: '뿌듯하다', emoji: '😌', filter: 'good', related: ['자랑스럽다', '흐뭇하다'], forms: { 현재: '뿌듯하다', 관형: '뿌듯한', 부사: '뿌듯하게', 과거: '뿌듯했다', 요: '뿌듯해요' } },
                     { name: '설레다', emoji: '🥰', filter: 'good', related: ['두근두근하다', '기대되다'], forms: { 현재: '설렌다', 관형: '설레는', 부사: '설레며', 과거: '설렜다', 요: '설레요' } },
                     { name: '슬프다', emoji: '😢', filter: 'bad', related: ['울고 싶다', '그립다'], forms: { 현재: '슬프다', 관형: '슬픈', 부사: '슬프게', 과거: '슬펐다', 요: '슬퍼요' } },
-                    { name: '화나다', emoji: '😡', filter: 'bad', related: ['짜증나다', '억울하다', '속상하다'], forms: { 현재: '화난다', 관형: '화난', 부사: '화나게', 과거: '화났다', 요: '화나요' } },
+                    { name: '화나다', emoji: '😡', filter: 'bad', related: ['짜증나다', '억울하다', '속상하다', '밉다'], forms: { 현재: '화난다', 관형: '화난', 부사: '화나게', 과거: '화났다', 요: '화나요' } },
                     { name: '무섭다', emoji: '😨', filter: 'bad', related: ['두렵다', '겁나다'], forms: { 현재: '무섭다', 관형: '무서운', 부사: '무섭게', 과거: '무서웠다', 요: '무서워요' } },
                     { name: '부끄럽다', emoji: '😳', filter: 'bad', related: ['창피하다', '쑥스럽다'], forms: { 현재: '부끄럽다', 관형: '부끄러운', 부사: '부끄럽게', 과거: '부끄러웠다', 요: '부끄러워요' } },
                     { name: '외롭다', emoji: '😔', filter: 'bad', related: ['쓸쓸하다', '그리워하다'], forms: { 현재: '외롭다', 관형: '외로운', 부사: '외롭게', 과거: '외로웠다', 요: '외로워요' } },
-                    { name: '심심하다', emoji: '😑', filter: 'etc', related: ['지루하다', '놀고 싶다'], forms: { 현재: '심심하다', 관형: '심심한', 부사: '심심하게', 과거: '심심했다', 요: '심심해요' } },
+                    { name: '심심하다', emoji: '😑', filter: 'etc', related: ['지루하다', '놀고 싶다', '귀찮다'], forms: { 현재: '심심하다', 관형: '심심한', 부사: '심심하게', 과거: '심심했다', 요: '심심해요' } },
                     { name: '졸리다', emoji: '😴', filter: 'etc', related: ['피곤하다', '자고 싶다'], forms: { 현재: '졸리다', 관형: '졸린', 부사: '졸리게', 과거: '졸렸다', 요: '졸려요' } },
                     { name: '배고프다', emoji: '🤤', filter: 'etc', related: ['먹고 싶다'], forms: { 현재: '배고프다', 관형: '배고픈', 부사: '배고프게', 과거: '배고팠다', 요: '배고파요' } },
                     { name: '궁금하다', emoji: '🤔', filter: 'etc', related: ['알고 싶다', '신기하다'], forms: { 현재: '궁금하다', 관형: '궁금한', 부사: '궁금하게', 과거: '궁금했다', 요: '궁금해요' } },
-                    { name: '놀라다', emoji: '😲', filter: 'etc', related: ['깜짝이야', '어떡해'], forms: { 현재: '놀란다', 관형: '놀란', 부사: '놀라게', 과거: '놀랐다', 요: '놀라요' } }
+                    { name: '놀라다', emoji: '😲', filter: 'etc', related: ['깜짝이야', '어떡해', '당황하다'], forms: { 현재: '놀란다', 관형: '놀란', 부사: '놀라게', 과거: '놀랐다', 요: '놀라요' } },
+                    { name: '즐겁다', emoji: '😆', filter: 'good', related: ['기쁘다', '신나다'], forms: { 현재: '즐겁다', 관형: '즐거운', 부사: '즐겁게', 과거: '즐거웠다', 요: '즐거워요' } },
+                    { name: '신기하다', emoji: '🤩', filter: 'etc', related: ['놀랍다', '궁금하다'], forms: { 현재: '신기하다', 관형: '신기한', 부사: '신기하게', 과거: '신기했다', 요: '신기해요' } },
+                    { name: '속상하다', emoji: '😞', filter: 'bad', related: ['슬프다', '서운하다', '괴롭다', '답답하다'], forms: { 현재: '속상하다', 관형: '속상한', 부사: '속상하게', 과거: '속상했다', 요: '속상해요' } }
                 ]
             },
             object: {
@@ -1299,74 +739,112 @@
                 filters: [{ id: 'all', label: '모두' }, { id: 'school', label: '📚 학교' }, { id: 'home', label: '🏠 집' }, { id: 'play', label: '🎮 장난감' }],
                 items: [
                     { name: '가방', emoji: '🎒', filter: 'school', related: ['책가방', '배낭'] },
-                    { name: '연필', emoji: '✏️', filter: 'school', related: ['색연필', '샤프연필', '연필깎이'] },
-                    { name: '지우개', emoji: '🧹', filter: 'school', related: ['수정테이프'] },
-                    { name: '공책', emoji: '📓', filter: 'school', related: ['줄공책', '모눈공책'] },
+                    { name: '연필', emoji: '✏️', filter: 'school', related: ['샤프연필', '연필깎이'] },
+                    { name: '지우개', emoji: '🧽', filter: 'school', related: ['수정테이프'] },
+                    { name: '공책', emoji: '📓', filter: 'school', related: ['줄공책', '모눈공책', '스케치북'] },
                     { name: '책', emoji: '📚', filter: 'school', related: ['그림책', '동화책', '교과서'] },
                     { name: '자', emoji: '📏', filter: 'school', related: ['30cm 자', '삼각자'] },
-                    { name: '가위', emoji: '✂️', filter: 'school', related: ['안전가위'] },
-                    { name: '풀', emoji: '🖌️', filter: 'school', related: ['딱풀', '액체풀', '테이프'] },
-                    { name: '색종이', emoji: '🎨', filter: 'school', related: ['단색 색종이'] },
-                    { name: '컵', emoji: '☕', filter: 'home', related: ['머그컵', '텀블러', '물컵'] },
+                    { name: '가위', emoji: '✂️', filter: 'school', related: [] },
+                    { name: '풀', emoji: '🧴', filter: 'school', related: ['딱풀', '액체풀', '테이프'] },
+                    { name: '색종이', emoji: '🎨', filter: 'school', related: [] },
+                    { name: '컵', emoji: '🥛', filter: 'home', related: ['머그컵', '텀블러', '물컵'] },
                     { name: '우산', emoji: '☂️', filter: 'home', related: ['접는 우산', '장우산'] },
                     { name: '이불', emoji: '🛏️', filter: 'home', related: ['솜이불', '담요'] },
                     { name: '시계', emoji: '⏰', filter: 'home', related: ['손목시계', '벽시계', '알람시계'] },
-                    { name: '전화기', emoji: '📱', filter: 'home', related: ['스마트폰', '태블릿'] },
-                    { name: '공', emoji: '⚽', filter: 'play', related: ['축구공', '야구공', '농구공'] },
+                    { name: '전화기', emoji: '📱', filter: 'home', related: [] },
+                    { name: '공', emoji: '⚽', filter: 'play', related: ['축구공', '야구공', '농구공', '공놀이', '피구'] },
                     { name: '인형', emoji: '🧸', filter: 'play', related: ['곰인형', '토끼인형'] },
-                    { name: '블록', emoji: '🧩', filter: 'play', related: ['레고', '나무 블록'] },
-                    { name: '카드놀이', emoji: '🃏', filter: 'play', related: ['포커', '고스톱', 'UNO'] },
-                    { name: '줄넘기', emoji: '🪢', filter: 'play', related: ['단줄', '이중줄'] }
+                    { name: '블록', emoji: '🧱', filter: 'play', related: ['레고', '나무 블록'] },
+                    { name: '줄넘기', emoji: '🪢', filter: 'play', related: ['길줄넘기'] },
+                    { name: '크레파스', emoji: '🖍️', filter: 'school', related: ['색연필', '크레용'] },
+                    { name: '필통', emoji: '✏️', filter: 'school', related: ['연필', '가방'] },
+                    { name: '물감', emoji: '🎨', filter: 'school', related: ['붓', '팔레트'] },
+                    { name: '책상', emoji: '🪑', filter: 'school', related: ['걸상'] },
+                    { name: '칫솔', emoji: '🪥', filter: 'home', related: ['치약'] },
+                    { name: '비누', emoji: '🧼', filter: 'home', related: ['손세정제'] },
+                    { name: '안경', emoji: '👓', filter: 'home', related: ['선글라스'] },
+                    { name: '모자', emoji: '🧢', filter: 'home', related: ['야구 모자', '털모자'] },
+                    { name: '신발', emoji: '👟', filter: 'home', related: ['운동화', '실내화'] },
+                    { name: '양말', emoji: '🧦', filter: 'home', related: ['목양말'] },
+                    { name: '열쇠', emoji: '🔑', filter: 'home', related: ['자물쇠'] },
+                    { name: '텔레비전', emoji: '📺', filter: 'home', related: ['티브이', '리모컨'] },
+                    { name: '자동차', emoji: '🚗', filter: 'play', related: ['장난감 자동차'] },
+                    { name: '거울', emoji: '🪞', filter: 'home', related: ['손거울', '전신거울'] },
+                    { name: '옷', emoji: '👕', filter: 'home', related: ['티셔츠', '바지', '치마'] },
+                    { name: '수건', emoji: '🧺', filter: 'home', related: ['손수건', '목욕수건'] },
+                    { name: '스마트폰', emoji: '📱', filter: 'home', related: ['태블릿', '휴대폰'] },
+                    { name: '장난감', emoji: '🪀', filter: 'play', related: ['로봇', '팽이', '구슬'] },
+                    { name: '색연필', emoji: '🖍️', filter: 'school', related: ['12색', '24색'] },
+                    { name: '의자', emoji: '🪑', filter: 'school', related: ['걸상', '소파'] },
+                    { name: '돋보기', emoji: '🔍', filter: 'home', related: ['확대경', '현미경'] }
                 ]
             },
             place: {
                 title: '🏫 장소',
                 filters: [{ id: 'all', label: '모두' }, { id: 'school', label: '🏫 학교 안' }, { id: 'community', label: '🏘️ 동네' }, { id: 'nature', label: '🌳 자연' }],
                 items: [
-                    { name: '교실', emoji: '🏫', filter: 'school', related: ['우리 교실', '1학년 교실'] },
-                    { name: '운동장', emoji: '⛳', filter: 'school', related: ['학교 운동장', '놀이터'] },
+                    { name: '교실', emoji: '🏫', filter: 'school', related: ['우리 교실', '1학년 교실', '교무실'] },
+                    { name: '운동장', emoji: '🏟️', filter: 'school', related: ['학교 운동장'] },
                     { name: '도서관', emoji: '📚', filter: 'school', related: ['학교 도서관', '어린이 도서관'] },
-                    { name: '급식실', emoji: '🍽️', filter: 'school', related: ['식당', '밥 먹는 곳'] },
+                    { name: '급식실', emoji: '🍱', filter: 'school', related: ['식당', '밥 먹는 곳'] },
                     { name: '화장실', emoji: '🚻', filter: 'school', related: ['남자 화장실', '여자 화장실'] },
-                    { name: '보건실', emoji: '🏥', filter: 'school', related: ['양호실'] },
+                    { name: '보건실', emoji: '🩺', filter: 'school', related: ['양호실'] },
                     { name: '강당', emoji: '🎭', filter: 'school', related: ['체육관', '다목적실'] },
-                    { name: '복도', emoji: '🚶', filter: 'school', related: ['계단', '통로'] },
+                    { name: '복도', emoji: '🚶', filter: 'school', related: ['통로'] },
                     { name: '병원', emoji: '🏥', filter: 'community', related: ['소아과', '내과', '응급실'] },
-                    { name: '마트', emoji: '🛒', filter: 'community', related: ['슈퍼마켓', '편의점', '백화점'] },
-                    { name: '공원', emoji: '🌳', filter: 'community', related: ['놀이터', '산책로'] },
+                    { name: '마트', emoji: '🛒', filter: 'community', related: ['슈퍼마켓'] },
+                    { name: '공원', emoji: '🌳', filter: 'community', related: ['산책로'] },
                     { name: '우체국', emoji: '📬', filter: 'community', related: ['집배원', '택배'] },
                     { name: '은행', emoji: '🏦', filter: 'community', related: ['ATM'] },
                     { name: '소방서', emoji: '🚒', filter: 'community', related: ['소방차', '119'] },
                     { name: '경찰서', emoji: '🚔', filter: 'community', related: ['파출소', '112'] },
                     { name: '버스 정류장', emoji: '🚌', filter: 'community', related: ['버스', '시내버스'] },
-                    { name: '지하철역', emoji: '🚇', filter: 'community', related: ['전철', '지하철'] },
+                    { name: '지하철역', emoji: '🚇', filter: 'community', related: ['전철', '지하철', '기차역', '기차'] },
                     { name: '미용실', emoji: '💈', filter: 'community', related: ['이발소', '헤어샵'] },
                     { name: '식당', emoji: '🍽️', filter: 'community', related: ['음식점', '분식집'] },
                     { name: '산', emoji: '⛰️', filter: 'nature', related: ['산길', '등산로'] },
                     { name: '바다', emoji: '🌊', filter: 'nature', related: ['해변', '모래사장', '파도'] },
                     { name: '강', emoji: '🏞️', filter: 'nature', related: ['하천', '시냇물'] },
                     { name: '숲', emoji: '🌲', filter: 'nature', related: ['나무', '숲 속'] },
-                    { name: '들판', emoji: '🌾', filter: 'nature', related: ['논', '밭', '풀밭'] }
+                    { name: '들판', emoji: '🌾', filter: 'nature', related: ['논', '밭', '풀밭'] },
+                    { name: '교회', emoji: '⛪', filter: 'community', related: ['성당'] },
+                    { name: '성', emoji: '🏰', filter: 'community', related: ['궁궐'] },
+                    { name: '놀이공원', emoji: '🎡', filter: 'community', related: ['놀이기구', '회전목마', '그네', '시소', '동물원', '수족관'] },
+                    { name: '박물관', emoji: '🏛️', filter: 'community', related: ['미술관'] },
+                    { name: '카페', emoji: '☕', filter: 'community', related: ['커피숍'] },
+                    { name: '공항', emoji: '✈️', filter: 'community', related: ['비행기', '활주로'] },
+                    { name: '편의점', emoji: '🏪', filter: 'community', related: ['슈퍼마켓', '24시'] },
+                    { name: '문방구', emoji: '✏️', filter: 'community', related: ['문구점', '학용품'] },
+                    { name: '백화점', emoji: '🏬', filter: 'community', related: ['쇼핑몰', '아울렛'] },
+                    { name: '놀이터', emoji: '🛝', filter: 'community', related: ['그네', '시소', '미끄럼틀'] },
+                    { name: '계단', emoji: '🪜', filter: 'school', related: ['엘리베이터', '에스컬레이터'] }
+                ]
+            },
+            vehicle: {
+                title: '🚗 탈것',
+                filters: [{ id: 'all', label: '모두' }, { id: 'land', label: '🛞 땅' }, { id: 'water', label: '🌊 물' }, { id: 'sky', label: '☁️ 하늘' }],
+                items: [
+                    { name: '자동차', emoji: '🚗', filter: 'land', related: ['승용차', '경찰차'] },
+                    { name: '버스', emoji: '🚌', filter: 'land', related: ['시내버스', '관광버스'] },
+                    { name: '택시', emoji: '🚕', filter: 'land', related: ['모범택시'] },
+                    { name: '트럭', emoji: '🚚', filter: 'land', related: ['덤프트럭', '레미콘'] },
+                    { name: '기차', emoji: '🚂', filter: 'land', related: ['KTX', '무궁화호'] },
+                    { name: '지하철', emoji: '🚇', filter: 'land', related: ['전철'] },
+                    { name: '오토바이', emoji: '🏍️', filter: 'land', related: ['스쿠터'] },
+                    { name: '배', emoji: '🚢', filter: 'water', related: ['여객선', '화물선'] },
+                    { name: '보트', emoji: '🚤', filter: 'water', related: ['모터보트'] },
+                    { name: '요트', emoji: '⛵', filter: 'water', related: ['돛단배'] },
+                    { name: '여객선', emoji: '🛳️', filter: 'water', related: ['크루즈'] },
+                    { name: '비행기', emoji: '✈️', filter: 'sky', related: ['여객기', '전투기'] },
+                    { name: '헬리콥터', emoji: '🚁', filter: 'sky', related: ['드론'] },
+                    { name: '로켓', emoji: '🚀', filter: 'sky', related: ['우주선'] },
+                    { name: '열기구', emoji: '🎈', filter: 'sky', related: ['비행선'] }
                 ]
             },
             verb: {
-                title: '💬 서술어',
-                filters: [{ id: 'all', label: '모두' }, { id: 'state', label: '🌈 상태 말' }, { id: 'action', label: '🏃 움직임 말' }],
+                title: '🏃 어찌하다 (움직임 말)',
+                filters: [{ id: 'all', label: '모두' }],
                 items: [
-                    { name: '예쁘다', emoji: '🌸', filter: 'state', related: ['귀엽다', '아름답다'], forms: { 현재: '예쁘다', 관형: '예쁜', 부사: '예쁘게', 과거: '예뻤다', 요: '예뻐요' } },
-                    { name: '크다', emoji: '📏', filter: 'state', related: ['거대하다', '높다'], forms: { 현재: '크다', 관형: '큰', 부사: '크게', 과거: '컸다', 요: '커요' } },
-                    { name: '작다', emoji: '🐭', filter: 'state', related: ['조그맣다'], forms: { 현재: '작다', 관형: '작은', 부사: '작게', 과거: '작았다', 요: '작아요' } },
-                    { name: '많다', emoji: '💰', filter: 'state', related: ['풍부하다', '가득하다'], forms: { 현재: '많다', 관형: '많은', 부사: '많이', 과거: '많았다', 요: '많아요' } },
-                    { name: '빠르다', emoji: '⚡', filter: 'state', related: ['날쌔다'], forms: { 현재: '빠르다', 관형: '빠른', 부사: '빠르게', 과거: '빨랐다', 요: '빨라요' } },
-                    { name: '느리다', emoji: '🐢', filter: 'state', related: ['느긋하다'], forms: { 현재: '느리다', 관형: '느린', 부사: '느리게', 과거: '느렸다', 요: '느려요' } },
-                    { name: '좋다', emoji: '👍', filter: 'state', related: ['훌륭하다', '멋지다'], forms: { 현재: '좋다', 관형: '좋은', 부사: '좋게', 과거: '좋았다', 요: '좋아요' } },
-                    { name: '착하다', emoji: '😇', filter: 'state', related: ['친절하다', '다정하다'], forms: { 현재: '착하다', 관형: '착한', 부사: '착하게', 과거: '착했다', 요: '착해요' } },
-                    { name: '친절하다', emoji: '🤝', filter: 'state', related: ['다정하다', '상냥하다'], forms: { 현재: '친절하다', 관형: '친절한', 부사: '친절하게', 과거: '친절했다', 요: '친절해요' } },
-                    { name: '따뜻하다', emoji: '☀️', filter: 'state', related: ['뜨겁다', '포근하다'], forms: { 현재: '따뜻하다', 관형: '따뜻한', 부사: '따뜻하게', 과거: '따뜻했다', 요: '따뜻해요' } },
-                    { name: '차갑다', emoji: '❄️', filter: 'state', related: ['시리다', '냉랭하다'], forms: { 현재: '차갑다', 관형: '차가운', 부사: '차갑게', 과거: '차가웠다', 요: '차가워요' } },
-                    { name: '맛있다', emoji: '😋', filter: 'state', related: ['맛나다'], forms: { 현재: '맛있다', 관형: '맛있는', 부사: '맛있게', 과거: '맛있었다', 요: '맛있어요' } },
-                    { name: '재미있다', emoji: '🎉', filter: 'state', related: ['신나다', '흥미롭다'], forms: { 현재: '재미있다', 관형: '재미있는', 부사: '재미있게', 과거: '재미있었다', 요: '재미있어요' } },
-                    { name: '필요하다', emoji: '❗', filter: 'state', related: ['중요하다'], forms: { 현재: '필요하다', 관형: '필요한', 부사: '필요하게', 과거: '필요했다', 요: '필요해요' } },
                     { name: '먹다', emoji: '🍽️', filter: 'action', related: ['드시다', '맛보다'], forms: { 현재: '먹는다', 관형: '먹는', 부사: '먹으며', 과거: '먹었다', 요: '먹어요' } },
                     { name: '마시다', emoji: '🥤', filter: 'action', related: ['들이키다'], forms: { 현재: '마신다', 관형: '마시는', 부사: '마시며', 과거: '마셨다', 요: '마셔요' } },
                     { name: '자다', emoji: '😴', filter: 'action', related: ['주무시다', '잠들다'], forms: { 현재: '잔다', 관형: '자는', 부사: '자며', 과거: '잤다', 요: '자요' } },
@@ -1377,31 +855,87 @@
                     { name: '읽다', emoji: '📖', filter: 'action', related: ['독서하다'], forms: { 현재: '읽는다', 관형: '읽는', 부사: '읽으며', 과거: '읽었다', 요: '읽어요' } },
                     { name: '쓰다', emoji: '✏️', filter: 'action', related: ['적다', '기록하다'], forms: { 현재: '쓴다', 관형: '쓰는', 부사: '쓰며', 과거: '썼다', 요: '써요' } },
                     { name: '그리다', emoji: '🎨', filter: 'action', related: ['색칠하다', '스케치하다'], forms: { 현재: '그린다', 관형: '그리는', 부사: '그리며', 과거: '그렸다', 요: '그려요' } },
-                    { name: '뛰다', emoji: '🏃', filter: 'action', related: ['달리다'], forms: { 현재: '뛴다', 관형: '뛰는', 부사: '뛰며', 과거: '뛰었다', 요: '뛰어요' } },
+                    { name: '뛰다', emoji: '🏃', filter: 'action', related: ['달리다', '넘어지다'], forms: { 현재: '뛴다', 관형: '뛰는', 부사: '뛰며', 과거: '뛰었다', 요: '뛰어요' } },
                     { name: '웃다', emoji: '😄', filter: 'action', related: ['미소 짓다', '활짝 웃다'], forms: { 현재: '웃는다', 관형: '웃는', 부사: '웃으며', 과거: '웃었다', 요: '웃어요' } },
                     { name: '울다', emoji: '😢', filter: 'action', related: ['눈물 흘리다'], forms: { 현재: '운다', 관형: '우는', 부사: '울며', 과거: '울었다', 요: '울어요' } },
-                    { name: '도와주다', emoji: '🤝', filter: 'action', related: ['돕다'], forms: { 현재: '도와준다', 관형: '도와주는', 부사: '도와주며', 과거: '도와줬다', 요: '도와줘요' } },
+                    { name: '도와주다', emoji: '🙌', filter: 'action', related: ['돕다'], forms: { 현재: '도와준다', 관형: '도와주는', 부사: '도와주며', 과거: '도와줬다', 요: '도와줘요' } },
                     { name: '사랑하다', emoji: '❤️', filter: 'action', related: ['좋아하다', '아끼다'], forms: { 현재: '사랑한다', 관형: '사랑하는', 부사: '사랑하며', 과거: '사랑했다', 요: '사랑해요' } },
+                    { name: '만들다', emoji: '🛠️', filter: 'action', related: ['제작하다', '짓다'], forms: { 현재: '만든다', 관형: '만드는', 부사: '만들며', 과거: '만들었다', 요: '만들어요' } },
+                    { name: '씻다', emoji: '🚿', filter: 'action', related: ['닦다'], forms: { 현재: '씻는다', 관형: '씻는', 부사: '씻으며', 과거: '씻었다', 요: '씻어요' } },
+                    { name: '앉다', emoji: '🪑', filter: 'action', related: ['서다'], forms: { 현재: '앉는다', 관형: '앉는', 부사: '앉으며', 과거: '앉았다', 요: '앉아요' } },
+                    { name: '잡다', emoji: '✊', filter: 'action', related: ['쥐다', '만지다', '줍다'], forms: { 현재: '잡는다', 관형: '잡는', 부사: '잡으며', 과거: '잡았다', 요: '잡아요' } },
+                    { name: '던지다', emoji: '🤾', filter: 'action', related: ['차다'], forms: { 현재: '던진다', 관형: '던지는', 부사: '던지며', 과거: '던졌다', 요: '던져요' } },
+                    { name: '말하다', emoji: '🗣️', filter: 'action', related: ['듣다', '이야기하다', '대답하다'], forms: { 현재: '말한다', 관형: '말하는', 부사: '말하며', 과거: '말했다', 요: '말해요' } },
+                    { name: '보다', emoji: '👀', filter: 'action', related: ['바라보다', '쳐다보다'], forms: { 현재: '본다', 관형: '보는', 부사: '보며', 과거: '봤다', 요: '봐요' } },
+                    { name: '입다', emoji: '👕', filter: 'action', related: ['벗다', '신다'], forms: { 현재: '입는다', 관형: '입는', 부사: '입으며', 과거: '입었다', 요: '입어요' } },
+                    { name: '찾다', emoji: '🔍', filter: 'action', related: ['숨다', '잃어버리다'], forms: { 현재: '찾는다', 관형: '찾는', 부사: '찾으며', 과거: '찾았다', 요: '찾아요' } },
+                    { name: '켜다', emoji: '💡', filter: 'action', related: ['끄다'], forms: { 현재: '켠다', 관형: '켜는', 부사: '켜며', 과거: '켰다', 요: '켜요' } },
+                    { name: '주다', emoji: '🎁', filter: 'action', related: ['받다', '드리다'], forms: { 현재: '준다', 관형: '주는', 부사: '주며', 과거: '줬다', 요: '줘요' } },
+                    { name: '걷다', emoji: '👣', filter: 'action', related: ['산책하다', '거닐다'], forms: { 현재: '걷는다', 관형: '걷는', 부사: '걸으며', 과거: '걸었다', 요: '걸어요' } },
+                    { name: '듣다', emoji: '👂', filter: 'action', related: ['들리다', '경청하다'], forms: { 현재: '듣는다', 관형: '듣는', 부사: '들으며', 과거: '들었다', 요: '들어요' } },
+                    { name: '만지다', emoji: '🖐️', filter: 'action', related: ['쓰다듬다', '건드리다'], forms: { 현재: '만진다', 관형: '만지는', 부사: '만지며', 과거: '만졌다', 요: '만져요' } },
+                    { name: '받다', emoji: '🤲', filter: 'action', related: ['주다', '건네받다'], forms: { 현재: '받는다', 관형: '받는', 부사: '받으며', 과거: '받았다', 요: '받아요' } },
+                    { name: '줍다', emoji: '🤏', filter: 'action', related: ['집다', '주워 담다'], forms: { 현재: '줍는다', 관형: '줍는', 부사: '주우며', 과거: '주웠다', 요: '주워요' } },
+                    { name: '넣다', emoji: '📥', filter: 'action', related: ['담다', '집어넣다'], forms: { 현재: '넣는다', 관형: '넣는', 부사: '넣으며', 과거: '넣었다', 요: '넣어요' } },
+                    { name: '빼다', emoji: '📤', filter: 'action', related: ['꺼내다', '제거하다'], forms: { 현재: '뺀다', 관형: '빼는', 부사: '빼며', 과거: '뺐다', 요: '빼요' } },
+                    { name: '닦다', emoji: '🧽', filter: 'action', related: ['씻다', '문지르다'], forms: { 현재: '닦는다', 관형: '닦는', 부사: '닦으며', 과거: '닦았다', 요: '닦아요' } },
+                    { name: '빗다', emoji: '🪮', filter: 'action', related: ['머리 빗다'], forms: { 현재: '빗는다', 관형: '빗는', 부사: '빗으며', 과거: '빗었다', 요: '빗어요' } },
+                    { name: '신다', emoji: '👟', filter: 'action', related: ['벗다', '신발 신다'], forms: { 현재: '신는다', 관형: '신는', 부사: '신으며', 과거: '신었다', 요: '신어요' } },
+                    { name: '벗다', emoji: '🧥', filter: 'action', related: ['입다', '신다'], forms: { 현재: '벗는다', 관형: '벗는', 부사: '벗으며', 과거: '벗었다', 요: '벗어요' } },
+                    { name: '끄다', emoji: '🌙', filter: 'action', related: ['켜다'], forms: { 현재: '끈다', 관형: '끄는', 부사: '끄며', 과거: '껐다', 요: '꺼요' } },
+                    { name: '숨다', emoji: '🙈', filter: 'action', related: ['숨바꼭질', '숨기다'], forms: { 현재: '숨는다', 관형: '숨는', 부사: '숨으며', 과거: '숨었다', 요: '숨어요' } },
+                    { name: '자라다', emoji: '🌱', filter: 'action', related: ['크다', '성장하다'], forms: { 현재: '자란다', 관형: '자라는', 부사: '자라며', 과거: '자랐다', 요: '자라요' } }
+                ]
+            },
+            adj: {
+                title: '🌈 어떠하다 (모양 상태 말)',
+                filters: [{ id: 'all', label: '모두' }],
+                items: [
+                    { name: '예쁘다', emoji: '🌸', filter: 'state', related: ['귀엽다', '아름답다'], forms: { 현재: '예쁘다', 관형: '예쁜', 부사: '예쁘게', 과거: '예뻤다', 요: '예뻐요' } },
+                    { name: '크다', emoji: '📏', filter: 'state', related: ['거대하다', '높다'], forms: { 현재: '크다', 관형: '큰', 부사: '크게', 과거: '컸다', 요: '커요' } },
+                    { name: '작다', emoji: '🐭', filter: 'state', related: ['조그맣다'], forms: { 현재: '작다', 관형: '작은', 부사: '작게', 과거: '작았다', 요: '작아요' } },
+                    { name: '많다', emoji: '💰', filter: 'state', related: ['풍부하다', '가득하다', '적다'], forms: { 현재: '많다', 관형: '많은', 부사: '많이', 과거: '많았다', 요: '많아요' } },
+                    { name: '빠르다', emoji: '⚡', filter: 'state', related: ['날쌔다'], forms: { 현재: '빠르다', 관형: '빠른', 부사: '빠르게', 과거: '빨랐다', 요: '빨라요' } },
+                    { name: '느리다', emoji: '🐢', filter: 'state', related: ['느긋하다'], forms: { 현재: '느리다', 관형: '느린', 부사: '느리게', 과거: '느렸다', 요: '느려요' } },
+                    { name: '좋다', emoji: '👍', filter: 'state', related: ['훌륭하다', '멋지다', '나쁘다'], forms: { 현재: '좋다', 관형: '좋은', 부사: '좋게', 과거: '좋았다', 요: '좋아요' } },
+                    { name: '착하다', emoji: '😇', filter: 'state', related: ['친절하다', '다정하다'], forms: { 현재: '착하다', 관형: '착한', 부사: '착하게', 과거: '착했다', 요: '착해요' } },
+                    { name: '친절하다', emoji: '🤝', filter: 'state', related: ['다정하다', '상냥하다'], forms: { 현재: '친절하다', 관형: '친절한', 부사: '친절하게', 과거: '친절했다', 요: '친절해요' } },
+                    { name: '따뜻하다', emoji: '☀️', filter: 'state', related: ['뜨겁다', '포근하다'], forms: { 현재: '따뜻하다', 관형: '따뜻한', 부사: '따뜻하게', 과거: '따뜻했다', 요: '따뜻해요' } },
+                    { name: '차갑다', emoji: '❄️', filter: 'state', related: ['시리다', '냉랭하다', '시원하다'], forms: { 현재: '차갑다', 관형: '차가운', 부사: '차갑게', 과거: '차가웠다', 요: '차가워요' } },
+                    { name: '맛있다', emoji: '😋', filter: 'state', related: ['맛나다'], forms: { 현재: '맛있다', 관형: '맛있는', 부사: '맛있게', 과거: '맛있었다', 요: '맛있어요' } },
+                    { name: '재미있다', emoji: '🎉', filter: 'state', related: ['신나다', '흥미롭다'], forms: { 현재: '재미있다', 관형: '재미있는', 부사: '재미있게', 과거: '재미있었다', 요: '재미있어요' } },
+                    { name: '필요하다', emoji: '❗', filter: 'state', related: ['중요하다'], forms: { 현재: '필요하다', 관형: '필요한', 부사: '필요하게', 과거: '필요했다', 요: '필요해요' } },
                     { name: '멀다', emoji: '🛣️', filter: 'state', related: ['가깝다'], forms: { 현재: '멀다', 관형: '먼', 부사: '멀리', 과거: '멀었다', 요: '멀어요' } },
                     { name: '가깝다', emoji: '📍', filter: 'state', related: ['멀다'], forms: { 현재: '가깝다', 관형: '가까운', 부사: '가까이', 과거: '가까웠다', 요: '가까워요' } },
                     { name: '넓다', emoji: '🟦', filter: 'state', related: ['좁다'], forms: { 현재: '넓다', 관형: '넓은', 부사: '넓게', 과거: '넓었다', 요: '넓어요' } },
                     { name: '좁다', emoji: '🔲', filter: 'state', related: ['넓다'], forms: { 현재: '좁다', 관형: '좁은', 부사: '좁게', 과거: '좁았다', 요: '좁아요' } },
                     { name: '조용하다', emoji: '🤫', filter: 'state', related: ['시끄럽다'], forms: { 현재: '조용하다', 관형: '조용한', 부사: '조용히', 과거: '조용했다', 요: '조용해요' } },
                     { name: '시끄럽다', emoji: '📢', filter: 'state', related: ['조용하다'], forms: { 현재: '시끄럽다', 관형: '시끄러운', 부사: '시끄럽게', 과거: '시끄러웠다', 요: '시끄러워요' } },
-                    { name: '깨끗하다', emoji: '✨', filter: 'state', related: ['더럽다'], forms: { 현재: '깨끗하다', 관형: '깨끗한', 부사: '깨끗하게', 과거: '깨끗했다', 요: '깨끗해요' } }
+                    { name: '깨끗하다', emoji: '✨', filter: 'state', related: ['더럽다'], forms: { 현재: '깨끗하다', 관형: '깨끗한', 부사: '깨끗하게', 과거: '깨끗했다', 요: '깨끗해요' } },
+                    { name: '높다', emoji: '⛰️', filter: 'state', related: ['낮다'], forms: { 현재: '높다', 관형: '높은', 부사: '높게', 과거: '높았다', 요: '높아요' } },
+                    { name: '낮다', emoji: '🔽', filter: 'state', related: ['높다'], forms: { 현재: '낮다', 관형: '낮은', 부사: '낮게', 과거: '낮았다', 요: '낮아요' } },
+                    { name: '길다', emoji: '📐', filter: 'state', related: ['짧다'], forms: { 현재: '길다', 관형: '긴', 부사: '길게', 과거: '길었다', 요: '길어요' } },
+                    { name: '무겁다', emoji: '🏋️', filter: 'state', related: ['가볍다'], forms: { 현재: '무겁다', 관형: '무거운', 부사: '무겁게', 과거: '무거웠다', 요: '무거워요' } },
+                    { name: '밝다', emoji: '🔆', filter: 'state', related: ['어둡다'], forms: { 현재: '밝다', 관형: '밝은', 부사: '밝게', 과거: '밝았다', 요: '밝아요' } },
+                    { name: '아프다', emoji: '🤕', filter: 'state', related: ['다치다', '괜찮다'], forms: { 현재: '아프다', 관형: '아픈', 부사: '아프게', 과거: '아팠다', 요: '아파요' } },
+                    { name: '적다', emoji: '🤏', filter: 'state', related: ['많다', '조금'], forms: { 현재: '적다', 관형: '적은', 부사: '적게', 과거: '적었다', 요: '적어요' } },
+                    { name: '짧다', emoji: '📏', filter: 'state', related: ['길다'], forms: { 현재: '짧다', 관형: '짧은', 부사: '짧게', 과거: '짧았다', 요: '짧아요' } },
+                    { name: '가볍다', emoji: '🎈', filter: 'state', related: ['무겁다'], forms: { 현재: '가볍다', 관형: '가벼운', 부사: '가볍게', 과거: '가벼웠다', 요: '가벼워요' } },
+                    { name: '어둡다', emoji: '🌑', filter: 'state', related: ['밝다', '캄캄하다'], forms: { 현재: '어둡다', 관형: '어두운', 부사: '어둡게', 과거: '어두웠다', 요: '어두워요' } },
+                    { name: '깊다', emoji: '🕳️', filter: 'state', related: ['얕다'], forms: { 현재: '깊다', 관형: '깊은', 부사: '깊게', 과거: '깊었다', 요: '깊어요' } },
+                    { name: '뜨겁다', emoji: '🔥', filter: 'state', related: ['따뜻하다', '차갑다'], forms: { 현재: '뜨겁다', 관형: '뜨거운', 부사: '뜨겁게', 과거: '뜨거웠다', 요: '뜨거워요' } },
+                    { name: '시원하다', emoji: '💨', filter: 'state', related: ['선선하다', '상쾌하다'], forms: { 현재: '시원하다', 관형: '시원한', 부사: '시원하게', 과거: '시원했다', 요: '시원해요' } },
+                    { name: '더럽다', emoji: '🦠', filter: 'state', related: ['깨끗하다', '지저분하다'], forms: { 현재: '더럽다', 관형: '더러운', 부사: '더럽게', 과거: '더러웠다', 요: '더러워요' } },
+                    { name: '바쁘다', emoji: '⏳', filter: 'state', related: ['한가하다'], forms: { 현재: '바쁘다', 관형: '바쁜', 부사: '바쁘게', 과거: '바빴다', 요: '바빠요' } },
+                    { name: '나쁘다', emoji: '👎', filter: 'state', related: ['좋다'], forms: { 현재: '나쁘다', 관형: '나쁜', 부사: '나쁘게', 과거: '나빴다', 요: '나빠요' } },
+                    { name: '새롭다', emoji: '🆕', filter: 'state', related: ['낡다', '오래되다'], forms: { 현재: '새롭다', 관형: '새로운', 부사: '새롭게', 과거: '새로웠다', 요: '새로워요' } }
                 ]
             }
         };
 
         /* =====================================================
            획순 엔진 v6
-           수정사항:
-           - ㄷ: 3획→2획 (①가로 ②ㄴ꺾기)
-           - ㅌ: ①위가로 ②가운데 가로 ③왼세로-아래가로 꺾기(ㄴ모양)
-           - ㅇ: 글자위치별 rx/ry 비율 조정, 반시계(rotate90)
-           - 복합모음(ㅐ,ㅔ 등) 세로줄 길이를 영역 전체로 확보
         ===================================================== */
-
         var CHO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
         var JUNG = ['ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ', 'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ'];
         var JONG = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
@@ -1430,196 +964,112 @@
             'ㅘ': 1, 'ㅙ': 1, 'ㅚ': 1, 'ㅝ': 1, 'ㅞ': 1, 'ㅟ': 1, 'ㅢ': 1
         };
 
-        /* ── 획 데이터 (0~100 단위)
-           line: {type:'line', pts}
-           circle: {type:'circle', cx, cy, rx, ry}  ← 반시계, 12시방향시작
-           ── */
         var JAMO_DATA = {
-            /* ── 자음 ── */
             'ㄱ': [{ type: 'line', pts: [[10, 12], [88, 12], [88, 90]] }],
-
             'ㄴ': [{ type: 'line', pts: [[12, 12], [12, 90], [90, 90]] }],
-
-            /* ㄷ = 2획: ①위가로  ②ㄴ꺾기(왼세로→아래가로) */
             'ㄷ': [{ type: 'line', pts: [[12, 14], [88, 14]] },
             { type: 'line', pts: [[12, 14], [12, 88], [88, 88]] }],
-
             'ㄹ': [{ type: 'line', pts: [[12, 14], [88, 14], [88, 48]] },
             { type: 'line', pts: [[12, 48], [88, 48]] },
             { type: 'line', pts: [[12, 48], [12, 90], [88, 90]] }],
-
             'ㅁ': [{ type: 'line', pts: [[12, 14], [12, 90]] },
             { type: 'line', pts: [[12, 14], [88, 14], [88, 90]] },
             { type: 'line', pts: [[12, 90], [88, 90]] }],
-
             'ㅂ': [{ type: 'line', pts: [[18, 12], [18, 90]] },
             { type: 'line', pts: [[82, 12], [82, 90]] },
             { type: 'line', pts: [[18, 50], [82, 50]] },
             { type: 'line', pts: [[18, 90], [82, 90]] }],
-
             'ㅅ': [{ type: 'line', pts: [[50, 12], [12, 90]] },
             { type: 'line', pts: [[50, 12], [88, 90]] }],
-
-            /* ㅇ: cx/cy/rx/ry 는 100단위 기준 (배치시 실제 크기로 변환됨)
-               반시계(12시 방향 시작)는 SVG rotate(90) + dasharray로 처리 */
             'ㅇ': [{ type: 'circle', cx: 50, cy: 52, rx: 38, ry: 38 }],
-
-            'ㅈ': [{ type: 'line', pts: [[12, 22], [88, 22]] },
-            { type: 'line', pts: [[50, 22], [12, 90]] },
-            { type: 'line', pts: [[50, 22], [88, 90]] }],
-
-            'ㅊ': [{ type: 'line', pts: [[36, 4], [64, 4]] },
-            { type: 'line', pts: [[12, 24], [88, 24]] },
-            { type: 'line', pts: [[50, 24], [12, 90]] },
-            { type: 'line', pts: [[50, 24], [88, 90]] }],
-
+            'ㅈ': [{ type: 'line', pts: [[18, 22], [84, 22], [22, 86]] },
+            { type: 'line', pts: [[55, 52], [82, 86]] }],
+            'ㅊ': [{ type: 'line', pts: [[40, 6], [60, 6]] },
+            { type: 'line', pts: [[16, 26], [84, 26], [22, 90]] },
+            { type: 'line', pts: [[54, 56], [80, 90]] }],
             'ㅋ': [{ type: 'line', pts: [[12, 22], [88, 22], [88, 90]] },
             { type: 'line', pts: [[12, 54], [80, 54]] }],
-
-            /* ㅌ = 3획
-               ①위가로(좌→우)
-               ②가운데 가로(좌→우)
-               ③왼쪽 세로에서 아래가로 연결(위에서 내려와 우로)
-               구현: ①[12, 14]→[88, 14]  ②[12, 50]→[88, 50]  ③[12, 14]→[12, 88]→[88, 88] */
             'ㅌ': [{ type: 'line', pts: [[12, 14], [88, 14]] },
             { type: 'line', pts: [[12, 50], [88, 50]] },
             { type: 'line', pts: [[12, 14], [12, 88], [88, 88]] }],
-
             'ㅍ': [{ type: 'line', pts: [[12, 22], [88, 22]] },
             { type: 'line', pts: [[32, 22], [32, 86]] },
             { type: 'line', pts: [[68, 22], [68, 86]] },
             { type: 'line', pts: [[12, 86], [88, 86]] }],
-
             'ㅎ': [{ type: 'line', pts: [[36, 4], [64, 4]] },
             { type: 'line', pts: [[12, 26], [88, 26]] },
             { type: 'circle', cx: 50, cy: 68, rx: 28, ry: 28 }],
-
-            /* ── 세로 모음 ──
-               기준: 세로줄은 항상 전체 높이(0~100) 사용
-               가지는 세로줄 중간~끝 지점에서 뻗어나감 */
             'ㅏ': [{ type: 'line', pts: [[28, 5], [28, 95]] },
             { type: 'line', pts: [[28, 50], [90, 50]] }],
-
             'ㅑ': [{ type: 'line', pts: [[28, 5], [28, 95]] },
             { type: 'line', pts: [[28, 28], [90, 28]] },
             { type: 'line', pts: [[28, 65], [90, 65]] }],
-
             'ㅓ': [{ type: 'line', pts: [[10, 50], [72, 50]] },
             { type: 'line', pts: [[72, 5], [72, 95]] }],
-
             'ㅕ': [{ type: 'line', pts: [[10, 28], [72, 28]] },
             { type: 'line', pts: [[10, 65], [72, 65]] },
             { type: 'line', pts: [[72, 5], [72, 95]] }],
-
             'ㅣ': [{ type: 'line', pts: [[50, 5], [50, 95]] }],
-
-            /* ㅐ: ①왼세로(전체높이) ②가로가지 ③오른세로(전체높이) */
             'ㅐ': [{ type: 'line', pts: [[20, 5], [20, 95]] },
             { type: 'line', pts: [[20, 50], [62, 50]] },
             { type: 'line', pts: [[76, 5], [76, 95]] }],
-
             'ㅒ': [{ type: 'line', pts: [[20, 5], [20, 95]] },
             { type: 'line', pts: [[20, 30], [62, 30]] },
             { type: 'line', pts: [[20, 68], [62, 68]] },
             { type: 'line', pts: [[76, 5], [76, 95]] }],
-
-            /* ㅔ: ①가로가지 ②왼세로(전체높이) ③오른세로(전체높이) */
             'ㅔ': [{ type: 'line', pts: [[10, 50], [56, 50]] },
             { type: 'line', pts: [[56, 5], [56, 95]] },
             { type: 'line', pts: [[80, 5], [80, 95]] }],
-
             'ㅖ': [{ type: 'line', pts: [[10, 30], [56, 30]] },
             { type: 'line', pts: [[10, 68], [56, 68]] },
             { type: 'line', pts: [[56, 5], [56, 95]] },
             { type: 'line', pts: [[80, 5], [80, 95]] }],
-
-            /* ── 가로 모음 ── */
             'ㅗ': [{ type: 'line', pts: [[50, 14], [50, 60]] },
             { type: 'line', pts: [[10, 60], [90, 60]] }],
-
             'ㅛ': [{ type: 'line', pts: [[30, 14], [30, 60]] },
             { type: 'line', pts: [[70, 14], [70, 60]] },
             { type: 'line', pts: [[10, 60], [90, 60]] }],
-
             'ㅜ': [{ type: 'line', pts: [[10, 40], [90, 40]] },
             { type: 'line', pts: [[50, 40], [50, 88]] }],
-
             'ㅠ': [{ type: 'line', pts: [[10, 40], [90, 40]] },
             { type: 'line', pts: [[30, 40], [30, 88]] },
             { type: 'line', pts: [[70, 40], [70, 88]] }],
-
             'ㅡ': [{ type: 'line', pts: [[10, 50], [90, 50]] }]
         };
 
-        /* ── 배치 영역 계산 (200×200 px) ── */
         function getBoxes(jung, jong) {
             var isH = H_VOWEL[jung] ? true : false;
             var hasCx = COMPLEX_JUNG[jung] ? true : false;
             var hasJ = jong ? true : false;
-
             if (!isH) {
                 if (hasJ) {
-                    return {
-                        cB: [10, 10, 100, 100],
-                        jgB: [112, 8, 78, 122],
-                        jnB: [18, 118, 164, 70]
-                    };
+                    return { cB: [10, 10, 100, 100], jgB: [112, 8, 78, 122], jnB: [18, 118, 164, 70] };
                 } else {
-                    return {
-                        cB: [8, 18, 108, 162],
-                        jgB: [118, 8, 72, 172]
-                    };
+                    return { cB: [8, 18, 108, 162], jgB: [118, 8, 72, 172] };
                 }
             } else {
                 if (hasCx) {
                     if (hasJ) {
-                        return {
-                            cB: [10, 8, 92, 80],
-                            jgB: [10, 90, 180, 52],
-                            jnB: [34, 145, 132, 48],
-                            cxLeft: true
-                        };
+                        return { cB: [10, 8, 92, 80], jgB: [10, 90, 180, 52], jnB: [34, 145, 132, 48], cxLeft: true };
                     } else {
-                        return {
-                            cB: [10, 8, 92, 90],
-                            jgB: [10, 100, 180, 82],
-                            cxLeft: true
-                        };
+                        return { cB: [10, 8, 92, 90], jgB: [10, 100, 180, 82], cxLeft: true };
                     }
                 } else {
                     if (hasJ) {
-                        return {
-                            cB: [44, 8, 112, 76],
-                            jgB: [12, 86, 176, 54],
-                            jnB: [38, 142, 124, 50]
-                        };
+                        return { cB: [44, 8, 112, 76], jgB: [12, 86, 176, 54], jnB: [38, 142, 124, 50] };
                     } else {
-                        return {
-                            cB: [44, 8, 112, 90],
-                            jgB: [12, 100, 176, 82]
-                        };
+                        return { cB: [44, 8, 112, 90], jgB: [12, 100, 176, 82] };
                     }
                 }
             }
         }
 
-        /* ── 단위 획 → px 변환 ── */
         function mapS(stroke, bx, by, bw, bh) {
             if (stroke.type === 'circle') {
-                /* 정원에 가깝게: 영역의 가로/세로 중 작은 쪽 기준으로 반지름 통일 */
                 var rPx = Math.min(stroke.rx / 100 * bw, stroke.ry / 100 * bh);
-                return {
-                    type: 'circle',
-                    cx: bx + stroke.cx / 100 * bw,
-                    cy: by + stroke.cy / 100 * bh,
-                    rx: rPx,
-                    ry: rPx
-                };
+                return { type: 'circle', cx: bx + stroke.cx / 100 * bw, cy: by + stroke.cy / 100 * bh, rx: rPx, ry: rPx };
             }
-            return {
-                type: 'line',
-                pts: stroke.pts.map(function (p) { return [bx + p[0] / 100 * bw, by + p[1] / 100 * bh]; })
-            };
+            return { type: 'line', pts: stroke.pts.map(function (p) { return [bx + p[0] / 100 * bw, by + p[1] / 100 * bh]; }) };
         }
 
         function jamoSt(jamo, bx, by, bw, bh) {
@@ -1636,8 +1086,6 @@
             return out;
         }
 
-        /* 복합모음: 가로부분(ㅗ/ㅜ 등)은 왼쪽 위, 세로부분(ㅏ/ㅓ/ㅣ 등)은 오른쪽 전체높이
-           세로모음이 '병원'처럼 충분히 길게 나오도록 vw 확보 + 전체 높이 사용 */
         function complexJungSt(parts, jgB, boxes) {
             var bx = jgB[0], by = jgB[1], bw = jgB[2], bh = jgB[3];
             var p0 = parts[0], p1 = parts[1];
@@ -1646,42 +1094,57 @@
             var v_top = cB_top;
             var v_height = (by + bh) - v_top;
             if (p1 === 'ㅣ') {
-                /* ㅚ,ㅟ,ㅢ: 세로줄(ㅣ)은 오른쪽 끝, 전체 높이 */
                 var hw = Math.round(bw * 0.66);
                 out = out.concat(jamoSt(p0, bx, by, hw, bh));
                 out = out.concat(jamoSt('ㅣ', bx + hw, v_top, bw - hw, v_height));
+            } else if (p1 === 'ㅓ' || p1 === 'ㅔ') {
+                /* ㅝ / ㅞ : 두 모음을 같은 영역에 '맞물리게' 배치.
+                   ㅓ의 가로 가지는 ㅜ의 가로획 아래 + ㅜ의 세로획 오른쪽 공간으로 들어간다.
+                   ㅓ의 세로획은 초성(ㅇ) 위쪽까지 길게, 가로 가지는 짧게. */
+                var bot = by + bh;                      /* 중성 영역 아래 끝 */
+                var barY = by + bh * 0.30;              /* ㅜ 가로획 높이 */
+                var stemX = bx + bw * 0.28;             /* ㅜ 세로획 x */
+                var vX = bx + bw * 0.80;                /* ㅓ 세로획 x */
+                var branchY = barY + (bot - barY) * 0.42;  /* ㅜ 가로획 '아래' */
+                var branchX0 = bx + bw * 0.44;          /* ㅜ 세로획 '오른쪽' */
+                /* ① ㅜ 가로획 */
+                out.push({ type: 'line', pts: [[bx, barY], [bx + bw * 0.60, barY]] });
+                /* ② ㅜ 세로획 */
+                out.push({ type: 'line', pts: [[stemX, barY], [stemX, bot]] });
+                if (p1 === 'ㅔ') {
+                    /* ③ ㅔ 가로 가지 ④ 첫 세로 ⑤ 둘째 세로 */
+                    var vX1 = bx + bw * 0.74, vX2 = bx + bw * 0.92;
+                    out.push({ type: 'line', pts: [[branchX0, branchY], [vX1, branchY]] });
+                    out.push({ type: 'line', pts: [[vX1, v_top], [vX1, bot]] });
+                    out.push({ type: 'line', pts: [[vX2, v_top], [vX2, bot]] });
+                } else {
+                    /* ③ ㅓ 가로 가지 (짧게)  ④ ㅓ 세로획 (길게, ㅇ 위쪽까지) */
+                    out.push({ type: 'line', pts: [[branchX0, branchY], [vX, branchY]] });
+                    out.push({ type: 'line', pts: [[vX, v_top], [vX, bot]] });
+                }
             } else {
-                /* ㅘ,ㅙ,ㅝ,ㅞ: 가로모음(좌상) + 세로모음(우, 전체높이) */
                 var hw = Math.round(bw * 0.46), vw = bw - hw;
-                /* 가로모음은 위쪽 60% 영역에 */
                 out = out.concat(jamoSt(p0, bx, by, hw, Math.round(bh * 0.62)));
-                /* 세로모음(ㅏ/ㅓ/ㅐ/ㅔ)은 오른쪽 전체 높이 */
                 out = out.concat(jamoSt(p1, bx + hw, v_top, vw, v_height));
             }
             return out;
         }
 
-        /* ── 음절 전체 획 생성 ── */
         function buildSyllableStrokes(ch) {
             var d = decompose(ch);
             if (!d) return jamoSt(ch, 20, 20, 160, 160);
-
             var cho = CHO[d.cho], jung = JUNG[d.jung];
             var jong = d.jong > 0 ? JONG[d.jong] : null;
             var boxes = getBoxes(jung, jong);
             var cB = boxes.cB, jgB = boxes.jgB, jnB = boxes.jnB;
-
             var st = [];
-            /* 초성 */
             var cList = DOUBLE_CHO[cho] ? DOUBLE_CHO[cho] : [cho];
             st = st.concat(groupSt(cList, cB[0], cB[1], cB[2], cB[3]));
-            /* 중성 */
             if (COMPLEX_JUNG[jung]) {
                 st = st.concat(complexJungSt(COMPLEX_JUNG[jung], jgB, boxes));
             } else {
                 st = st.concat(jamoSt(jung, jgB[0], jgB[1], jgB[2], jgB[3]));
             }
-            /* 종성 */
             if (jong && jnB) {
                 var jList = DOUBLE_JONG[jong] ? DOUBLE_JONG[jong] : [jong];
                 st = st.concat(groupSt(jList, jnB[0], jnB[1], jnB[2], jnB[3]));
@@ -1689,19 +1152,11 @@
             return st;
         }
 
-        /* ── SVG 렌더 헬퍼 ── */
-        /* 완성된 원 (반시계: rotate90 → dashoffset 방향이 반시계) */
-        /* ㅇ 그리기: 12시(위)에서 시작해 반시계방향(왼쪽으로).
-           각도 theta: -90도(12시)에서 시작, 반시계는 각도가 감소.
-           SVG 좌표는 y가 아래로 증가하므로,
-           x = cx + r*sin(-t), y = cy - r*cos(-t) 형태로 12시 시작 반시계 구현 */
         function circlePointAt(s, frac) {
-            /* frac 0~1, 12시에서 반시계로 frac*360도 진행 */
-            var ang = -Math.PI / 2 - frac * 2 * Math.PI;   /* 음수방향 = 반시계 */
+            var ang = -Math.PI / 2 - frac * 2 * Math.PI;
             return [s.cx + s.rx * Math.cos(ang), s.cy + s.ry * Math.sin(ang)];
         }
         function circleArcPath(s, prog) {
-            /* prog(0~1)만큼의 호를 path로 생성 (12시 시작, 반시계) */
             if (prog <= 0) return '';
             if (prog >= 1) prog = 0.9999;
             var steps = Math.max(8, Math.round(48 * prog));
@@ -1714,7 +1169,6 @@
             return d;
         }
         function circleFullSVG(s, color, width) {
-            /* 완성된 원: 거의 한 바퀴 + 살짝 겹쳐 닫기 */
             var d = '';
             var steps = 56;
             for (var i = 0; i <= steps; i++) {
@@ -1722,19 +1176,16 @@
                 var p = circlePointAt(s, f);
                 d += (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1);
             }
-            return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + width +
-                '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+            return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
         }
         function circlePartSVG(s, prog, color, width) {
             var d = circleArcPath(s, prog);
             if (!d) {
-                /* 시작점 점만 표시 */
                 var p = circlePointAt(s, 0);
                 return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (width / 2).toFixed(1) + '" fill="' + color + '"/>';
             }
             var sp = circlePointAt(s, 0);
-            return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + width +
-                '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+            return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
                 '<circle cx="' + sp[0].toFixed(1) + '" cy="' + sp[1].toFixed(1) + '" r="6" fill="' + color + '"/>';
         }
 
@@ -1744,8 +1195,7 @@
             if (!pts || pts.length < 2) return '';
             var d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
             for (var i = 1; i < pts.length; i++) d += ' L' + pts[i][0].toFixed(1) + ',' + pts[i][1].toFixed(1);
-            return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + width +
-                '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+            return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
         }
 
         function partialLine(pts, prog) {
@@ -1763,7 +1213,6 @@
             return out;
         }
 
-        /* ── 획순 상태 ── */
         var sWord = '', sChars = [], sIdx = 0;
         var sStrokes = [], sStep = 0, sSubProg = 0;
         var sTimer = null, sIsPlaying = false;
@@ -1802,20 +1251,20 @@
             var svg = document.getElementById('strokeSVG');
             if (!svg) return;
             var n = sStrokes.length, html = '';
-            for (var i = 0; i < sStep && i < n; i++) html += strokeFullSVG(sStrokes[i], '#2255DD', 9);
+            for (var i = 0; i < sStep && i < n; i++) html += strokeFullSVG(sStrokes[i], '#3b5bdb', 9);
             if (sStep < n) {
                 var cur = sStrokes[sStep];
                 if (cur.type === 'circle') {
-                    html += circlePartSVG(cur, sSubProg, '#EE1111', 10);
+                    html += circlePartSVG(cur, sSubProg, '#f0453a', 10);
                 } else {
                     var pPts = partialLine(cur.pts, sSubProg);
                     if (pPts.length >= 2) {
                         var pd = 'M' + pPts[0][0].toFixed(1) + ',' + pPts[0][1].toFixed(1);
                         for (var i = 1; i < pPts.length; i++) pd += ' L' + pPts[i][0].toFixed(1) + ',' + pPts[i][1].toFixed(1);
-                        html += '<path d="' + pd + '" stroke="#EE1111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+                        html += '<path d="' + pd + '" stroke="#f0453a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
                     }
                     if (cur.pts && cur.pts.length > 0) {
-                        html += '<circle cx="' + cur.pts[0][0].toFixed(1) + '" cy="' + cur.pts[0][1].toFixed(1) + '" r="6" fill="#EE1111"/>';
+                        html += '<circle cx="' + cur.pts[0][0].toFixed(1) + '" cy="' + cur.pts[0][1].toFixed(1) + '" r="6" fill="#f0453a"/>';
                     }
                 }
             }
@@ -1862,12 +1311,8 @@
         }
 
         /* =====================================================
-           문장 만들기 v4 — 의미 기반 자연스러운 한국어 문장 생성
-           낱말별 의미 그룹(크기, 맛, 온도, 거리 등)과 동사별 목적어
-           유형을 세밀하게 매칭하여 조합마다 자연스러운 문장을 생성.
+           문장 만들기 v4
         ===================================================== */
-
-        /* ── 조사 처리 ── */
         function hasJong(word) {
             var last = word[word.length - 1];
             var c = last.charCodeAt(0) - 0xAC00;
@@ -1883,48 +1328,37 @@
             if (j === 8) return 'rieul';
             return 'other';
         }
-        /* 은/는 */
         function J_eun(w) {
             if (w === '나') return '나는'; if (w === '저') return '저는'; if (w === '우리') return '우리는';
             return w + (hasJong(w) ? '은' : '는');
         }
-        /* 이/가 */
         function J_i(w) {
             if (w === '나') return '내가'; if (w === '저') return '제가'; if (w === '우리') return '우리가'; if (w === '누구') return '누가';
             return w + (hasJong(w) ? '이' : '가');
         }
-        /* 을/를 */
         function J_eul(w) {
             if (w === '나') return '나를';
             return w + (hasJong(w) ? '을' : '를');
         }
-        /* 와/과 */
         function J_wa(w) { return w + (hasJong(w) ? '과' : '와'); }
-        /* 에 / 에서 / 로 */
         function J_e(w) { return w + '에'; }
         function J_eseo(w) { return w + '에서'; }
         function J_ro(w) { return w + (jongType(w) === 'none' || jongType(w) === 'rieul' ? '로' : '으로'); }
-        /* 이다 (서술격 조사) */
         function J_ida(w) { return w + (hasJong(w) ? '이다' : '다'); }
         function J_ieyo(w) { return w + (hasJong(w) ? '이에요' : '예요'); }
-        /* 도 */
         function J_do(w) { return w + '도'; }
-        /* 아/야 (호격) */
         function J_a(w) { return w + (hasJong(w) ? '아' : '야'); }
-        /* 께/께서 (높임 대상) */
         var HIGH = { '할머니': 1, '할아버지': 1, '선생님': 1, '엄마': 1, '아빠': 1, '교수님': 1 };
         function isHigh(w) { return HIGH[w] ? true : false; }
 
-        /* ── 서술어 활용 정보 ── */
         function getVerb(name) {
-            for (var i = 0; i < DATA.verb.items.length; i++) if (DATA.verb.items[i].name === name) return DATA.verb.items[i];
+            var _L = [DATA.verb.items, DATA.adj.items]; for (var _l = 0; _l < 2; _l++) for (var i = 0; i < _L[_l].length; i++) if (_L[_l][i].name === name) return _L[_l][i];
             return null;
         }
         function getEmotion(name) {
             for (var i = 0; i < DATA.emotion.items.length; i++) if (DATA.emotion.items[i].name === name) return DATA.emotion.items[i];
             return null;
         }
-        /* 낱말 카테고리 */
         function wordCat(w) {
             if (['나', '우리', '친구', '엄마', '아빠', '할머니', '할아버지', '선생님', '형', '오빠', '언니', '누나', '동생', '아기', '어린이'].indexOf(w) >= 0) return 'person';
             for (var i = 0; i < DATA.animal.items.length; i++)if (DATA.animal.items[i].name === w) return 'animal';
@@ -1935,15 +1369,13 @@
             if (getEmotion(w)) return 'emotion';
             return 'noun';
         }
-        /* 서술어 종류: 'state'(형용사) | 'action'(동사) | 'emotion' | null */
         function predType(w) {
             var v = getVerb(w);
-            if (v) return v.filter;       /* 'state' or 'action' */
+            if (v) return v.filter;
             if (getEmotion(w)) return 'emotion';
             return null;
         }
 
-        /* ── 형용사 의미 그룹 ── */
         function adjSemantic(P) {
             if (['크다', '작다'].indexOf(P) >= 0) return 'size';
             if (['멀다', '가깝다'].indexOf(P) >= 0) return 'distance';
@@ -1951,18 +1383,17 @@
             if (['빠르다', '느리다'].indexOf(P) >= 0) return 'speed';
             if (['맛있다'].indexOf(P) >= 0) return 'taste';
             if (['재미있다'].indexOf(P) >= 0) return 'fun';
-            if (['따뜻하다', '차갑다'].indexOf(P) >= 0) return 'temp';
+            if (['따뜻하다', '차갑다', '뜨겁다'].indexOf(P) >= 0) return 'temp';
             if (['예쁘다'].indexOf(P) >= 0) return 'beauty';
             if (['착하다', '친절하다'].indexOf(P) >= 0) return 'kind';
             if (['좋다'].indexOf(P) >= 0) return 'good';
-            if (['많다'].indexOf(P) >= 0) return 'amount';
+            if (['많다', '적다'].indexOf(P) >= 0) return 'amount';
             if (['조용하다', '시끄럽다'].indexOf(P) >= 0) return 'noise';
             if (['깨끗하다'].indexOf(P) >= 0) return 'clean';
             if (['필요하다'].indexOf(P) >= 0) return 'need';
             return 'general';
         }
 
-        /* ── 동사 의미 그룹 ── */
         function verbSemantic(P) {
             if (['먹다', '마시다'].indexOf(P) >= 0) return 'eat';
             if (['가다', '오다'].indexOf(P) >= 0) return 'go';
@@ -1980,7 +1411,6 @@
             return 'general';
         }
 
-        /* 서술어 활용형 */
         function predPresent(w) {
             var v = getVerb(w); if (v && v.forms) return v.forms['현재'];
             var e = getEmotion(w); if (e && e.forms && e.forms['현재']) return e.forms['현재'];
@@ -2007,11 +1437,71 @@
             return w;
         }
 
-        /* ── 문장 생성 핵심 ──
-           word1, word2 두 낱말을 받아 자연스러운 문장 배열 반환 */
+        /* ── 높임말 교정 ──────────────────────────────
+           '선생님께서 맛있게 먹어요' → '선생님께서 맛있게 드세요'
+           어른이 '주어(께서)'일 때만 서술어를 높인다.
+           ('선생님과 먹어요'는 주어가 '나'이므로 그대로 둔다) */
+        var HIGH_SPECIAL = {
+            '먹다': '드세요', '마시다': '드세요', '자다': '주무세요',
+            '있다': '계세요', '말하다': '말씀하세요', '주다': '주세요'
+        };
+        function highPolite(name) {
+            if (HIGH_SPECIAL[name]) return HIGH_SPECIAL[name];
+            if (name.length < 2 || name[name.length - 1] !== '다') return null;
+            var stem = name.slice(0, -1);
+            var last = stem[stem.length - 1];
+            var code = last.charCodeAt(0) - 0xAC00;
+            if (code < 0 || code > 11171) return null;
+            var jong = code % 28;
+            if (jong === 0) return stem + '세요';                       /* 가다→가세요 */
+            if (jong === 8) {                                            /* ㄹ 탈락: 놀다→노세요 */
+                var noRieul = String.fromCharCode(0xAC00 + (Math.floor(code / 28) * 28));
+                return stem.slice(0, -1) + noRieul + '세요';
+            }
+            return stem + '으세요';                                      /* 읽다→읽으세요 */
+        }
+        function buildHighMap() {
+            var map = {};
+            ['verb', 'adj', 'emotion'].forEach(function (c) {
+                DATA[c].items.forEach(function (it) {
+                    if (!it.forms) return;
+                    var hp = highPolite(it.name);
+                    if (!hp) return;
+                    if (it.forms['요']) map[it.forms['요']] = hp;
+                    if (it.forms['과거']) map[it.forms['과거']] = hp.replace('세요', '셨어요');
+                    if (it.forms['현재']) map[it.forms['현재']] = hp;
+                });
+            });
+            return map;
+        }
+        var HIGH_MAP = null;
+        function honorFix(list, words) {
+            var highs = words.filter(function (w) { return isHigh(w); });
+            if (!highs.length) return list;
+            if (!HIGH_MAP) HIGH_MAP = buildHighMap();
+
+            /* '엄마가 좋아요'처럼 '이/가'가 주어가 아니라 '좋아하는 대상'인 문장은
+               높임 대상이 주어가 아니므로 건드리지 않는다. */
+            var LIKE = /(좋아요|좋다|좋아해요|좋아합니다|싫어요|필요해요|보고 싶어요|만나고 싶어요)\.?$/;
+
+            return list.map(function (s) {
+                if (LIKE.test(s.trim())) return s;
+                var isSubj = false;
+                highs.forEach(function (w) {
+                    if (new RegExp(w + '(께서|이|가|은|는)').test(s)) isSubj = true;
+                    s = s.replace(new RegExp(w + '(이|가|은|는)', 'g'), w + '께서');
+                    s = s.replace(new RegExp(w + '에게', 'g'), w + '께');
+                });
+                if (!isSubj) return s;   /* '선생님과 ~' → 주어가 나이므로 그대로 */
+                Object.keys(HIGH_MAP).forEach(function (low) {
+                    s = s.replace(new RegExp(low, 'g'), HIGH_MAP[low]);
+                });
+                return s;
+            });
+        }
+
         function makeExamples(w1, w2, callback) {
-            var sents = buildSentences(w1, w2);
-            /* 중복 제거 */
+            var sents = honorFix(buildSentences(w1, w2), [w1, w2]);
             var seen = {}, out = [];
             for (var i = 0; i < sents.length; i++) {
                 var t = sents[i].trim();
@@ -2023,29 +1513,22 @@
         function buildSentences(w1, w2) {
             var c1 = wordCat(w1), c2 = wordCat(w2);
             var t1 = predType(w1), t2 = predType(w2);
-
-            /* 어느 쪽이 서술어인지 판별 → 항상 (명사 N, 서술어 P) 정렬 */
             var N, P, ptype;
             if (t2) { N = w1; P = w2; ptype = t2; }
             else if (t1) { N = w2; P = w1; ptype = t1; }
-            else { /* 둘 다 명사 */
-                return nounNoun(w1, w2, c1, c2);
-            }
+            else { return nounNoun(w1, w2, c1, c2); }
             var ncat = wordCat(N);
-
             if (ptype === 'state') return nounAdj(N, P, ncat);
             if (ptype === 'emotion') return nounEmotion(N, P, ncat);
             if (ptype === 'action') return nounVerb(N, P, ncat);
             return [J_eun(N) + ' ' + predPresent(P) + '.'];
         }
 
-        /* ── 명사 + 형용사(상태) ── */
         function nounAdj(N, P, ncat) {
             var pres = predPresent(P), pol = predPolite(P), past = predPast(P);
             var adj = predAdj(P);
             var sem = adjSemantic(P);
             var out = [];
-
             if (ncat === 'place') {
                 if (sem === 'distance') {
                     out.push(J_eun(N) + ' 우리 집에서 ' + pol + '.');
@@ -2201,17 +1684,13 @@
             return out;
         }
 
-        /* ── 명사 + 기분(감정 형용사) ── */
         function nounEmotion(N, P, ncat) {
             var pres = predPresent(P), pol = predPolite(P), past = predPast(P);
             var adj = predAdj(P);
             var out = [];
-
-            /* 감정별 세분화 */
-            var isPositive = ['기쁘다', '신나다', '행복하다', '뿌듯하다', '설레다'].indexOf(P) >= 0;
-            var isNegative = ['슬프다', '화나다', '무섭다', '부끄럽다', '외롭다'].indexOf(P) >= 0;
+            var isPositive = ['기쁘다', '신나다', '행복하다', '뿌듯하다', '설레다', '즐겁다'].indexOf(P) >= 0;
+            var isNegative = ['슬프다', '화나다', '무섭다', '부끄럽다', '외롭다', '속상하다'].indexOf(P) >= 0;
             var isNeutral = ['심심하다', '졸리다', '배고프다', '궁금하다', '놀라다'].indexOf(P) >= 0;
-
             if (ncat === 'place') {
                 if (isPositive) {
                     out.push(J_e(N) + ' 가면 ' + pol + '.');
@@ -2372,13 +1851,33 @@
             return out;
         }
 
-        /* ── 명사 + 동사(움직임) ── */
+        /* ── 서술어별 '꼭 필요한 목적어' ──────────────────
+           저학년 예시 문장이므로 문장 성분이 빠지면 안 된다.
+           예: '친구가 읽어요'(✗) → '친구가 책을 읽어요'(○) */
+        var OBJ = {
+            '읽다': '책', '쓰다': '글씨', '그리다': '그림',
+            '먹다': '밥', '마시다': '물',
+            '만들다': '종이비행기', '입다': '옷', '벗다': '옷', '신다': '신발',
+            '찾다': '지우개', '던지다': '공', '잡다': '공',
+            '받다': '선물', '주다': '선물', '줍다': '쓰레기',
+            '넣다': '책', '빼다': '책',
+            '닦다': '이', '빗다': '머리', '씻다': '손',
+            '켜다': '불', '끄다': '불',
+            '만지다': '강아지', '보다': '텔레비전', '듣다': '노래',
+            '도와주다': '친구', '사랑하다': '가족'
+        };
+        function objOf(P, exclude) {
+            var o = OBJ[P];
+            if (!o) return '';
+            if (exclude && o === exclude) return '';   /* 고른 낱말과 겹치면 생략 */
+            return J_eul(o) + ' ';
+        }
+
         function nounVerb(N, P, ncat) {
             var pres = predPresent(P), pol = predPolite(P), past = predPast(P);
             var adj = predAdj(P);
             var vsem = verbSemantic(P);
             var out = [];
-
             if (vsem === 'eat') {
                 if (ncat === 'food') {
                     out.push(J_eul(N) + ' 맛있게 ' + pol + '.');
@@ -2387,22 +1886,26 @@
                     out.push('동생이 ' + J_eul(N) + ' ' + pol + '.');
                     out.push('우리 같이 ' + J_eul(N) + ' ' + (P === '먹다' ? '먹을까요?' : '마실까요?'));
                 } else if (ncat === 'person') {
+                    /* 먹다→밥을 / 마시다→물을 : 서술어에 맞는 목적어를 쓴다 */
+                    var Oe = objOf(P, N);
                     if (isHigh(N)) {
-                        out.push(N + '께서 맛있게 ' + pol + '.');
-                        out.push(J_wa(N) + ' 함께 ' + past + '.');
+                        out.push(N + '께서 ' + Oe + '맛있게 ' + pol + '.');
+                        out.push(J_wa(N) + ' 함께 ' + Oe + past + '.');
                     } else {
-                        out.push(J_i(N) + ' 맛있게 ' + pol + '.');
-                        out.push(J_wa(N) + ' 같이 ' + pol + '.');
-                        out.push(J_i(N) + ' 밥을 잘 ' + pres + '.');
+                        out.push(J_i(N) + ' ' + Oe + '맛있게 ' + pol + '.');
+                        out.push(J_wa(N) + ' 같이 ' + Oe + pol + '.');
+                        out.push(J_i(N) + ' ' + Oe + '잘 ' + pres + '.');
                     }
                 } else if (ncat === 'animal') {
-                    out.push(J_i(N) + ' 밥을 ' + pol + '.');
-                    out.push(J_i(N) + ' 맛있게 ' + pol + '.');
-                    out.push(J_e(N) + ' 먹이를 줬어요.');
+                    var Oa = objOf(P, N);
+                    out.push(J_i(N) + ' ' + Oa + pol + '.');
+                    out.push(J_i(N) + ' ' + Oa + '맛있게 ' + pol + '.');
+                    out.push(N + '에게 ' + (P === '먹다' ? '먹이를' : '물을') + ' 줬어요.');
                 } else if (ncat === 'place') {
-                    out.push(J_eseo(N) + ' 밥을 ' + past + '.');
-                    out.push(J_eseo(N) + ' 맛있게 ' + pol + '.');
-                    out.push(J_e(N) + ' 가서 ' + past + '.');
+                    var Op = objOf(P, N);
+                    out.push(J_eseo(N) + ' ' + Op + past + '.');
+                    out.push(J_eseo(N) + ' ' + Op + '맛있게 ' + pol + '.');
+                    out.push(J_e(N) + ' 가서 ' + Op + past + '.');
                 } else {
                     out.push(J_eul(N) + ' ' + pol + '.');
                     out.push(J_eul(N) + ' ' + past + '.');
@@ -2443,11 +1946,11 @@
                     } else {
                         out.push(J_i(N) + ' 책을 ' + pol + '.');
                         out.push(J_eun(N) + ' 책 읽는 것을 좋아해요.');
-                        out.push(J_i(N) + ' 도서관에서 ' + pol + '.');
+                        out.push(J_i(N) + ' 도서관에서 책을 ' + pol + '.');
                     }
                 } else if (ncat === 'place') {
                     out.push(J_eseo(N) + ' 책을 ' + past + '.');
-                    out.push(J_eseo(N) + ' 조용히 ' + pol + '.');
+                    out.push(J_eseo(N) + ' 조용히 책을 ' + pol + '.');
                 } else {
                     out.push(J_eul(N) + ' ' + pol + '.');
                     out.push(J_eul(N) + ' 재미있게 ' + past + '.');
@@ -2490,7 +1993,7 @@
                     out.push(J_i(N) + ' 예쁘게 ' + past + '.');
                 } else if (ncat === 'place') {
                     out.push(J_eseo(N) + ' 그림을 ' + past + '.');
-                    out.push(J_eul(N) + ' ' + past + '.');
+                    out.push(J_eseo(N) + ' 예쁜 그림을 ' + pol + '.');
                 } else {
                     out.push(J_eul(N) + ' ' + pol + '.');
                 }
@@ -2657,41 +2160,45 @@
                     out.push('나는 ' + J_eul(N) + ' 정말 ' + pol + '.');
                 }
             } else {
-                /* 일반 동사 */
+                /* 일반 동사 — 목적어가 필요한 서술어면 반드시 채워 넣는다 */
+                var O = objOf(P, N);
                 if (ncat === 'person') {
                     if (isHigh(N)) {
-                        out.push(N + '께서 ' + pol + '.');
-                        out.push(N + '께서 ' + past + '.');
+                        out.push(N + '께서 ' + O + pol + '.');
+                        out.push(N + '께서 ' + O + past + '.');
                     } else {
-                        out.push(J_i(N) + ' ' + pol + '.');
-                        out.push(J_eun(N) + ' 열심히 ' + pres + '.');
-                        out.push(J_wa(N) + ' 같이 ' + past + '.');
+                        out.push(J_i(N) + ' ' + O + pol + '.');
+                        out.push(J_eun(N) + ' 열심히 ' + O + pres + '.');
+                        out.push(J_wa(N) + ' 같이 ' + O + past + '.');
                     }
                 } else if (ncat === 'animal') {
-                    out.push(J_i(N) + ' ' + pol + '.');
-                    out.push(J_eun(N) + ' ' + past + '.');
+                    if (OBJ[P]) {
+                        /* '강아지를 만져요' — 동물은 행동의 대상이 되는 게 자연스럽다 */
+                        out.push(J_eul(N) + ' ' + pol + '.');
+                        out.push(J_eul(N) + ' 살살 ' + past + '.');
+                    } else {
+                        out.push(J_i(N) + ' ' + pol + '.');
+                        out.push(J_eun(N) + ' ' + past + '.');
+                    }
                 } else if (ncat === 'place') {
-                    out.push(J_eseo(N) + ' ' + past + '.');
-                    out.push(J_eseo(N) + ' ' + pol + '.');
+                    out.push(J_eseo(N) + ' ' + O + past + '.');
+                    out.push(J_eseo(N) + ' ' + O + pol + '.');
                 } else if (ncat === 'food') {
                     out.push(J_eul(N) + ' ' + pol + '.');
                     out.push(J_eul(N) + ' ' + past + '.');
                 } else if (ncat === 'object') {
                     out.push(J_eul(N) + ' ' + pol + '.');
-                    out.push(J_ro(N) + ' ' + past + '.');
+                    out.push(J_eul(N) + ' ' + past + '.');
                 } else {
-                    out.push(J_i(N) + ' ' + pol + '.');
-                    out.push(J_eun(N) + ' ' + pres + '.');
+                    out.push(J_i(N) + ' ' + O + pol + '.');
+                    out.push(J_eun(N) + ' ' + O + pres + '.');
                 }
             }
             return out;
         }
 
-        /* ── 명사 + 명사 ── */
         function nounNoun(w1, w2, c1, c2) {
             var out = [];
-
-            /* 장소 + (사람/동물/사물/음식) */
             if (c1 === 'place' && (c2 === 'person' || c2 === 'animal' || c2 === 'object' || c2 === 'food')) {
                 out.push(J_e(w1) + ' ' + J_i(w2) + ' 있어요.');
                 if (c2 === 'person') {
@@ -2721,7 +2228,6 @@
                 } else {
                     out.push(J_eseo(w2) + ' ' + J_eul(w1) + ' 찾았어요.');
                 }
-            /* 사람/동물 + 음식 */
             } else if ((c1 === 'person' || c1 === 'animal') && c2 === 'food') {
                 out.push(J_eun(w1) + ' ' + J_eul(w2) + ' 좋아해요.');
                 out.push(J_i(w1) + ' ' + J_eul(w2) + ' 먹어요.');
@@ -2731,7 +2237,6 @@
                 out.push(J_eun(w2) + ' ' + J_eul(w1) + ' 좋아해요.');
                 out.push(J_i(w2) + ' ' + J_eul(w1) + ' 먹어요.');
                 out.push(J_wa(w2) + ' 같이 ' + J_eul(w1) + ' 먹고 싶어요.');
-            /* 사람/동물 + 물건 */
             } else if ((c1 === 'person' || c1 === 'animal') && c2 === 'object') {
                 out.push(J_eun(w1) + ' ' + J_eul(w2) + ' 가지고 있어요.');
                 out.push(J_i(w1) + ' ' + J_eul(w2) + ' 좋아해요.');
@@ -2740,35 +2245,29 @@
                 out.push(J_eun(w2) + ' ' + J_eul(w1) + ' 가지고 있어요.');
                 out.push(J_i(w2) + ' ' + J_eul(w1) + ' 좋아해요.');
                 out.push(J_i(w2) + ' ' + J_ro(w1) + ' 놀아요.');
-            /* 사람 + 사람 */
             } else if (c1 === 'person' && c2 === 'person') {
                 out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 친구예요.');
                 out.push(J_i(w1) + ' ' + J_wa(w2) + ' 함께 놀아요.');
                 out.push(J_eun(w1) + ' ' + J_wa(w2) + ' 사이가 좋아요.');
                 out.push(J_i(w1) + ' ' + J_eul(w2) + ' 좋아해요.');
-            /* 동물 + 동물 */
             } else if (c1 === 'animal' && c2 === 'animal') {
                 out.push(J_wa(w1) + ' ' + J_i(w2) + ' 함께 놀아요.');
                 out.push(J_eun(w1) + ' ' + J_wa(w2) + ' 친구예요.');
                 out.push(J_i(w1) + ' ' + J_wa(w2) + ' 나란히 있어요.');
                 out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 같이 살아요.');
-            /* 음식 + 음식 */
             } else if (c1 === 'food' && c2 === 'food') {
                 out.push(J_wa(w1) + ' ' + J_eul(w2) + ' 같이 먹었어요.');
                 out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 둘 다 맛있어요.');
                 out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 잘 어울려요.');
                 out.push(J_wa(w1) + ' ' + J_i(w2) + ' 제일 좋아요.');
-            /* 물건 + 물건 */
             } else if (c1 === 'object' && c2 === 'object') {
                 out.push(J_wa(w1) + ' ' + J_i(w2) + ' 있어요.');
                 out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 둘 다 필요해요.');
                 out.push(J_wa(w1) + ' ' + J_eul(w2) + ' 가방에 넣었어요.');
-            /* 장소 + 장소 */
             } else if (c1 === 'place' && c2 === 'place') {
                 out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 가까워요.');
                 out.push(J_eseo(w1) + ' ' + J_ro(w2) + ' 갔어요.');
                 out.push(J_wa(w1) + ' ' + J_e(w2) + ' 갔다 왔어요.');
-            /* 사람 + 동물 */
             } else if (c1 === 'person' && c2 === 'animal') {
                 out.push(J_eun(w1) + ' ' + J_eul(w2) + ' 좋아해요.');
                 out.push(J_i(w1) + ' ' + J_wa(w2) + ' 산책해요.');
@@ -2778,7 +2277,6 @@
                 out.push(J_i(w2) + ' ' + J_wa(w1) + ' 산책해요.');
                 out.push(J_i(w2) + ' ' + J_eul(w1) + ' 키워요.');
             } else {
-                /* 일반 명사+명사 */
                 out.push(J_wa(w1) + ' ' + J_i(w2) + ' 있어요.');
                 out.push(J_wa(w1) + ' ' + J_eun(w2) + ' 다 좋아요.');
             }
@@ -2787,7 +2285,6 @@
 
         /* ── 화면 상태 & UI ── */
         var selW1 = '', selW2 = '', sW1CatI = 0, sW2CatI = 0;
-
         var WORD_CATS_DEF = {
             '사람·대명사': ['나', '우리', '친구', '엄마', '아빠', '할머니', '할아버지', '선생님', '형', '오빠', '언니', '누나', '동생', '아기', '어린이'],
             '동물': null, '음식': null, '장소': null, '물건': null
@@ -2801,18 +2298,16 @@
             builtW1Cats['음식'] = DATA.food.items.map(function (x) { return x.name; });
             builtW1Cats['장소'] = DATA.place.items.map(function (x) { return x.name; });
             builtW1Cats['물건'] = DATA.object.items.map(function (x) { return x.name; });
+            builtW1Cats['탈것'] = DATA.vehicle.items.map(function (x) { return x.name; });
             builtW2Cats = {};
-            builtW2Cats['서술어'] = DATA.verb.items.map(function (v) { return v.name; });
+            builtW2Cats['어찌하다'] = DATA.verb.items.map(function (v) { return v.name; });
+            builtW2Cats['어떠하다'] = DATA.adj.items.map(function (v) { return v.name; });
             builtW2Cats['기분'] = DATA.emotion.items.map(function (v) { return v.name; });
             builtW2Cats['음식'] = DATA.food.items.map(function (x) { return x.name; });
             builtW2Cats['장소'] = DATA.place.items.map(function (x) { return x.name; });
         }
 
-        function openSent() {
-            buildWordCats();
-            resetSent();
-            showScreen('sentence-screen');
-        }
+        function openSent() { buildWordCats(); resetSent(); showScreen('sentence-screen'); }
 
         function resetSent() {
             selW1 = ''; selW2 = ''; sW1CatI = 0; sW2CatI = 0;
@@ -2825,7 +2320,7 @@
 
         function renderSelBar() {
             var el = document.getElementById('selBar');
-            if (!selW1 && !selW2) { el.innerHTML = '<span class="sel-hint">아래에서 낱말을 두 개 골라보세요!</span>'; return; }
+            if (!selW1 && !selW2) { el.innerHTML = '<span class="sel-hint">아래에서 낱말을 두 개 골라 보세요!</span>'; return; }
             var h = '';
             if (selW1) h += '<span class="sel-badge">① ' + selW1 + '</span>';
             if (selW1 && selW2) h += '<span class="sel-plus">+</span>';
@@ -2876,6 +2371,83 @@
             });
         }
 
+        /* =====================================================
+           AI 문장 만들기 (하이브리드)
+           ▶ 아래 AI_ENDPOINT 에 '중계 서버 주소'를 붙여넣으세요.
+             (API 키를 여기 적으면 절대 안 됩니다! 키는 서버에만 보관)
+             주소가 비어 있으면 AI 버튼은 자동으로 숨겨지고,
+             기존 문장 만들기는 그대로 잘 작동합니다.
+        ===================================================== */
+        var AI_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxXDT63Bw80mJ58NcmpPms9O8lv0Zpgc-dHapfXd98MoCuBshLEOosxlk5pneWWqVZnLA/exec';
+
+        var aiW1 = '', aiW2 = '';
+
+        function askAI() {
+            if (!AI_ENDPOINT) { setStatus('AI 주소가 설정되지 않았어요.'); return; }
+            var btn = document.getElementById('aiBtn');
+            btn.disabled = true;
+            setStatus('✨ AI가 문장을 만드는 중이에요...');
+            var url = AI_ENDPOINT + (AI_ENDPOINT.indexOf('?') >= 0 ? '&' : '?')
+                + 'w1=' + encodeURIComponent(aiW1) + '&w2=' + encodeURIComponent(aiW2);
+            var done = false;
+            var timer = setTimeout(function () {
+                if (!done) { done = true; btn.disabled = false; setStatus('시간이 오래 걸려요. 인터넷을 확인하고 다시 눌러 주세요.'); }
+            }, 12000);
+
+            fetch(url)
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    if (done) return;
+                    done = true; clearTimeout(timer); btn.disabled = false;
+                    var list = (d && d.sentences) ? d.sentences : [];
+                    list = list.filter(function (s) { return typeof s === 'string' && s.length > 1 && s.length < 60; });
+                    if (!list.length) {
+                        setStatus(aiErrorMsg(d && d.error));
+                        if (d && d.detail) console.log('AI 진단 정보:', d.error, d.detail);
+                        return;
+                    }
+                    var box = document.getElementById('smList');
+                    list.forEach(function (s) {
+                        var el = document.createElement('div');
+                        el.className = 'sm-item ai';
+                        el.innerHTML = '<span class="ai-tag">AI</span>' + escapeHtml(s);
+                        box.appendChild(el);
+                    });
+                    setStatus('✨ AI 문장 ' + list.length + '개를 더했어요!');
+                })
+                .catch(function () {
+                    if (done) return;
+                    done = true; clearTimeout(timer); btn.disabled = false;
+                    setStatus('AI에 연결하지 못했어요. 위의 문장은 그대로 쓸 수 있어요.');
+                });
+        }
+        function aiErrorMsg(code) {
+            var M = {
+                'no_key': '서버에 API 키가 없어요. (스크립트 속성 GEMINI_API_KEY 확인)',
+                'limit': '오늘 사용량을 다 썼어요. 내일 다시 해요!',
+                'bad_input': '낱말을 다시 골라 주세요.',
+                'server': '서버에 문제가 있어요. (코드 확인)',
+                'busy': 'AI가 잠시 바빠요. 20초쯤 뒤에 다시 눌러 주세요!'
+            };
+            if (M[code]) return '⚠️ ' + M[code];
+            if (code && code.indexOf('api_') === 0) {
+                var n = code.replace('api_', '');
+                if (n === '400') return '⚠️ API 키가 올바르지 않아요. (오류 400)';
+                if (n === '403') return '⚠️ API 키 권한 문제예요. (오류 403)';
+                if (n === '429') return '⚠️ 오늘/이번 분 사용량을 다 썼어요. 잠시 후 다시. (429)';
+                if (n === '404') return '⚠️ 모델 이름을 찾을 수 없어요. (404)';
+                return '⚠️ Gemini 오류 ' + n;
+            }
+            if (code) return '⚠️ 오류: ' + code;
+            return 'AI가 문장을 못 만들었어요. 다시 눌러 볼까요?';
+        }
+        function setStatus(t) { var e = document.getElementById('smStatus'); if (e) e.textContent = t; }
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
         function showSentences() { if (selW1 && selW2) renderSentModal(selW1, selW2); }
         function doDirectSent() {
             var s = document.getElementById('dSubj').value.trim();
@@ -2884,6 +2456,10 @@
             renderSentModal(s, p);
         }
         function renderSentModal(w1, w2) {
+            aiW1 = w1; aiW2 = w2;
+            setStatus('');
+            var ab = document.getElementById('aiBtn');
+            if (ab) { ab.style.display = AI_ENDPOINT ? '' : 'none'; ab.disabled = false; }
             document.getElementById('smWords').textContent = '"' + w1 + '" + "' + w2 + '"';
             var list = document.getElementById('smList');
             list.innerHTML = '';
@@ -2900,9 +2476,7 @@
         function closeSentModal() { document.getElementById('sentModal').classList.remove('open'); }
         function onSentBg(e) { if (e.target === document.getElementById('sentModal')) closeSentModal(); }
 
-        /* =====================================================
-           화면 이동 & 카테고리
-        ===================================================== */
+        /* ── 화면 이동 & 카테고리 ── */
         var curCat = '';
 
         function showScreen(id) {
@@ -2947,20 +2521,49 @@
                 var card = document.createElement('div');
                 card.className = 'item-card';
                 card.style.color = 'var(--' + cat + ')';
-                card.innerHTML = '<span class="item-emoji">' + item.emoji + '</span><div class="item-name">' + item.name + '</div>';
+                card.setAttribute('tabindex', '0');
+                card.innerHTML = '<span class="item-emoji">' + getIcon(item) + '</span><div class="item-name">' + item.name + '</div>';
+                if (item.related && item.related.length) {
+                    var tb = document.createElement('button');
+                    tb.className = 'think-btn'; tb.textContent = '💭'; tb.setAttribute('aria-label', '관련 낱말 보기');
+                    tb.onclick = (function (it, cc) { return function (e) { e.stopPropagation(); toggleThought(this, cc, it.related); }; })(item, cat);
+                    card.appendChild(tb);
+                }
                 card.onclick = (function (it) { return function () { openModal(it, cat); }; })(item);
+                card.onkeydown = (function (it) { return function (e) { if (e.key === 'Enter') openModal(it, cat); }; })(item);
                 grid.appendChild(card);
             });
         }
 
-        /* =====================================================
-           낱말 모달
-        ===================================================== */
+        /* ── 낱말 모달 ── */
+        function toggleThought(btn, cat, related) {
+            var pop = document.getElementById('thoughtPop');
+            if (pop.classList.contains('open') && pop._owner === btn) { closeThought(); return; }
+            pop._owner = btn;
+            var chips = document.getElementById('tpChips'); chips.innerHTML = '';
+            related.forEach(function (r) {
+                var c = document.createElement('button');
+                c.className = 'tp-chip rchip-' + cat; c.textContent = r;
+                c.onclick = function (e) { e.stopPropagation(); closeThought(); setTimeout(function () { openModal({ name: r, emoji: '📝', related: [] }, cat); }, 60); };
+                chips.appendChild(c);
+            });
+            pop.classList.add('open'); pop.classList.remove('below');
+            pop.style.visibility = 'hidden';
+            var rc = btn.getBoundingClientRect();
+            var pw = pop.offsetWidth, ph = pop.offsetHeight;
+            var left = rc.left + rc.width / 2 - pw / 2;
+            var top = rc.top - ph - 12;
+            if (top < 8) { top = rc.bottom + 12; pop.classList.add('below'); }
+            left = Math.max(8, Math.min(left, window.innerWidth - pw - 8));
+            pop.style.left = left + 'px'; pop.style.top = top + 'px';
+            pop.style.visibility = 'visible';
+        }
+        function closeThought() { var p = document.getElementById('thoughtPop'); if (p) { p.classList.remove('open'); p._owner = null; } }
+
         function openModal(item, cat) {
-            sIsPlaying = false; clearTimeout(sTimer);
-            document.getElementById('mEmoji').textContent = item.emoji;
+            sIsPlaying = false; clearTimeout(sTimer); closeThought();
+            document.getElementById('mEmoji').innerHTML = getIcon(item);
             document.getElementById('mWord').textContent = item.name;
-            /* 음절 박스 */
             var sylRow = document.getElementById('mSyls');
             sylRow.innerHTML = '';
             var chars = [];
@@ -2974,21 +2577,25 @@
                 b.textContent = ch;
                 sylRow.appendChild(b);
             });
-            /* 획순 */
             setupStroke(item.name);
-            /* 서술어 변형 */
             var fb = document.getElementById('formsBox');
             if (item.forms) {
-                fb.innerHTML = '<div class="forms-box"><div class="forms-title">📝 이렇게도 써요!</div><div class="forms-grid">'
-                    + '<div class="form-cell"><div class="form-role">기본형</div><div class="form-val">' + (item.forms['현재'] || '') + '</div></div>'
-                    + '<div class="form-cell"><div class="form-role">꾸며 쓸 때</div><div class="form-val">' + (item.forms['관형'] || '') + '~</div></div>'
-                    + '<div class="form-cell"><div class="form-role">어떻게</div><div class="form-val">' + (item.forms['부사'] || '') + '</div></div>'
-                    + '<div class="form-cell"><div class="form-role">지난 일</div><div class="form-val">' + (item.forms['과거'] || '') + '</div></div>'
-                    + '</div></div>';
+                /* 기본형(사전형)은 낱말 그 자체: '입다', '예쁘다'.
+                   '입는다'는 현재형(현재 시제 종결형)이므로 따로 표시한다. */
+                var F = item.forms;
+                var cells = '';
+                cells += '<div class="form-cell"><div class="form-role">기본형</div><div class="form-val">' + item.name + '</div></div>';
+                if (F['현재'] && F['현재'] !== item.name) {
+                    cells += '<div class="form-cell"><div class="form-role">지금 하는 일</div><div class="form-val">' + F['현재'] + '</div></div>';
+                }
+                if (F['과거']) cells += '<div class="form-cell"><div class="form-role">지난 일</div><div class="form-val">' + F['과거'] + '</div></div>';
+                if (F['관형']) cells += '<div class="form-cell"><div class="form-role">꾸며 쓸 때</div><div class="form-val">' + F['관형'] + '~</div></div>';
+                if (F['부사']) cells += '<div class="form-cell"><div class="form-role">어떻게</div><div class="form-val">' + F['부사'] + '</div></div>';
+                if (F['요']) cells += '<div class="form-cell"><div class="form-role">말할 때</div><div class="form-val">' + F['요'] + '</div></div>';
+                fb.innerHTML = '<div class="forms-box"><div class="forms-title">📝 이렇게도 써요!</div><div class="forms-grid">' + cells + '</div></div>';
             } else {
                 fb.innerHTML = '';
             }
-            /* 관련 낱말 */
             var rb = document.getElementById('relBox');
             rb.className = 'related-box bg-' + cat;
             var chipsHtml = '';
@@ -3008,7 +2615,6 @@
                     cw.appendChild(btn);
                 });
             }
-            /* 모달 표시 */
             var box = document.getElementById('modalBox');
             box.style.maxHeight = '92vh';
             box.style.overflowY = 'auto';
@@ -3017,7 +2623,13 @@
 
         function closeModal() { sIsPlaying = false; clearTimeout(sTimer); document.getElementById('sPlayBtn').textContent = '▶ 자동'; document.getElementById('modal').classList.remove('open'); }
         function onModalBg(e) { if (e.target === document.getElementById('modal')) closeModal(); }
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); closeSentModal(); } });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); closeSentModal(); closeThought(); } });
+        document.addEventListener('click', function (e) {
+            var pop = document.getElementById('thoughtPop');
+            if (pop && pop.classList.contains('open') && !pop.contains(e.target) && !(e.target.classList && e.target.classList.contains('think-btn'))) closeThought();
+        });
+        window.addEventListener('scroll', function () { closeThought(); }, true);
+        window.addEventListener('resize', function () { closeThought(); });
     </script>
 </body>
 
